@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>zyaochen · 项目</title>
-  <meta name="description" content="陈子瑶（zyaochen）的项目主页：从零掌握大模型，从 0 开始 vLLM / SGLang / llama.cpp / GPU 优化的书稿与配套代码，基于 nginx 1.31.10 源码的运维篇、开发篇与云原生篇，以及管理 agent 上下文的画布工具 Weft。" />
+  <meta name="description" content="陈子瑶（zyaochen）的项目主页：从零掌握大模型，从 0 开始 vLLM / SGLang / llama.cpp / GPU 优化的书稿与配套代码，基于 nginx 1.31.10 源码的运维篇、开发篇与云原生篇，一本把可靠性当一本账来讲的 SRE 电子书 SRE-RunBook，以及管理 agent 上下文的画布工具 Weft。" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <script>
     try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
@@ -20,6 +20,7 @@
         <li><a href="#weft">Weft</a></li>
         <li><a href="#series">「从 0 开始」系列</a></li>
         <li><a href="#atlas">LLM 系列</a></li>
+        <li><a href="#sre">SRE-RunBook</a></li>
         <li><a href="#nginx">nginx</a></li>
         <li><a href="#try">30 秒试一下</a></li>
         <li><a href="#limits">使用前要知道的</a></li>
@@ -36,13 +37,14 @@
     <div class="wrap">
       <h1>陈子瑶<span class="handle">zyaochen</span></h1>
       <p class="lead">
-        我是一名 SRE，日常做线上稳定性：全球高可用机房架构探索、数据面高可用、可靠性度量。业余从零学大模型、按章拆 LLM 推理引擎和 GPU 优化，配套代码在 CPU 上就能跑；写了 {{ATLAS_TOTAL}} 篇从原理到工程的 LLM 长文；按 nginx 1.31.10 源码写了一套运维篇、开发篇与云原生篇；另做了一个管理 agent 上下文的画布工具 Weft。
+        我是一名 SRE，日常做线上稳定性：全球高可用机房架构探索、数据面高可用、可靠性度量。业余从零学大模型、按章拆 LLM 推理引擎和 GPU 优化，配套代码在 CPU 上就能跑；写了 {{ATLAS_TOTAL}} 篇从原理到工程的 LLM 长文，和一本 {{SRE_TOTAL}} 篇的 SRE 电子书 SRE-RunBook；按 nginx 1.31.10 源码写了一套运维篇、开发篇与云原生篇；另做了一个管理 agent 上下文的画布工具 Weft。
       </p>
       <ul class="stats">
         <li><b>{{SERIES_TOTAL}} 套</b>「从 0 开始」系列</li>
         <li><b>{{BOOK_TOTAL}} 章</b>书稿，可在线阅读</li>
         <li><b>{{NB_TOTAL}} 个</b>Colab notebook</li>
         <li><b>{{ATLAS_TOTAL}} 篇</b>LLM 长文</li>
+        <li><b>{{SRE_TOTAL}} 篇</b>SRE 长文</li>
         <li><b>1 套</b>nginx 源码教程</li>
         <li><b>1 个</b>agent 上下文画布</li>
       </ul>
@@ -57,7 +59,7 @@
   <section id="read">
     <div class="wrap">
       <h2>在线阅读</h2>
-      <p class="sub">七套书稿都有在线版，带侧边目录、全文搜索和深浅色切换；点开直接从总览读起。</p>
+      <p class="sub">八套书稿都有在线版，带侧边目录、全文搜索和深浅色切换；点开直接从总览读起。</p>
       <ul class="shelf">{{SHELF}}</ul>
     </div>
   </section>
@@ -106,6 +108,15 @@ weft serve   <span class="c"># http://localhost:3001</span></pre>
       <h2>LLM 系列</h2>
       <p class="sub">一套按主题写的长文，不配代码，讲清一个方向的原理、取舍和数字出处。在线阅读版有侧边目录、全文搜索和公式渲染；Markdown 原稿和配图在仓库的 <code>book/</code> 下。</p>
       <div class="grid">{{ATLAS_CARD}}
+      </div>
+    </div>
+  </section>
+
+  <section id="sre">
+    <div class="wrap">
+      <h2>SRE-RunBook</h2>
+      <p class="sub">一本按主线写的 SRE 电子书：从运维、SRE、云原生讲到 AI 时代，变的是谁来执行可靠性的闭环（人、平台和控制器、Agent 加人签字），账本身没有变。不配代码；事实只用公开来源，每个数字带出处。在线阅读版有侧边目录、全文搜索和公式渲染；Markdown 原稿和配图在仓库的 <code>book/</code> 下。</p>
+      <div class="grid">{{SRE_CARD}}
       </div>
     </div>
   </section>
@@ -190,6 +201,7 @@ Kimi K3        27648 B/token =   27.0 KiB/token
           <li><b>部分大模型章节还没有 GPU 实测。</b>例如 llama.cpp 系列的双模型部署层只做启动前的字节推算，实测前标为 <code>pending_gpu_measurement</code>；以各章正文的说明为准。</li>
           <li><b>Weft 的画布数据存在浏览器 IndexedDB 里</b>，没有同步也没有账号，用「导出备份（.json）」备份。桌面安装包未签名，限制和排障见它的 <a href="https://github.com/zyaochen/weft/blob/main/README_ZH.md#限制">README</a>。</li>
           <li><b>在线阅读版由 MkDocs 从各仓库的 Markdown 生成</b>，推送到主分支后自动更新，内容和 GitHub 上的原稿一致；只有用到公式的系列会从 jsDelivr 加载 KaTeX。</li>
+          <li><b>SRE-RunBook 讲方法，不讲某个团队的做法。</b>书里没有工作中的案例，阈值和算例是公开资料里的或标为示意；26 起公开事故是为说明机制挑的，不代表事故的总体分布；前半本有 8 份清单还没给每一项写判定。</li>
           <li><b>nginx-devops 的实验只在 macOS arm64 上跑过。</b>Linux 上事件模块是 epoll，debug 日志和页大小相关的数字会不同；图从 spec 生成，生成引擎没有公开。</li>
         </ul>
       </div>

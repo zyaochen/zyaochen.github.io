@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>zyaochen · 项目</title>
-  <meta name="description" content="陈子瑶（zyaochen）的项目主页：从零掌握大模型，从 0 开始 vLLM / SGLang / llama.cpp / GPU 优化的书稿与配套代码，基于 nginx 1.31.10 源码的运维篇、开发篇与云原生篇，以及管理 agent 上下文的画布工具 Weft。" />
+  <meta name="description" content="陈子瑶（zyaochen）的项目主页：从零掌握大模型，从 0 开始 vLLM / SGLang / llama.cpp / GPU 优化的书稿与配套代码，基于 nginx 1.31.10 源码的运维篇、开发篇与云原生篇，一本把可靠性当一本账来讲的 SRE 电子书 SRE-RunBook，以及管理 agent 上下文的画布工具 Weft。" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <script>
     try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
@@ -20,6 +20,7 @@
         <li><a href="#weft">Weft</a></li>
         <li><a href="#series">「从 0 开始」系列</a></li>
         <li><a href="#atlas">LLM 系列</a></li>
+        <li><a href="#sre">SRE-RunBook</a></li>
         <li><a href="#nginx">nginx</a></li>
         <li><a href="#try">30 秒试一下</a></li>
         <li><a href="#limits">使用前要知道的</a></li>
@@ -36,13 +37,14 @@
     <div class="wrap">
       <h1>陈子瑶<span class="handle">zyaochen</span></h1>
       <p class="lead">
-        我是一名 SRE，日常做线上稳定性：全球高可用机房架构探索、数据面高可用、可靠性度量。业余从零学大模型、按章拆 LLM 推理引擎和 GPU 优化，配套代码在 CPU 上就能跑；写了 65 篇从原理到工程的 LLM 长文；按 nginx 1.31.10 源码写了一套运维篇、开发篇与云原生篇；另做了一个管理 agent 上下文的画布工具 Weft。
+        我是一名 SRE，日常做线上稳定性：全球高可用机房架构探索、数据面高可用、可靠性度量。业余从零学大模型、按章拆 LLM 推理引擎和 GPU 优化，配套代码在 CPU 上就能跑；写了 65 篇从原理到工程的 LLM 长文，和一本 27 篇的 SRE 电子书 SRE-RunBook；按 nginx 1.31.10 源码写了一套运维篇、开发篇与云原生篇；另做了一个管理 agent 上下文的画布工具 Weft。
       </p>
       <ul class="stats">
         <li><b>5 套</b>「从 0 开始」系列</li>
-        <li><b>232 章</b>书稿，可在线阅读</li>
+        <li><b>259 章</b>书稿，可在线阅读</li>
         <li><b>96 个</b>Colab notebook</li>
         <li><b>65 篇</b>LLM 长文</li>
+        <li><b>27 篇</b>SRE 长文</li>
         <li><b>1 套</b>nginx 源码教程</li>
         <li><b>1 个</b>agent 上下文画布</li>
       </ul>
@@ -57,8 +59,8 @@
   <section id="read">
     <div class="wrap">
       <h2>在线阅读</h2>
-      <p class="sub">七套书稿都有在线版，带侧边目录、全文搜索和深浅色切换；点开直接从总览读起。</p>
-      <ul class="shelf"><li><a href="https://zyaochen.github.io/zero-to-llm/"><span class="name">从零掌握大模型</span><span class="repo">zero-to-llm</span><span class="count">30 篇</span></a></li><li><a href="https://zyaochen.github.io/zero-to-vllm/"><span class="name">从 0 开始 vLLM</span><span class="repo">zero-to-vllm</span><span class="count">26 章</span></a></li><li><a href="https://zyaochen.github.io/zero-to-sglang/"><span class="name">从 0 开始 SGLang</span><span class="repo">zero-to-sglang</span><span class="count">25 章</span></a></li><li><a href="https://zyaochen.github.io/zero-to-llama/"><span class="name">从 0 开始 llama.cpp</span><span class="repo">zero-to-llama</span><span class="count">22 章</span></a></li><li><a href="https://zyaochen.github.io/zero-to-gpu/"><span class="name">从 0 开始 GPU 优化</span><span class="repo">zero-to-gpu</span><span class="count">33 章</span></a></li><li><a href="https://zyaochen.github.io/llm-atlas/"><span class="name">LLM 系列</span><span class="repo">llm-atlas</span><span class="count">65 篇</span></a></li><li><a href="https://zyaochen.github.io/nginx-devops/"><span class="name">nginx 运维篇、开发篇与云原生篇</span><span class="repo">nginx-devops</span><span class="count">31 章</span></a></li></ul>
+      <p class="sub">八套书稿都有在线版，带侧边目录、全文搜索和深浅色切换；点开直接从总览读起。</p>
+      <ul class="shelf"><li><a href="https://zyaochen.github.io/zero-to-llm/"><span class="name">从零掌握大模型</span><span class="repo">zero-to-llm</span><span class="count">30 篇</span></a></li><li><a href="https://zyaochen.github.io/zero-to-vllm/"><span class="name">从 0 开始 vLLM</span><span class="repo">zero-to-vllm</span><span class="count">26 章</span></a></li><li><a href="https://zyaochen.github.io/zero-to-sglang/"><span class="name">从 0 开始 SGLang</span><span class="repo">zero-to-sglang</span><span class="count">25 章</span></a></li><li><a href="https://zyaochen.github.io/zero-to-llama/"><span class="name">从 0 开始 llama.cpp</span><span class="repo">zero-to-llama</span><span class="count">22 章</span></a></li><li><a href="https://zyaochen.github.io/zero-to-gpu/"><span class="name">从 0 开始 GPU 优化</span><span class="repo">zero-to-gpu</span><span class="count">33 章</span></a></li><li><a href="https://zyaochen.github.io/llm-atlas/"><span class="name">LLM 系列</span><span class="repo">llm-atlas</span><span class="count">65 篇</span></a></li><li><a href="https://zyaochen.github.io/sre-runbook/"><span class="name">SRE-RunBook</span><span class="repo">sre-runbook</span><span class="count">27 篇</span></a></li><li><a href="https://zyaochen.github.io/nginx-devops/"><span class="name">nginx 运维篇、开发篇与云原生篇</span><span class="repo">nginx-devops</span><span class="count">31 章</span></a></li></ul>
     </div>
   </section>
 
@@ -212,6 +214,32 @@ weft serve   <span class="c"># http://localhost:3001</span></pre>
     </div>
   </section>
 
+  <section id="sre">
+    <div class="wrap">
+      <h2>SRE-RunBook</h2>
+      <p class="sub">一本按主线写的 SRE 电子书：从运维、SRE、云原生讲到 AI 时代，变的是谁来执行可靠性的闭环（人、平台和控制器、Agent 加人签字），账本身没有变。不配代码；事实只用公开来源，每个数字带出处。在线阅读版有侧边目录、全文搜索和公式渲染；Markdown 原稿和配图在仓库的 <code>book/</code> 下。</p>
+      <div class="grid">
+      <article class="card series wide">
+        <h3><a href="https://github.com/zyaochen/sre-runbook">sre-runbook</a> <small>SRE-RunBook</small></h3>
+        <p class="desc">把可靠性当一本账来管：先写下目标（SLO、RTO/RPO），再按对的口径和粒度量出现状，用闭环收回差距。地基层讲 SLO 算术、故障域、排障、告警、事故和变更，韧性层讲容灾、多活、切流、数据面和演练，云原生层讲控制器、网格、IaC 和云事故，AI 时代讲 GPU 集群、AIOps 到 Agent、可执行 Runbook 和角色变化。每篇以一份能照做的清单结尾。</p>
+        <ul class="tags"><li>地基</li><li>韧性</li><li>云原生</li><li>AI 时代</li><li>索引</li></ul>
+        <ul class="meta"><li><span>书稿</span><span>27 篇：26 篇正文 + 1 篇索引卷（清单总表与公开事故案例库），另有总览</span></li><li><span>配图</span><span>293 张，从 spec 生成，SVG 提交在仓库里</span></li><li><span>来源</span><span>只用公开资料：书、论文、标准文档和各家公开的事故报告；算例可复算，示意数字已标明</span></li></ul>
+        <div class="btns">
+          <a class="btn primary" href="https://zyaochen.github.io/sre-runbook/">在线阅读</a>
+          <a class="btn" href="https://github.com/zyaochen/sre-runbook">GitHub</a>
+          <a class="btn" href="https://zyaochen.github.io/sre-runbook/27-runbook-index/">清单总表与案例库</a>
+        </div>
+        <details>
+          <summary>章节目录（27 章）</summary>
+          <ol class="chapters">
+            <li><span class="no">01</span><span class="stage">地基</span><span class="t"><a href="https://zyaochen.github.io/sre-runbook/01-history/">SRE 是怎么来的：运维、DevOps 到 SRE 的分工演进</a></span></li><li><span class="no">02</span><span class="stage">地基</span><span class="t"><a href="https://zyaochen.github.io/sre-runbook/02-slo-math/">可靠性先是一笔账：SLI、SLO 与错误预算的算术</a></span></li><li><span class="no">03</span><span class="stage">地基</span><span class="t"><a href="https://zyaochen.github.io/sre-runbook/03-failure-domains/">可用性的乘法、冗余的加法：故障域、相关故障与爆炸半径</a></span></li><li><span class="no">04</span><span class="stage">地基</span><span class="t"><a href="https://zyaochen.github.io/sre-runbook/04-troubleshooting/">排障靠方法：USE/RED、性能分析与根因定位</a></span></li><li><span class="no">05</span><span class="stage">地基</span><span class="t"><a href="https://zyaochen.github.io/sre-runbook/05-observability/">可观测性：指标、日志、链路、事件各回答什么问题</a></span></li><li><span class="no">06</span><span class="stage">地基</span><span class="t"><a href="https://zyaochen.github.io/sre-runbook/06-alerting-oncall/">告警与值班：燃烧率告警、降噪与可持续 on-call</a></span></li><li><span class="no">07</span><span class="stage">地基</span><span class="t"><a href="https://zyaochen.github.io/sre-runbook/07-incident-management/">事故管理：指挥体系、沟通与先止损</a></span></li><li><span class="no">08</span><span class="stage">地基</span><span class="t"><a href="https://zyaochen.github.io/sre-runbook/08-postmortem/">复盘与组织学习：无责复盘、行动项闭环、怎么读公开事故</a></span></li><li><span class="no">09</span><span class="stage">地基</span><span class="t"><a href="https://zyaochen.github.io/sre-runbook/09-change-management/">变更是头号故障源：发布、灰度、回滚与冻结</a></span></li><li><span class="no">10</span><span class="stage">地基</span><span class="t"><a href="https://zyaochen.github.io/sre-runbook/10-capacity-overload/">容量与过载：排队论、利用率与压测</a></span></li><li><span class="no">11</span><span class="stage">韧性</span><span class="t"><a href="https://zyaochen.github.io/sre-runbook/11-dr-objectives/">容灾的目标：RTO/RPO、容灾等级与成本</a></span></li><li><span class="no">12</span><span class="stage">韧性</span><span class="t"><a href="https://zyaochen.github.io/sre-runbook/12-multi-active-cells/">多活与单元化：从主备到 cell 架构</a></span></li><li><span class="no">13</span><span class="stage">韧性</span><span class="t"><a href="https://zyaochen.github.io/sre-runbook/13-traffic-failover/">流量调度与故障切换：DNS、Anycast、全局负载均衡与切流</a></span></li><li><span class="no">14</span><span class="stage">韧性</span><span class="t"><a href="https://zyaochen.github.io/sre-runbook/14-data-plane-ha/">数据面高可用：数据库、缓存、KV 的副本、一致性与故障域</a></span></li><li><span class="no">15</span><span class="stage">韧性</span><span class="t"><a href="https://zyaochen.github.io/sre-runbook/15-dependency-governance/">依赖治理：超时、重试预算、熔断、降级与亚稳态故障</a></span></li><li><span class="no">16</span><span class="stage">韧性</span><span class="t"><a href="https://zyaochen.github.io/sre-runbook/16-chaos-drills/">演练与混沌工程：从 game day 到持续验证</a></span></li><li><span class="no">17</span><span class="stage">韧性</span><span class="t"><a href="https://zyaochen.github.io/sre-runbook/17-reliability-metrics/">可靠性度量：目标、现状、差距，口径与粒度</a></span></li><li><span class="no">18</span><span class="stage">云原生</span><span class="t"><a href="https://zyaochen.github.io/sre-runbook/18-kubernetes-sre/">Kubernetes 时代的 SRE：控制循环、声明式与工作负载生命周期</a></span></li><li><span class="no">19</span><span class="stage">云原生</span><span class="t"><a href="https://zyaochen.github.io/sre-runbook/19-traffic-mesh-gateway/">流量治理下沉：服务网格、网关与 Gateway API</a></span></li><li><span class="no">20</span><span class="stage">云原生</span><span class="t"><a href="https://zyaochen.github.io/sre-runbook/20-everything-as-code/">一切即代码：IaC、GitOps、策略即代码与平台工程</a></span></li><li><span class="no">21</span><span class="stage">云原生</span><span class="t"><a href="https://zyaochen.github.io/sre-runbook/21-cloud-native-observability/">云原生可观测：OpenTelemetry、eBPF 与可观测的成本</a></span></li><li><span class="no">22</span><span class="stage">云原生</span><span class="t"><a href="https://zyaochen.github.io/sre-runbook/22-cloud-also-fails/">云也会坏：公有云事故、多区域与多云的取舍、FinOps</a></span></li><li><span class="no">23</span><span class="stage">AI 时代</span><span class="t"><a href="https://zyaochen.github.io/sre-runbook/23-ai-infra-reliability/">AI 基础设施的可靠性：GPU 集群、训练作业、推理服务</a></span></li><li><span class="no">24</span><span class="stage">AI 时代</span><span class="t"><a href="https://zyaochen.github.io/sre-runbook/24-aiops-to-agents/">从 AIOps 到 Agent：异常检测、根因定位、自动修复的真实水平</a></span></li><li><span class="no">25</span><span class="stage">AI 时代</span><span class="t"><a href="https://zyaochen.github.io/sre-runbook/25-executable-runbooks/">Runbook 变成可执行知识：知识库、上下文工程、人签字与证据闭环</a></span></li><li><span class="no">26</span><span class="stage">AI 时代</span><span class="t"><a href="https://zyaochen.github.io/sre-runbook/26-next-decade/">SRE 的下一个十年：角色、技能与组织</a></span></li><li><span class="no">27</span><span class="stage">索引</span><span class="t"><a href="https://zyaochen.github.io/sre-runbook/27-runbook-index/">Runbook 清单总表与公开事故案例库</a></span></li>
+          </ol>
+        </details>
+      </article>
+      </div>
+    </div>
+  </section>
+
   <section id="nginx">
     <div class="wrap">
       <h2>nginx 与运维工具</h2>
@@ -309,6 +337,7 @@ Kimi K3        27648 B/token =   27.0 KiB/token
           <li><b>部分大模型章节还没有 GPU 实测。</b>例如 llama.cpp 系列的双模型部署层只做启动前的字节推算，实测前标为 <code>pending_gpu_measurement</code>；以各章正文的说明为准。</li>
           <li><b>Weft 的画布数据存在浏览器 IndexedDB 里</b>，没有同步也没有账号，用「导出备份（.json）」备份。桌面安装包未签名，限制和排障见它的 <a href="https://github.com/zyaochen/weft/blob/main/README_ZH.md#限制">README</a>。</li>
           <li><b>在线阅读版由 MkDocs 从各仓库的 Markdown 生成</b>，推送到主分支后自动更新，内容和 GitHub 上的原稿一致；只有用到公式的系列会从 jsDelivr 加载 KaTeX。</li>
+          <li><b>SRE-RunBook 讲方法，不讲某个团队的做法。</b>书里没有工作中的案例，阈值和算例是公开资料里的或标为示意；26 起公开事故是为说明机制挑的，不代表事故的总体分布；前半本有 8 份清单还没给每一项写判定。</li>
           <li><b>nginx-devops 的实验只在 macOS arm64 上跑过。</b>Linux 上事件模块是 epoll，debug 日志和页大小相关的数字会不同；图从 spec 生成，生成引擎没有公开。</li>
         </ul>
       </div>
