@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate the showcase index.html from local clones of the series repos.
 
-Usage: python3 tools/build.py <dir-containing-zero-to-*-llm-atlas-and-nginx-devops-clones>
+Usage: python3 tools/build.py <dir-containing-zero-to-*-llm-atlas-sre-runbook-and-nginx-devops-clones>
 
 Chapter links point to each repo's online edition (MkDocs on GitHub Pages,
 https://zyaochen.github.io/<repo>/<chapter>/), not to the Markdown on GitHub.
@@ -122,6 +122,21 @@ ATLAS = {
     "btn3": ("必读论文清单", f"{SITE}/llm-atlas/15-papers/"),
 }
 
+SRE = {
+    "repo": "sre-runbook",
+    "name": "SRE-RunBook",
+    "unit": "篇",
+    "wide": True,
+    "desc": "把可靠性当一本账来管：先写下目标（SLO、RTO/RPO），再按对的口径和粒度量出现状，用闭环收回差距。地基层讲 SLO 算术、故障域、排障、告警、事故和变更，韧性层讲容灾、多活、切流、数据面和演练，云原生层讲控制器、网格、IaC 和云事故，AI 时代讲 GPU 集群、AIOps 到 Agent、可执行 Runbook 和角色变化。每篇以一份能照做的清单结尾。",
+    "book": "{n} 篇：26 篇正文 + 1 篇索引卷（清单总表与公开事故案例库），另有总览",
+    "code": None,
+    "meta": [
+        ("配图", "{figs} 张，从 spec 生成，SVG 提交在仓库里"),
+        ("来源", "只用公开资料：书、论文、标准文档和各家公开的事故报告；算例可复算，示意数字已标明"),
+    ],
+    "btn3": ("清单总表与案例库", f"{SITE}/sre-runbook/27-runbook-index/"),
+}
+
 
 def chapters(s):
     """Return [(path, number, stage, title)] parsed from the chapter headings.
@@ -214,7 +229,7 @@ def series_card(s):
 def shelf():
     """Compact links to every online edition, listed in page order."""
     items = []
-    for s in [*SERIES, ATLAS, NGINX]:
+    for s in [*SERIES, ATLAS, SRE, NGINX]:
         n = len(chapters(s))
         unit = s.get("unit", "章")
         items.append(
@@ -225,7 +240,7 @@ def shelf():
 
 
 def totals():
-    book = sum(len(chapters(s)) for s in [*SERIES, ATLAS, NGINX])
+    book = sum(len(chapters(s)) for s in [*SERIES, ATLAS, SRE, NGINX])
     nb = sum(len(list((ROOT / s["repo"] / "colab").glob("*.ipynb"))) for s in SERIES)
     return len(SERIES), book, nb
 
@@ -238,6 +253,8 @@ def main():
         tpl.replace("{{SERIES_CARDS}}", cards)
         .replace("{{SHELF}}", shelf())
         .replace("{{ATLAS_CARD}}", series_card(ATLAS))
+        .replace("{{SRE_CARD}}", series_card(SRE))
+        .replace("{{SRE_TOTAL}}", str(len(chapters(SRE))))
         .replace("{{NGINX_CARD}}", series_card(NGINX))
         .replace("{{BOOK_TOTAL}}", str(book))
         .replace("{{NB_TOTAL}}", str(nb))
