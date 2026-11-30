@@ -1,0 +1,35 @@
+# index.html is regenerated from fresh clones of the series repos and must match the committed
+# file; every link must resolve. The weekly run catches a series repo that changed without a
+# homepage rebuild.
+name: check
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  schedule:
+    - cron: "23 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: pip install ruff==0.17.6
+      - run: ruff check tools && ruff format --check tools
+      - run: python -m unittest discover -s tools
+      - name: index.html matches the series repos
+        run: |
+          set -Eeuo pipefail
+          for repo in $(python tools/build.py --repos); do
+            git clone -q --depth 1 "https://github.com/zyaochen/$repo.git" "$RUNNER_TEMP/series/$repo"
+          done
+          python tools/build.py "$RUNNER_TEMP/series" --check
+      - run: python tools/check_links.py index.html 404.html README.md
