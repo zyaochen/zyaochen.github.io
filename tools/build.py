@@ -1,19 +1,21 @@
 #!/usr/bin/env python3
 """Generate the showcase index.html from local clones of the series repos.
 
-Usage: python3 tools/build.py <dir-containing-zero-to-*-llm-atlas-sre-runbook-and-nginx-devops-clones>
+Usage:
+  python3 tools/build.py <dir>          write index.html from the clones under <dir>
+  python3 tools/build.py <dir> --check  exit 1 if the committed index.html differs
+  python3 tools/build.py --repos        print the repos to clone under <dir>
 
 Chapter links point to each repo's online edition (MkDocs on GitHub Pages,
 https://zyaochen.github.io/<repo>/<chapter>/), not to the Markdown on GitHub.
 """
 
+import difflib
 import sys
 from html import escape
 from pathlib import Path
 
-if len(sys.argv) != 2:
-    sys.exit(__doc__)
-ROOT = Path(sys.argv[1]).resolve()
+ROOT = None  # set in main() from the command line
 TOOLS = Path(__file__).resolve().parent
 OUT = TOOLS.parent
 GH = "https://github.com/zyaochen"
@@ -132,7 +134,10 @@ SRE = {
     "code": None,
     "meta": [
         ("配图", "{figs} 张，从 spec 生成，SVG 提交在仓库里"),
-        ("来源", "只用公开资料：书、论文、标准文档和各家公开的事故报告；算例可复算，示意数字已标明"),
+        (
+            "来源",
+            "只用公开资料：书、论文、标准文档和各家公开的事故报告；算例可复算，示意数字已标明",
+        ),
         ("复算脚本", "<code>tools/arith.py</code> 只用标准库，书里的算例由单测逐个断言"),
     ],
     "btn3": ("清单总表与案例库", f"{SITE}/sre-runbook/27-runbook-index/"),
@@ -247,6 +252,16 @@ def totals():
 
 
 def main():
+    global ROOT
+    args = sys.argv[1:]
+    if args == ["--repos"]:
+        print(" ".join(s["repo"] for s in [*SERIES, ATLAS, SRE, NGINX]))
+        return
+    check = "--check" in args
+    paths = [a for a in args if a != "--check"]
+    if len(paths) != 1 or paths[0].startswith("-"):
+        sys.exit(__doc__)
+    ROOT = Path(paths[0]).resolve()
     n, book, nb = totals()
     cards = "".join(series_card(s) for s in SERIES)
     tpl = (TOOLS / "index.tpl.html").read_text(encoding="utf-8")
@@ -262,7 +277,18 @@ def main():
         .replace("{{SERIES_TOTAL}}", str(n))
         .replace("{{ATLAS_TOTAL}}", str(len(chapters(ATLAS))))
     )
-    (OUT / "index.html").write_text(html, encoding="utf-8")
+    out = OUT / "index.html"
+    if check:
+        old = out.read_text(encoding="utf-8")
+        if old != html:
+            diff = difflib.unified_diff(
+                old.splitlines(), html.splitlines(), "index.html", "generated", lineterm="", n=0
+            )
+            print("\n".join(line[:300] for line in diff))
+            sys.exit("index.html is stale: run python3 tools/build.py <dir> and commit it")
+        print(f"index.html is up to date: {book} chapters, {nb} notebooks")
+        return
+    out.write_text(html, encoding="utf-8")
     print(f"index.html written: {book} chapters, {nb} notebooks")
 
 
