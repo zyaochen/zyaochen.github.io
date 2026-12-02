@@ -143,6 +143,28 @@ SRE = {
     "btn3": ("清单总表与案例库", f"{SITE}/sre-runbook/27-runbook-index/"),
 }
 
+NET = {
+    "repo": "sre-network",
+    "name": "SRE-Network",
+    "unit": "篇",
+    "wide": True,
+    "desc": "面向 SRE 的网络工程体系：贯穿连通与寻址、容量与排队、故障域与收敛、可观测与护栏四个维度。基础层讲二三层与 MTU、路由与 ECMP、TCP 拥塞、UDP/QUIC/DNS/TLS 和 Linux 内核协议栈，数据中心层讲 Clos 拓扑、eBGP+BFD、VXLAN/EVPN/DPU 与微突发，多数据中心层讲海陆光缆与 SRv6、公网 BGP/Anycast/GSLB、异地多活和 DDoS 防护，云原生层讲 CNI、Service 到 eBPF、Gateway/Ambient Mesh 与网络策略，AI 基础设施层讲集合通信、RDMA/RoCEv2/PFC 水线与万卡集群慢节点治理。每篇附排障清单。",
+    "book": "{n} 篇：20 篇正文 + 2 篇索引卷（排障清单总表与 18 起公开网络事故、网络工程算术速查），另有总览（NET-00）",
+    "code": None,
+    "meta": [
+        ("配图", "{figs} 张，从 spec 生成，SVG 提交在仓库里"),
+        (
+            "来源",
+            "只用公开来源：IETF RFC、IEEE / IBTA / UEC 标准、SIGCOMM / NSDI 论文与公开故障报告",
+        ),
+        (
+            "复算脚本",
+            "<code>tools/arith.py</code> 覆盖 BDP、微突发、ECMP 碰撞、PFC 水线与集合通信耗时，只用标准库",
+        ),
+    ],
+    "btn3": ("排障总表与事故库", f"{SITE}/sre-network/21-runbook-outage-index/"),
+}
+
 
 def chapters(s):
     """Return [(path, number, stage, title)] parsed from the chapter headings.
@@ -235,7 +257,7 @@ def series_card(s):
 def shelf():
     """Compact links to every online edition, listed in page order."""
     items = []
-    for s in [*SERIES, ATLAS, SRE, NGINX]:
+    for s in [*SERIES, ATLAS, SRE, NET, NGINX]:
         n = len(chapters(s))
         unit = s.get("unit", "章")
         items.append(
@@ -246,7 +268,7 @@ def shelf():
 
 
 def totals():
-    book = sum(len(chapters(s)) for s in [*SERIES, ATLAS, SRE, NGINX])
+    book = sum(len(chapters(s)) for s in [*SERIES, ATLAS, SRE, NET, NGINX])
     nb = sum(len(list((ROOT / s["repo"] / "colab").glob("*.ipynb"))) for s in SERIES)
     return len(SERIES), book, nb
 
@@ -255,7 +277,7 @@ def main():
     global ROOT
     args = sys.argv[1:]
     if args == ["--repos"]:
-        print(" ".join(s["repo"] for s in [*SERIES, ATLAS, SRE, NGINX]))
+        print(" ".join(s["repo"] for s in [*SERIES, ATLAS, SRE, NET, NGINX]))
         return
     check = "--check" in args
     paths = [a for a in args if a != "--check"]
@@ -271,6 +293,8 @@ def main():
         .replace("{{ATLAS_CARD}}", series_card(ATLAS))
         .replace("{{SRE_CARD}}", series_card(SRE))
         .replace("{{SRE_TOTAL}}", str(len(chapters(SRE))))
+        .replace("{{NET_CARD}}", series_card(NET))
+        .replace("{{NET_TOTAL}}", str(len(chapters(NET))))
         .replace("{{NGINX_CARD}}", series_card(NGINX))
         .replace("{{BOOK_TOTAL}}", str(book))
         .replace("{{NB_TOTAL}}", str(nb))
