@@ -22,7 +22,23 @@ GH = "https://github.com/zyaochen"
 COLAB = "https://colab.research.google.com/github/zyaochen"
 SITE = "https://zyaochen.github.io"
 
+ATLAS = {
+    "repo": "llm-atlas",
+    "name": "LLM 长文",
+    "unit": "篇",
+    "wide": True,
+    "desc": "从原理到工程的中文长文：地基层讲 token、注意力和数学，系统层讲训练、推理与部署，工程层讲 Agent、RAG、评测和安全，场景层落到运维等具体业务，另有论文清单和效率全景图两篇索引。每篇自成一体，配大量示意图。",
+    "book": "{n} 篇 + 1 篇总览（LLM-00）",
+    "code": None,
+    "meta": [
+        ("配图", "{figs} 张，绝大多数由飞书画板导出"),
+        ("注意", "工作中的内部案例没有收录，编号保留空缺；LLM-04、LLM-09 是两本书的精读笔记"),
+    ],
+    "btn3": ("必读论文清单", f"{SITE}/llm-atlas/15-papers/"),
+}
+
 SERIES = [
+    ATLAS,
     {
         "repo": "zero-to-llm",
         "name": "从零掌握大模型",
@@ -107,21 +123,6 @@ NGINX = {
         ),
     ],
     "btn3": ("看实验", "https://github.com/zyaochen/nginx-devops/tree/master/labs"),
-}
-
-ATLAS = {
-    "repo": "llm-atlas",
-    "name": "LLM 系列",
-    "unit": "篇",
-    "wide": True,
-    "desc": "从原理到工程的中文长文：地基层讲 token、注意力和数学，系统层讲训练、推理与部署，工程层讲 Agent、RAG、评测和安全，场景层落到运维等具体业务，另有论文清单和效率全景图两篇索引。每篇自成一体，配大量示意图。",
-    "book": "{n} 篇 + 1 篇总览（LLM-00）",
-    "code": None,
-    "meta": [
-        ("配图", "{figs} 张，绝大多数由飞书画板导出"),
-        ("注意", "工作中的内部案例没有收录，编号保留空缺；LLM-04、LLM-09 是两本书的精读笔记"),
-    ],
-    "btn3": ("必读论文清单", f"{SITE}/llm-atlas/15-papers/"),
 }
 
 SRE = {
@@ -279,7 +280,7 @@ def series_card(s):
 def shelf():
     """Compact links to every online edition, listed in page order."""
     items = []
-    for s in [*SERIES, ATLAS, SRE, NET, SYS, NGINX]:
+    for s in [*SERIES, SRE, NET, SYS, NGINX]:
         n = len(chapters(s))
         unit = s.get("unit", "章")
         items.append(
@@ -290,7 +291,7 @@ def shelf():
 
 
 def totals():
-    book = sum(len(chapters(s)) for s in [*SERIES, ATLAS, SRE, NET, SYS, NGINX])
+    book = sum(len(chapters(s)) for s in [*SERIES, SRE, NET, SYS, NGINX])
     nb = sum(len(list((ROOT / s["repo"] / "colab").glob("*.ipynb"))) for s in SERIES)
     return len(SERIES), book, nb
 
@@ -299,7 +300,7 @@ def main():
     global ROOT
     args = sys.argv[1:]
     if args == ["--repos"]:
-        print(" ".join(s["repo"] for s in [*SERIES, ATLAS, SRE, NET, SYS, NGINX]))
+        print(" ".join(s["repo"] for s in [*SERIES, SRE, NET, SYS, NGINX]))
         return
     check = "--check" in args
     paths = [a for a in args if a != "--check"]
@@ -312,7 +313,6 @@ def main():
     html = (
         tpl.replace("{{SERIES_CARDS}}", cards)
         .replace("{{SHELF}}", shelf())
-        .replace("{{ATLAS_CARD}}", series_card(ATLAS))
         .replace("{{SRE_CARD}}", series_card(SRE))
         .replace("{{SRE_TOTAL}}", str(len(chapters(SRE))))
         .replace("{{NET_CARD}}", series_card(NET))
