@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>zyaochen · 项目</title>
-  <meta name="description" content="陈子瑶（zyaochen）的项目主页：LLM 系列（LLM 长文，从零掌握大模型，从 0 开始 vLLM / SGLang / llama.cpp / GPU 优化）的书稿与配套代码，基于 nginx 1.31.10 源码的运维篇、开发篇与云原生篇，三本面向 SRE 的电子书 SRE-RunBook、SRE-Network 与 SRE-System，以及管理 agent 上下文的画布工具 Weft。" />
+  <meta name="description" content="陈子瑶（zyaochen）的项目主页：LLM 系列（LLM 长文，从零掌握大模型，从 0 开始 vLLM / SGLang / llama.cpp / GPU 优化）的书稿与配套代码，基于 nginx 1.31.10 源码的运维篇、开发篇与云原生篇，三本面向 SRE 的电子书 SRE-RunBook、SRE-Network 与 SRE-System，以及几个 agent 工具：上下文画布 Weft、飞书里驱动本机 agent 的 weaverbird、多网关中继 llm-relay、任务总管 Jarvis 和一组 agent skill。" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <script>
     try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
@@ -17,7 +17,7 @@
       <a class="brand" href="#">zyaochen</a>
       <ul>
         <li><a href="#read">在线阅读</a></li>
-        <li><a href="#weft">Weft</a></li>
+        <li><a href="#agent">Agent 工具</a></li>
         <li><a href="#llm">LLM 系列</a></li>
         <li><a href="#sre">SRE 三部曲</a></li>
         <li><a href="#nginx">nginx</a></li>
@@ -36,7 +36,7 @@
     <div class="wrap">
       <h1>陈子瑶<span class="handle">zyaochen</span></h1>
       <p class="lead">
-        我是一名 SRE，主要做全球高可用机房架构、数据面可靠性和度量。这里放的是业余时间的工作：LLM 系列从 {{ATLAS_TOTAL}} 篇原理长文讲到从零拆推理引擎（vLLM、SGLang、llama.cpp）和 GPU 优化，配套代码都能在 CPU 上跑；还写了 SRE-RunBook（{{SRE_TOTAL}} 篇）、SRE-Network（{{NET_TOTAL}} 篇）和 SRE-System（{{SYS_TOTAL}} 篇）三本面向 SRE 的电子书；按 nginx 1.31.10 源码写了运维、开发与云原生篇；做了个 agent 上下文管理工具 Weft。
+        我是一名 SRE，主要做全球高可用机房架构、数据面可靠性和度量。这里放的是业余时间的工作：LLM 系列从 {{ATLAS_TOTAL}} 篇原理长文讲到从零拆推理引擎（vLLM、SGLang、llama.cpp）和 GPU 优化，配套代码都能在 CPU 上跑；还写了 SRE-RunBook（{{SRE_TOTAL}} 篇）、SRE-Network（{{NET_TOTAL}} 篇）和 SRE-System（{{SYS_TOTAL}} 篇）三本面向 SRE 的电子书；按 nginx 1.31.10 源码写了运维、开发与云原生篇；另外写了几个给 Claude Code / Codex 用的工具：Weft、weaverbird、llm-relay、Jarvis 和一组 skill。
       </p>
       <ul class="stats">
         <li><b>{{SERIES_TOTAL}} 套</b>LLM 系列书稿</li>
@@ -47,7 +47,7 @@
         <li><b>{{NET_TOTAL}} 篇</b>SRE-Network</li>
         <li><b>{{SYS_TOTAL}} 篇</b>SRE-System</li>
         <li><b>1 套</b>nginx 源码教程</li>
-        <li><b>1 个</b>agent 上下文画布</li>
+        <li><b>5 个</b>agent 工具</li>
       </ul>
       <div class="btns">
         <a class="btn primary" href="https://zyaochen.github.io/weft/">Weft 在线演示</a>
@@ -65,10 +65,10 @@
     </div>
   </section>
 
-  <section id="weft">
+  <section id="agent">
     <div class="wrap">
-      <h2>Weft</h2>
-      <p class="sub">让模型读到的上下文看得见、改得动。</p>
+      <h2>Agent 工具</h2>
+      <p class="sub">我自己每天用 Claude Code 和 Codex 干活时写的工具：Weft 让模型读到的上下文看得见、改得动，另外四个分别管飞书入口、模型网关、派工验收和 skill。都是个人工具，只在我自己的电脑上长期用过，限制写在各自的 README 里。</p>
       <div class="card feature">
         <a href="https://zyaochen.github.io/weft/"><img src="assets/weft-hero.png" alt="Weft 画布：对话节点之间的连线就是下一轮的上下文" loading="lazy" /></a>
         <div>
@@ -90,6 +90,42 @@ weft serve   <span class="c"># http://localhost:3001</span></pre>
             <a class="btn" href="https://www.npmjs.com/package/weft-canvas">npm</a>
           </div>
           <p class="note">Weft fork 自 Xia Chen 的 <a href="https://github.com/chenxiachan/thoughtdag">ThoughtDAG</a>（MIT）：画布本身来自上游，本仓库新增了 <code>weft</code> 命令、Agent Skill 和让终端 agent 改画布的实时桥。</p>
+        </div>
+      </div>
+      <div class="two" style="margin-top: 20px">
+        <div class="card">
+          <h3><a href="https://github.com/zyaochen/weaverbird">weaverbird</a></h3>
+          <p>在飞书里 @ 一个机器人，让自己电脑上的 Claude Code、Codex 或其他支持 ACP 的 agent 干活，思考、工具调用和结果以卡片实时回到飞书。群里一个话题就是一个会话，能存档和切换会话、先出方案再动手、登记定时任务；往 main 推代码、动环境变量、升级依赖、删工作目录外的文件这四类操作会弹审批卡。</p>
+          <pre>npm i -g @zyaochen/weaverbird
+wb-bot init                    <span class="c"># 问答式生成配置</span>
+wb-bot doctor --bot default    <span class="c"># 自检</span></pre>
+          <p class="note">需要 Node ≥ 22 和一个飞书自建应用。不托管模型，不是多人服务；不设 <code>WB_ALLOWED_OPEN_IDS</code> 时，能给机器人发消息的人都能在这台电脑上执行命令。</p>
+          <div class="btns"><a class="btn" href="https://github.com/zyaochen/weaverbird">GitHub</a><a class="btn" href="https://www.npmjs.com/package/@zyaochen/weaverbird">npm</a></div>
+        </div>
+        <div class="card">
+          <h3><a href="https://github.com/zyaochen/llm-relay">llm-relay</a></h3>
+          <p>一个本地地址接所有 LLM 网关：Claude Code、Codex 这类说 Anthropic 或 OpenAI 协议的客户端都指向 <code>127.0.0.1:18765</code>，relay 按请求里的 <code>model</code> 选网关、换凭据，响应原样回流。一个网关额度用完、限流或 5xx 时，同一请求换到下一个提供同一模型的网关；对慢而丢包的线路做 TLS 对冲握手、连接保温和多连接分道。各客户端的启动方式也写进同一份配置，每个 preset 就是一条 shell 命令。</p>
+          <pre>git clone https://github.com/zyaochen/llm-relay.git &amp;&amp; cd llm-relay
+go build -trimpath -o ~/.local/bin/llm-relay .   <span class="c"># Go ≥ 1.26</span>
+llm-relay init &amp;&amp; llm-relay routes</pre>
+          <p class="note">不做协议转换，只对接本来就说客户端那种协议的网关。</p>
+          <div class="btns"><a class="btn" href="https://github.com/zyaochen/llm-relay">GitHub</a></div>
+        </div>
+        <div class="card">
+          <h3><a href="https://github.com/zyaochen/jarvis">Jarvis</a></h3>
+          <p>我自己用的任务总管：提需求后，它写验收契约、派 Claude Code / Codex 干活、跑验收命令，危险操作按 G0–G3 分级放行；夜里把当天的会话整理成长期记忆和改进提案。总管本身是一个 Claude Code 会话，<code>jarvis</code> 是只用 Go 标准库写的命令行，承担账本、派工、验收、门禁这些需要确定性的部分。</p>
+          <pre>go install github.com/zyaochen/jarvis/cmd/jarvis@latest
+jarvis init &amp;&amp; jarvis doctor</pre>
+          <p class="note">只在 macOS 上用过，模型切换依赖 llm-relay 的 preset。门禁是正则匹配，挡不住刻意绕过；评测集只有 3 个用例。</p>
+          <div class="btns"><a class="btn" href="https://github.com/zyaochen/jarvis">GitHub</a></div>
+        </div>
+        <div class="card">
+          <h3><a href="https://github.com/zyaochen/skills">skills</a></h3>
+          <p>我在用的 9 个 agent skill（Claude Code 的 <code>SKILL.md</code> 格式）：lark-figure 把一个判断画成飞书画板配图，lark-series-builder 批量写飞书系列文档，evidence-loop 是带机械裁判的自主工程循环，grilling 逐轮追问方案里的隐含假设，等等。</p>
+          <pre>git clone https://github.com/zyaochen/skills.git
+ln -s "$PWD/skills/skills/lark-figure" ~/.claude/skills/lark-figure</pre>
+          <p class="note">4 个写飞书的 skill 要登录后的 <code>lark-cli</code>，确认后才真写。life-decision-guide 和 grilling 改编自上游，沿用上游许可。</p>
+          <div class="btns"><a class="btn" href="https://github.com/zyaochen/skills">GitHub</a></div>
         </div>
       </div>
     </div>
@@ -195,6 +231,7 @@ Kimi K3        27648 B/token =   27.0 KiB/token
           <li><b>在线阅读版由 MkDocs 从各仓库的 Markdown 生成</b>，推送到主分支后自动更新，内容和 GitHub 上的原稿一致；只有用到公式的系列会从 jsDelivr 加载 KaTeX。</li>
           <li><b>SRE-RunBook 讲方法，不讲某个团队的做法。</b>书里没有工作中的案例，阈值和算例是公开资料里的或标为示意；26 起公开事故是为说明机制挑的，不代表事故的总体分布；前半本有 8 份清单还没给每一项写判定。</li>
           <li><b>SRE-Network 与 SRE-System 只用公开标准、论文与故障报告。</b>算例由标准库脚本 <code>tools/arith.py</code> 复算，正文写明了前提条件与失效边界，不替代真实硬件压测；各篇的 Linux 内核、容器、存储、交换机与 GPU 节点检查命令上线前需先在实验环境演练。</li>
+          <li><b>weaverbird、llm-relay、Jarvis 和 skills 是个人工具。</b>只在我自己的电脑上长期用过，版本之间不保证配置和命令兼容；weaverbird 不设使用名单时任何能给机器人发消息的人都能在你电脑上执行命令，Jarvis 的门禁是正则约定、不是沙箱。</li>
           <li><b>nginx-devops 的实验只在 macOS arm64 上跑过。</b>Linux 上事件模块是 epoll，debug 日志和页大小相关的数字会不同；图从 spec 生成，生成引擎没有公开。</li>
         </ul>
       </div>
