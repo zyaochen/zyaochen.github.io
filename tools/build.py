@@ -172,7 +172,7 @@ SYS = {
     "unit": "篇",
     "wide": True,
     "desc": "面向 SRE 的系统工程体系：贯穿执行与调度、地址与容量、持久化与吞吐、隔离与护栏四个维度。单机内核层讲 CPU 流水线与伪共享/MCE、CFS 到 EEVDF 调度与 D 状态、虚拟内存/TLB/THP/OOM、VFS/脏页墙/io_uring/NVMe 与锁/eBPF 剖析，硬件与虚拟化层讲 NUMA/PCIe/IOMMU/CXL、KVM/EPT 双层页表与热迁移、Virtio/VFIO/DPU 和启动/kpatch/kdump，容器运行时层讲 Namespace、cgroups v2/PSI、OverlayFS/按需拉取/PLEG 与微虚机沙箱，集群与混部层讲拓扑调度、WorkingSet 驱逐、RDT/sched_ext 混部与云原生存储，AI 系统层讲 HGX/NVL72 节点与锁页内存、GDS 与秒级 Checkpoint、DRA/Xid/降频与静默损坏巡检。",
-    "book": "{n} 篇：20 篇正文 + 2 篇索引卷（系统排障总表与 18 起公开系统故障、系统工程算术速查），另有总览（SYS-00）",
+    "book": "{n} 篇：20 篇正文 + 2 篇索引卷（系统排障总表与案例库、系统工程算术速查），另有总览（SYS-00）",
     "code": None,
     "meta": [
         ("配图", "{figs} 张，从 spec 生成，SVG 提交在仓库里"),
@@ -187,6 +187,74 @@ SYS = {
     ],
     "btn3": ("排障总表与案例库", f"{SITE}/sre-system/21-system-runbook-index/"),
 }
+
+DATA = {
+    "repo": "sre-data",
+    "name": "SRE-Data",
+    "unit": "篇",
+    "wide": True,
+    "desc": "面向 SRE 的数据与存储工程体系：贯穿持久与事务、复制与共识、吞吐与放大、分片与恢复四个维度。存储引擎层讲 B+Tree/LSM/WAL、MVCC 与死锁、Compaction 写放大与停顿、连接池/慢查询雪崩与静默损坏/PITR，共识与协调层讲 Raft/Paxos 法定人数、时钟漂移与 Fencing Token、etcd/ZooKeeper 控制面与 2PC/Saga/Outbox，数据库与多活层讲 MySQL/PG 高可用切换、分片与 Online DDL、分布式 SQL 与异地多活对账，缓存与流存储层讲 Redis 异常、缓存一致性、Kafka/Pulsar 流存储与列存/检索，AI 数据底座层讲对象存储 EC、Lakehouse 训练供给与向量库/KV 缓存。",
+    "book": "{n} 篇：20 篇正文 + 2 篇索引卷（数据排障总表与案例库、数据与存储算术速查），另有总览（DATA-00）",
+    "code": None,
+    "meta": [
+        ("配图", "{figs} 张，从 spec 生成，SVG 提交在仓库里"),
+        (
+            "来源",
+            "只用公开来源：数据库与存储论文（SIGMOD / VLDB / OSDI / FAST）、官方文档与公开故障复盘",
+        ),
+        (
+            "复算脚本",
+            "<code>tools/arith.py</code> 覆盖 RUM 写放大、连接池排队、法定人数容错、复制延迟、缓存击穿与对象存储 EC，只用标准库",
+        ),
+    ],
+    "btn3": ("排障总表与案例库", f"{SITE}/sre-data/21-data-runbook-index/"),
+}
+
+SEC = {
+    "repo": "sre-security",
+    "name": "SRE-Security",
+    "unit": "篇",
+    "wide": True,
+    "desc": "面向 SRE 的安全与零信任工程体系：贯穿信任根与身份、最小权限与隔离、供应链与变更可信、检测响应与防自锁四个维度。密码与证书层讲对称/非对称与随机数原语、TLS 1.3/mTLS 握手、PKI/吊销、证书轮换雪崩与 KMS/HSM 信封加密，身份与机密层讲 OIDC/JWKS、SPIFFE/SPIRE 零信任、IAM/RBAC 策略爆炸半径与 Vault 动态凭据高可用，主机与内核层讲 Linux Capabilities、SELinux/AppArmor/Seccomp、eBPF 运行时检测与 SSH 证书审计，云原生与供应链层讲 K8s 控制面安全、准入 Webhook 防自锁、SLSA/Sigstore 供应链与边缘 WAF 防护，AI 安全与韧性层讲机密计算 GPU、模型权重防投毒与 Agent 沙箱护栏。",
+    "book": "{n} 篇：20 篇正文 + 2 篇索引卷（安全排障总表与案例库、安全工程算术速查），另有总览（SEC-00）",
+    "code": None,
+    "meta": [
+        ("配图", "{figs} 张，从 spec 生成，SVG 提交在仓库里"),
+        (
+            "来源",
+            "只用公开来源：NIST / IETF RFC 标准、USENIX Security / IEEE S&P / CCS 论文、CNCF / Linux 文档与公开安全事件报告",
+        ),
+        (
+            "复算脚本",
+            "<code>tools/arith.py</code> 覆盖密码熵与生日界、TLS 握手开销、证书轮换窗口、JWKS 击穿、KMS 信封降频与 Webhook 级联可用性，只用标准库",
+        ),
+    ],
+    "btn3": ("排障总表与案例库", f"{SITE}/sre-security/21-security-runbook-index/"),
+}
+
+OBS = {
+    "repo": "sre-observability",
+    "name": "SRE-Observability",
+    "unit": "篇",
+    "wide": True,
+    "desc": "面向 SRE 的可观测性工程体系：贯穿信号保真与口径、采集背压与隔离、高基数与存储引擎、信噪比与单位成本四个维度。信号与采集层讲直方图与聚合数学、OTel SDK 上下文传播、Collector 背压管道、eBPF 零侵入采集与监控元平面高可用，时序与高基数层讲 Gorilla/XOR 块引擎、高基数内存爆炸、分布式 TSDB 与 PromQL 多窗口燃烧率，日志与链路层讲结构化日志治理、列存日志引擎、头尾采样链路追踪与黑盒拨测/RUM，持续剖析与关联层讲 eBPF 持续剖析火焰图、Exemplar 三信号关联、变更感知定界与看板认知负荷，AI 遥测与成本层讲 GPU/RDMA 硬件遥测、LLM/Agent 追踪与可观测性 FinOps。",
+    "book": "{n} 篇：20 篇正文 + 2 篇索引卷（可观测性排障总表与案例库、可观测性算术速查），另有总览（OBS-00）",
+    "code": None,
+    "meta": [
+        ("配图", "{figs} 张，从 spec 生成，SVG 提交在仓库里"),
+        (
+            "来源",
+            "只用公开来源：W3C / OpenTelemetry 规范、VLDB / SIGMOD / OSDI / NSDI 论文、开源引擎文档与公开故障复盘",
+        ),
+        (
+            "复算脚本",
+            "<code>tools/arith.py</code> 覆盖直方图桶误差、Little 定律队列缓冲、高基数序列膨胀、尾部采样留存、多窗口燃烧率与监控单位成本，只用标准库",
+        ),
+    ],
+    "btn3": ("排障总表与案例库", f"{SITE}/sre-observability/21-observability-runbook-index/"),
+}
+
+SRE_BOOKS = [SRE, NET, SYS, DATA, SEC, OBS]
 
 
 def chapters(s):
@@ -280,7 +348,7 @@ def series_card(s):
 def shelf():
     """Compact links to every online edition, listed in page order."""
     items = []
-    for s in [*SERIES, SRE, NET, SYS, NGINX]:
+    for s in [*SERIES, *SRE_BOOKS, NGINX]:
         n = len(chapters(s))
         unit = s.get("unit", "章")
         items.append(
@@ -291,7 +359,7 @@ def shelf():
 
 
 def totals():
-    book = sum(len(chapters(s)) for s in [*SERIES, SRE, NET, SYS, NGINX])
+    book = sum(len(chapters(s)) for s in [*SERIES, *SRE_BOOKS, NGINX])
     nb = sum(len(list((ROOT / s["repo"] / "colab").glob("*.ipynb"))) for s in SERIES)
     return len(SERIES), book, nb
 
@@ -300,7 +368,7 @@ def main():
     global ROOT
     args = sys.argv[1:]
     if args == ["--repos"]:
-        print(" ".join(s["repo"] for s in [*SERIES, SRE, NET, SYS, NGINX]))
+        print(" ".join(s["repo"] for s in [*SERIES, *SRE_BOOKS, NGINX]))
         return
     check = "--check" in args
     paths = [a for a in args if a != "--check"]
@@ -309,16 +377,21 @@ def main():
     ROOT = Path(paths[0]).resolve()
     n, book, nb = totals()
     cards = "".join(series_card(s) for s in SERIES)
+    sre_cards = "".join(series_card(s) for s in SRE_BOOKS)
+    sre_total = sum(len(chapters(s)) for s in SRE_BOOKS)
     tpl = (TOOLS / "index.tpl.html").read_text(encoding="utf-8")
     html = (
         tpl.replace("{{SERIES_CARDS}}", cards)
         .replace("{{SHELF}}", shelf())
-        .replace("{{SRE_CARD}}", series_card(SRE))
+        .replace("{{SRE_CARDS}}", sre_cards)
+        .replace("{{SRE_SERIES_TOTAL}}", str(len(SRE_BOOKS)))
+        .replace("{{SRE_BOOK_TOTAL}}", str(sre_total))
         .replace("{{SRE_TOTAL}}", str(len(chapters(SRE))))
-        .replace("{{NET_CARD}}", series_card(NET))
         .replace("{{NET_TOTAL}}", str(len(chapters(NET))))
-        .replace("{{SYS_CARD}}", series_card(SYS))
         .replace("{{SYS_TOTAL}}", str(len(chapters(SYS))))
+        .replace("{{DATA_TOTAL}}", str(len(chapters(DATA))))
+        .replace("{{SEC_TOTAL}}", str(len(chapters(SEC))))
+        .replace("{{OBS_TOTAL}}", str(len(chapters(OBS))))
         .replace("{{NGINX_CARD}}", series_card(NGINX))
         .replace("{{BOOK_TOTAL}}", str(book))
         .replace("{{NB_TOTAL}}", str(nb))
