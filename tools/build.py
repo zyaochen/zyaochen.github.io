@@ -165,6 +165,28 @@ NET = {
     "btn3": ("排障总表与事故库", f"{SITE}/sre-network/21-runbook-outage-index/"),
 }
 
+SYS = {
+    "repo": "sre-system",
+    "name": "SRE-System",
+    "unit": "篇",
+    "wide": True,
+    "desc": "面向 SRE 的系统工程体系：贯穿执行与调度、地址与容量、持久化与吞吐、隔离与护栏四个维度。单机内核层讲 CPU 流水线与伪共享/MCE、CFS 到 EEVDF 调度与 D 状态、虚拟内存/TLB/THP/OOM、VFS/脏页墙/io_uring/NVMe 与锁/eBPF 剖析，硬件与虚拟化层讲 NUMA/PCIe/IOMMU/CXL、KVM/EPT 双层页表与热迁移、Virtio/VFIO/DPU 和启动/kpatch/kdump，容器运行时层讲 Namespace、cgroups v2/PSI、OverlayFS/按需拉取/PLEG 与微虚机沙箱，集群与混部层讲拓扑调度、WorkingSet 驱逐、RDT/sched_ext 混部与云原生存储，AI 系统层讲 HGX/NVL72 节点与锁页内存、GDS 与秒级 Checkpoint、DRA/Xid/降频与静默损坏巡检。",
+    "book": "{n} 篇：20 篇正文 + 2 篇索引卷（系统排障总表与 18 起公开系统故障、系统工程算术速查），另有总览（SYS-00）",
+    "code": None,
+    "meta": [
+        ("配图", "{figs} 张，从 spec 生成，SVG 提交在仓库里"),
+        (
+            "来源",
+            "只用公开来源：硬件与总线规范、SOSP / OSDI / EuroSys / FAST 论文、Linux / K8s 文档与公开故障复盘",
+        ),
+        (
+            "复算脚本",
+            "<code>tools/arith.py</code> 覆盖扩展律、CFS 节流、页表与脏页墙、NVMe 写放大、EPT 与 Checkpoint 算术，只用标准库",
+        ),
+    ],
+    "btn3": ("排障总表与案例库", f"{SITE}/sre-system/21-system-runbook-index/"),
+}
+
 
 def chapters(s):
     """Return [(path, number, stage, title)] parsed from the chapter headings.
@@ -257,7 +279,7 @@ def series_card(s):
 def shelf():
     """Compact links to every online edition, listed in page order."""
     items = []
-    for s in [*SERIES, ATLAS, SRE, NET, NGINX]:
+    for s in [*SERIES, ATLAS, SRE, NET, SYS, NGINX]:
         n = len(chapters(s))
         unit = s.get("unit", "章")
         items.append(
@@ -268,7 +290,7 @@ def shelf():
 
 
 def totals():
-    book = sum(len(chapters(s)) for s in [*SERIES, ATLAS, SRE, NET, NGINX])
+    book = sum(len(chapters(s)) for s in [*SERIES, ATLAS, SRE, NET, SYS, NGINX])
     nb = sum(len(list((ROOT / s["repo"] / "colab").glob("*.ipynb"))) for s in SERIES)
     return len(SERIES), book, nb
 
@@ -277,7 +299,7 @@ def main():
     global ROOT
     args = sys.argv[1:]
     if args == ["--repos"]:
-        print(" ".join(s["repo"] for s in [*SERIES, ATLAS, SRE, NET, NGINX]))
+        print(" ".join(s["repo"] for s in [*SERIES, ATLAS, SRE, NET, SYS, NGINX]))
         return
     check = "--check" in args
     paths = [a for a in args if a != "--check"]
@@ -295,6 +317,8 @@ def main():
         .replace("{{SRE_TOTAL}}", str(len(chapters(SRE))))
         .replace("{{NET_CARD}}", series_card(NET))
         .replace("{{NET_TOTAL}}", str(len(chapters(NET))))
+        .replace("{{SYS_CARD}}", series_card(SYS))
+        .replace("{{SYS_TOTAL}}", str(len(chapters(SYS))))
         .replace("{{NGINX_CARD}}", series_card(NGINX))
         .replace("{{BOOK_TOTAL}}", str(book))
         .replace("{{NB_TOTAL}}", str(nb))
