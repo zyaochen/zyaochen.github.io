@@ -21,6 +21,7 @@ OUT = TOOLS.parent
 GH = "https://github.com/zyaochen"
 COLAB = "https://colab.research.google.com/github/zyaochen"
 SITE = "https://zyaochen.github.io"
+PLANNED = "\n> 本篇待写"  # placeholder pages for chapters not written yet
 
 ATLAS = {
     "repo": "llm-atlas",
@@ -254,7 +255,51 @@ OBS = {
     "btn3": ("排障总表与案例库", f"{SITE}/sre-observability/21-observability-runbook-index/"),
 }
 
-SRE_BOOKS = [SRE, NET, SYS, DATA, SEC, OBS]
+CTL = {
+    "repo": "sre-control",
+    "name": "SRE-Control",
+    "unit": "篇",
+    "wide": True,
+    "desc": "面向 SRE 的运行时控制工程：把限流、弃载、重试、熔断、扩缩、发布和切流都当成「传感、控制器、执行器」组成的反馈回路来读，贯穿信号与时延、增益与稳定、执行与爆炸半径、护栏与回退四个维度。控制论底座讲反馈回路、排队论约束、亚稳态故障与控制器振荡，过载与准入讲自适应并发限制、弃载、重试预算与 deadline 透传、熔断与异常摘除，伸缩与编排讲 HPA/KEDA 扩缩环、预测式扩缩、K8s 控制面过载与 reconcile 爆炸半径，变更控制讲配置秒级推送、渐进发布、金丝雀的序贯检验与功能开关，算力与流量护栏讲功率封顶、GPU 功耗墙与慢节点放大、训练作业弹性与检查点间隔，以及全局切流。",
+    "book": "{n} 篇：20 篇正文 + 2 篇索引卷（控制面 Runbook 总表与控制器失效案例库、控制工程算术速查），另有总览（CTL-00）",
+    "code": None,
+    "meta": [
+        ("配图", "{figs} 张，从 spec 生成，SVG 提交在仓库里"),
+        (
+            "来源",
+            "只用公开来源：IETF RFC、学术论文、开源项目文档与源码和公开事故复盘",
+        ),
+        (
+            "复算脚本",
+            "<code>tools/arith.py</code> 覆盖利特尔定律与排队尾延迟、重试放大与重试预算、HPA 期望副本、金丝雀样本量与 SPRT、功率封顶，只用标准库",
+        ),
+    ],
+    "btn3": ("Runbook 总表与案例库", f"{SITE}/sre-control/21-control-runbook-index/"),
+}
+
+FAC = {
+    "repo": "sre-facility",
+    "name": "SRE-Facility",
+    "unit": "篇",
+    "wide": True,
+    "desc": "面向 SRE 的数据中心设施与硬件机群工程：软件层的多副本和跨区切流都默认底下的物理故障域彼此独立，这本书讲这个假设在哪里成立、在哪里被打破，贯穿电力连续性、热余量、物理故障域、硬件可靠性四个维度。供电层讲供电链冗余拓扑、UPS 与柴发、机柜功率预算与 Tier 可用性算术，制冷层讲气流组织、冷机与热浪、液冷和失冷后的热时间常数，灾害与故障域层讲火灾、外部灾害与选址、物理故障域与设施运维失误，硬件机群层讲故障率口径、老化验收、RMA 与备件池、固件与 BMC，AI 设施层讲百千瓦 GPU 机柜供配电与风液散热、GPU 机群硬件故障统计与分域备机、电力容量与供应链、能效与碳强度。",
+    "book": "{n} 篇：20 篇正文 + 2 篇索引卷（设施 Runbook 总表与公开设施事故案例库、设施工程算术速查），另有总览（FAC-00）",
+    "code": None,
+    "meta": [
+        ("配图", "{figs} 张，从 spec 生成，SVG 提交在仓库里"),
+        (
+            "来源",
+            "只用公开来源：Uptime Institute / ASHRAE / IEC / NFPA / NERC 标准与报告、会议论文、厂商公告和公开事故复盘",
+        ),
+        (
+            "复算脚本",
+            "<code>tools/arith.py</code> 覆盖冗余失去一路后的负载率、柴发切换时序、组合可用性、失冷升温、故障率与备件池，只用标准库",
+        ),
+    ],
+    "btn3": ("Runbook 总表与案例库", f"{SITE}/sre-facility/21-facility-runbook-index/"),
+}
+
+SRE_BOOKS = [SRE, NET, SYS, DATA, SEC, OBS, CTL, FAC]
 
 
 def chapters(s):
@@ -276,7 +321,8 @@ def chapters(s):
         parts = head.split("｜")
         if len(parts) != 3:
             raise ValueError(f"unexpected heading in {md}: {head!r}")
-        rows.append((md.stem, md.stem.split("-")[0], parts[1], parts[2]))
+        title = parts[2] + ("（待写）" if PLANNED in md.read_text(encoding="utf-8") else "")
+        rows.append((md.stem, md.stem.split("-")[0], parts[1], title))
     return rows
 
 
@@ -392,6 +438,8 @@ def main():
         .replace("{{DATA_TOTAL}}", str(len(chapters(DATA))))
         .replace("{{SEC_TOTAL}}", str(len(chapters(SEC))))
         .replace("{{OBS_TOTAL}}", str(len(chapters(OBS))))
+        .replace("{{CTL_TOTAL}}", str(len(chapters(CTL))))
+        .replace("{{FAC_TOTAL}}", str(len(chapters(FAC))))
         .replace("{{NGINX_CARD}}", series_card(NGINX))
         .replace("{{BOOK_TOTAL}}", str(book))
         .replace("{{NB_TOTAL}}", str(nb))
