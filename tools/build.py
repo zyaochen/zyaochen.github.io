@@ -65,7 +65,10 @@ SERIES = [
         "name": "从 0 开始 vLLM",
         "desc": "按章拆 vLLM：显存账本、调度与抢占、Paged KV、前缀缓存、PD 分离、LoRA，再到 DeepSeek / Qwen 部署实战和 Embedding / Rerank 服务。",
         "meta": [
-            ("版本基线", "vLLM v0.32.0，主干提交 <code>0d6f92a</code>（2026-10-29）"),
+            (
+                "版本基线",
+                "vLLM v0.32.0 / <code>0d6f92a</code>（01–26 章）；v0.35.0 / <code>6f7845a</code>（27 章起，2026-12-11）",
+            ),
             (
                 "运行环境",
                 "<code>sim_*.py</code> 在 CPU 上跑（Python ≥ 3.11）；<code>gpu_*.py</code> 和起服脚本要 GPU",
@@ -77,7 +80,10 @@ SERIES = [
         "name": "从 0 开始 SGLang",
         "desc": "按章拆 SGLang：内存池与页表、RadixAttention、overlap 调度与 CUDA Graph、HiCache 三层 KV 缓存、PD 分离、Embedding / Rerank 服务。",
         "meta": [
-            ("版本基线", "SGLang v0.5.22，主干提交 <code>8fabf5e</code>（2026-10-28）"),
+            (
+                "版本基线",
+                "SGLang v0.5.22 / <code>8fabf5e</code>（01–25 章）；v1.0.0 / <code>13e05b5</code>（26 章起，2026-12-11）",
+            ),
             ("运行环境", "CPU 练习需要 Python ≥ 3.10 + numpy"),
         ],
     },
@@ -88,7 +94,7 @@ SERIES = [
         "meta": [
             (
                 "版本基线",
-                "llama.cpp v0.8.0，主干提交 <code>0ec4027</code>（2026-10-30），ggml 0.28.0",
+                "llama.cpp v0.8.0 / <code>0ec4027</code>（01–22 章）；v1.1.1 / b13171 / <code>5303dd9</code>（23 章起，2026-12-11）",
             ),
             ("运行环境", "Python ≥ 3.9 标准库，不装 <code>gguf</code> 包也能读 GGUF"),
         ],
