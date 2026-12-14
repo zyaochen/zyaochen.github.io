@@ -311,7 +311,7 @@ AI = {
     "unit": "篇",
     "wide": True,
     "desc": "面向 SRE 的 AI 基础设施工程体系：贯穿算力与拓扑、时延与显存、正确性与韧性、效能与经济性四个维度。算力池化与调度层讲 GPU 虚拟化/MIG/MPS 与整机碎片、Gang Scheduling 与多租户配额、NVLink/Rail 拓扑感知与潮汐混部，大规模训练层讲 NCCL 容错、慢卡与静默数据损坏（SDC）、Young-Daly 检查点 ETTR 与后训练数据供给，在线推理层讲 Continuous Batching 与显存动力学、Prefill/Decode 分离、Prefix-Aware 路由与权重冷启动扩缩，模型网关层讲流式 SLO 与 Token 限流、多模型容灾、量化漂移门禁与语义缓存/文法约束，Agent 与经济性层讲多模态推理、Agent 防失控、AI FinOps 单位经济学与多区域容灾。",
-    "book": "{n} 篇：20 篇正文 + 2 篇索引卷（AI 基础设施 Runbook 总表与公开事故案例库、可靠性算术速查），另有总览（AI-00）",
+    "book": "{n} 篇：25 篇正文 + 2 篇索引卷（AI 基础设施 Runbook 总表与公开事故案例库、可靠性算术速查），另有总览（AI-00）",
     "code": None,
     "meta": [
         ("配图", "{figs} 张，从 spec 生成，SVG 提交在仓库里"),
