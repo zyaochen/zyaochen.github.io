@@ -305,7 +305,73 @@ FAC = {
     "btn3": ("Runbook 总表与案例库", f"{SITE}/sre-facility/21-facility-runbook-index/"),
 }
 
-SRE_BOOKS = [SRE, NET, SYS, DATA, SEC, OBS, CTL, FAC]
+AI = {
+    "repo": "sre-ai-infra",
+    "name": "SRE-AI Infra",
+    "unit": "篇",
+    "wide": True,
+    "desc": "面向 SRE 的 AI 基础设施工程体系：贯穿算力与拓扑、时延与显存、正确性与韧性、效能与经济性四个维度。算力池化与调度层讲 GPU 虚拟化/MIG/MPS 与整机碎片、Gang Scheduling 与多租户配额、NVLink/Rail 拓扑感知与潮汐混部，大规模训练层讲 NCCL 容错、慢卡与静默数据损坏（SDC）、Young-Daly 检查点 ETTR 与后训练数据供给，在线推理层讲 Continuous Batching 与显存动力学、Prefill/Decode 分离、Prefix-Aware 路由与权重冷启动扩缩，模型网关层讲流式 SLO 与 Token 限流、多模型容灾、量化漂移门禁与语义缓存/文法约束，Agent 与经济性层讲多模态推理、Agent 防失控、AI FinOps 单位经济学与多区域容灾。",
+    "book": "{n} 篇：20 篇正文 + 2 篇索引卷（AI 基础设施 Runbook 总表与公开事故案例库、可靠性算术速查），另有总览（AI-00）",
+    "code": None,
+    "meta": [
+        ("配图", "{figs} 张，从 spec 生成，SVG 提交在仓库里"),
+        (
+            "来源",
+            "只用公开来源：OSDI / SOSP / NSDI / MLSys 等顶会论文、vLLM / SGLang / Kueue 等开源源码与文档和公开事故复盘",
+        ),
+        (
+            "复算脚本",
+            "<code>tools/arith.py</code> 与 <code>calc/01–20.py</code> 覆盖整机碎片、ETTR、KV 显存、PD 配比与单位 Token 成本，只用标准库",
+        ),
+    ],
+    "btn3": ("Runbook 总表与案例库", f"{SITE}/sre-ai-infra/21-ai-runbook-index/"),
+}
+
+RT = {
+    "repo": "sre-runtime",
+    "name": "SRE-Runtime",
+    "unit": "篇",
+    "wide": True,
+    "desc": "面向 SRE 的应用运行时与服务可靠性工程体系：聚焦线上服务进程本身，从机制、失效模式、度量口径与可复算算术展开。内存与回收层讲 JVM、Go、Python/Node.js 的堆与 GC 停顿及原生分配器/堆外内存，并发与过载层讲线程池与舱壁、事件循环与 GIL、锁竞争与伪共享、进程内背压与内存队列，客户端与协议层讲 HTTP/gRPC 连接池、客户端 DNS/TLS/Keepalive、序列化负载放大与正则/解析器 CPU DoS，异步与工作流层讲消息消费者重平衡、任务队列与幂等、持久化执行与 Schema/API 版本兼容，韧性与诊断层讲优雅启停与探针、运行时热重载与 SDK 膨胀、线上低开销剖析取证与服务自愈降级。",
+    "book": "{n} 篇：20 篇正文 + 2 篇索引卷（运行时 Runbook 总表与公开事故案例库、运行时算术速查），另有总览（RT-00）",
+    "code": None,
+    "meta": [
+        ("配图", "{figs} 张，从 spec 生成，SVG 提交在仓库里"),
+        (
+            "来源",
+            "只用公开来源：语言运行时源码与官方文档、IETF RFC、开源项目 Issue/PR 和公开事故复盘",
+        ),
+        (
+            "复算脚本",
+            "<code>tools/arith.py</code> 与 <code>calc/01–20.py</code> 覆盖 GC 停顿、连接池排队、重平衡风暴与进程诊断算术，只用标准库",
+        ),
+    ],
+    "btn3": ("Runbook 总表与案例库", f"{SITE}/sre-runtime/21-runtime-runbook-index/"),
+}
+
+PLT = {
+    "repo": "sre-platform",
+    "name": "SRE-Platform",
+    "unit": "篇",
+    "wide": True,
+    "desc": "面向 SRE 的平台工程与云交付可靠性体系：贯穿状态与漂移、交付与自依赖、容量与经济性、验证与冷启动四个维度。声明式底座层讲 Terraform/OpenTofu State 切分与误删防线、基础设施漂移与导入治理、Crossplane/CRD 规模化代价与不可变镜像工厂，交付与自依赖层讲 CI/CD 自依赖破局、OCI 镜像分发与 P2P 加速、大规模 GitOps 协调与离线 Break-Glass 工程，多集群平台层讲 Cell 化舰队架构、K8s 舰队升级与 PDB 死锁、APF 多租户隔离与 IDP 黄金路径边界，容量与经济性层讲容量建模、生产压测与影子流量、云配额/限流/库存枯竭与跨 AZ/承诺折扣 FinOps，混沌与冷启动层讲混沌护栏与演练真效度、隐蔽依赖与静态稳定、云区域逃生与区域级零依赖冷启动 DAG。",
+    "book": "{n} 篇：20 篇正文 + 2 篇索引卷（平台工程 Runbook 总表与公开事故案例库、可靠性算术速查），另有总览（PLT-00）",
+    "code": None,
+    "meta": [
+        ("配图", "{figs} 张，从 spec 生成，SVG 提交在仓库里"),
+        (
+            "来源",
+            "只用公开来源：云厂商官方事故复盘、Terraform / Kubernetes / Argo CD / Envoy / Karpenter 等开源文档与 Issue/PR 和安全公告",
+        ),
+        (
+            "复算脚本",
+            "<code>tools/arith.py</code> 与 <code>calc/01–20.py</code> 覆盖状态锁排队、爆炸半径、镜像分发、N+1/FinOps 与冷启动放大，只用标准库",
+        ),
+    ],
+    "btn3": ("Runbook 总表与案例库", f"{SITE}/sre-platform/21-platform-runbook-index/"),
+}
+
+SRE_BOOKS = [SRE, NET, SYS, DATA, SEC, OBS, CTL, FAC, AI, RT, PLT]
 
 
 def chapters(s):
@@ -446,6 +512,9 @@ def main():
         .replace("{{OBS_TOTAL}}", str(len(chapters(OBS))))
         .replace("{{CTL_TOTAL}}", str(len(chapters(CTL))))
         .replace("{{FAC_TOTAL}}", str(len(chapters(FAC))))
+        .replace("{{AI_TOTAL}}", str(len(chapters(AI))))
+        .replace("{{RT_TOTAL}}", str(len(chapters(RT))))
+        .replace("{{PLT_TOTAL}}", str(len(chapters(PLT))))
         .replace("{{NGINX_CARD}}", series_card(NGINX))
         .replace("{{BOOK_TOTAL}}", str(book))
         .replace("{{NB_TOTAL}}", str(nb))
