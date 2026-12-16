@@ -251,7 +251,7 @@ ln -s "$PWD/skills/skills/lark-figure" ~/.claude/skills/lark-figure</pre>
       <div class="grid">
       <article class="card series wide">
         <h3><a href="https://github.com/zyaochen/sre-runbook">sre-runbook</a> <small>SRE-RunBook</small></h3>
-        <p class="desc">可靠性工作分四步：写下目标（SLO、RTO/RPO），按对的口径和粒度量出现状，算出差距，用闭环收回来。地基层讲 SLO 算术、故障域、排障、告警、事故和变更，韧性层讲容灾、多活、切流、数据面和演练，云原生层讲控制器、网格、IaC 和云事故，AI 时代讲 GPU 集群、AIOps 到 Agent、可执行 Runbook、持续运营闭环与大规模组织演进。每篇以一份能照做的清单结尾。</p>
+        <p class="desc">以四步主线组织可靠性工作：先写下目标（SLO、RTO/RPO），再按统一口径和粒度量出现状，算出差距，并持续收回。全书覆盖地基（SLO 算术、故障域、排障、告警、事故与变更）、韧性（容灾、多活、切流、数据面与演练）、云原生（控制器、网格、IaC 与云故障）以及 AI 时代的运维工程与大规模组织演进，每篇附可直接照做的排障清单。</p>
         <ul class="tags"><li>地基</li><li>韧性</li><li>云原生</li><li>AI 时代</li><li>索引</li></ul>
         <ul class="meta"><li><span>书稿</span><span>30 篇：28 篇正文 + 2 篇索引卷（清单总表与公开事故案例库、可靠性算术速查），另有总览</span></li><li><span>配图</span><span>323 张，从 spec 生成，SVG 提交在仓库里</span></li><li><span>来源</span><span>只用公开资料：书、论文、标准文档和各家公开的事故报告；算例可复算，示意数字已标明</span></li><li><span>复算脚本</span><span><code>tools/arith.py</code> 只用标准库，书里的算例由单测逐个断言</span></li></ul>
         <div class="btns">
@@ -268,7 +268,7 @@ ln -s "$PWD/skills/skills/lark-figure" ~/.claude/skills/lark-figure</pre>
       </article>
       <article class="card series wide">
         <h3><a href="https://github.com/zyaochen/sre-network">sre-network</a> <small>SRE-Network</small></h3>
-        <p class="desc">面向 SRE 的网络工程体系：贯穿连通与寻址、容量与排队、故障域与收敛、可观测与护栏四个维度。基础层讲二三层与 MTU、路由与 ECMP、TCP 拥塞、UDP/QUIC/DNS/TLS 和 Linux 内核协议栈，数据中心层讲 Clos 拓扑、eBGP+BFD、VXLAN/EVPN/DPU 与微突发，多数据中心层讲海陆光缆与 SRv6、公网 BGP/Anycast/GSLB、异地多活和 DDoS 防护，云原生层讲 CNI、Service 到 eBPF、Gateway/Ambient Mesh 与网络策略，AI 基础设施层讲集合通信、RDMA/RoCEv2/PFC 水线与万卡集群慢节点治理。每篇附排障清单。</p>
+        <p class="desc">沿着数据包从单机内核走到跨洲骨干网与万卡集群的路径，讲清网络故障怎么发生、怎么收敛。内容依次覆盖协议栈基础（MTU、ECMP、TCP/QUIC、Linux 网络栈）、数据中心（Clos、eBGP+BFD、EVPN/DPU、微突发）、多数据中心（骨干网、公网 BGP/Anycast、多活与 DDoS）、云原生网络（CNI、eBPF、Gateway/Mesh）以及 AI 集合通信与 RoCEv2/RDMA 运维。</p>
         <ul class="tags"><li>基础</li><li>数据中心</li><li>多数据中心</li><li>云原生</li><li>AI 基础设施</li><li>索引</li></ul>
         <ul class="meta"><li><span>书稿</span><span>22 篇：20 篇正文 + 2 篇索引卷（排障清单总表与 18 起公开网络事故、网络工程算术速查），另有总览（NET-00）</span></li><li><span>配图</span><span>200 张，从 spec 生成，SVG 提交在仓库里</span></li><li><span>来源</span><span>只用公开来源：IETF RFC、IEEE / IBTA / UEC 标准、SIGCOMM / NSDI 论文与公开故障报告</span></li><li><span>复算脚本</span><span><code>tools/arith.py</code> 覆盖 BDP、微突发、ECMP 碰撞、PFC 水线与集合通信耗时，只用标准库</span></li></ul>
         <div class="btns">
@@ -285,7 +285,7 @@ ln -s "$PWD/skills/skills/lark-figure" ~/.claude/skills/lark-figure</pre>
       </article>
       <article class="card series wide">
         <h3><a href="https://github.com/zyaochen/sre-system">sre-system</a> <small>SRE-System</small></h3>
-        <p class="desc">面向 SRE 的系统工程体系：贯穿执行与调度、地址与容量、持久化与吞吐、隔离与护栏四个维度。单机内核层讲 CPU 流水线与伪共享/MCE、CFS 到 EEVDF 调度与 D 状态、虚拟内存/TLB/THP/OOM、VFS/脏页墙/io_uring/NVMe 与锁/eBPF 剖析，硬件与虚拟化层讲 NUMA/PCIe/IOMMU/CXL、KVM/EPT 双层页表与热迁移、Virtio/VFIO/DPU 和启动/kpatch/kdump，容器运行时层讲 Namespace、cgroups v2/PSI、OverlayFS/按需拉取/PLEG 与微虚机沙箱，集群与混部层讲拓扑调度、WorkingSet 驱逐、RDT/sched_ext 混部与云原生存储，AI 系统层讲 HGX/NVL72 节点与锁页内存、GDS 与秒级 Checkpoint、DRA/Xid/降频与静默损坏巡检。</p>
+        <p class="desc">深入 Linux 单机内核、虚拟化、容器运行时与 AI 算力节点的底层故障机制。依次展开 CPU/调度/内存/存储 I/O 与 eBPF 剖析、NUMA/PCIe/KVM/VFIO 与启动链路、Namespace/cgroups v2/容器存储与微虚机沙箱、Kubernetes 拓扑调度与在离线混部，以及多卡 GPU 节点、高速 Checkpoint 与静默硬件错误治理。</p>
         <ul class="tags"><li>内核</li><li>硬件与虚拟化</li><li>容器运行时</li><li>集群与混部</li><li>AI 系统</li><li>索引</li></ul>
         <ul class="meta"><li><span>书稿</span><span>22 篇：20 篇正文 + 2 篇索引卷（系统排障总表与案例库、系统工程算术速查），另有总览（SYS-00）</span></li><li><span>配图</span><span>200 张，从 spec 生成，SVG 提交在仓库里</span></li><li><span>来源</span><span>只用公开来源：硬件与总线规范、SOSP / OSDI / EuroSys / FAST 论文、Linux / K8s 文档与公开故障复盘</span></li><li><span>复算脚本</span><span><code>tools/arith.py</code> 覆盖扩展律、CFS 节流、页表与脏页墙、NVMe 写放大、EPT 与 Checkpoint 算术，只用标准库</span></li></ul>
         <div class="btns">
@@ -302,7 +302,7 @@ ln -s "$PWD/skills/skills/lark-figure" ~/.claude/skills/lark-figure</pre>
       </article>
       <article class="card series wide">
         <h3><a href="https://github.com/zyaochen/sre-data">sre-data</a> <small>SRE-Data</small></h3>
-        <p class="desc">面向 SRE 的数据与存储工程体系：贯穿持久与事务、复制与共识、吞吐与放大、分片与恢复四个维度。存储引擎层讲 B+Tree/LSM/WAL、MVCC 与死锁、Compaction 写放大与停顿、连接池/慢查询雪崩与静默损坏/PITR，共识与协调层讲 Raft/Paxos 法定人数、时钟漂移与 Fencing Token、etcd/ZooKeeper 控制面与 2PC/Saga/Outbox，数据库与多活层讲 MySQL/PG 高可用切换、分片与 Online DDL、分布式 SQL 与异地多活对账，缓存与流存储层讲 Redis 异常、缓存一致性、Kafka/Pulsar 流存储与列存/检索，AI 数据底座与数据密集型扩展层讲对象存储 EC、Lakehouse、向量库、数据流衍生与端到端正确性（含 DDIA 专题）。</p>
+        <p class="desc">从单机存储引擎到跨地域分布式数据面，拆解持久化、复制、一致性与恢复的真实边界。覆盖 B+Tree/LSM/WAL 与 MVCC 并发控制、Raft 共识与时钟租约、主从高可用/在线 DDL/分布式 SQL 与多活对账、Redis/Kafka/列存与检索运维，以及面向 AI 的对象存储、湖仓、向量检索与无主复制/有状态流处理专题。</p>
         <ul class="tags"><li>存储引擎</li><li>共识与协调</li><li>数据库与多活</li><li>缓存与流存储</li><li>AI 数据底座</li><li>索引</li></ul>
         <ul class="meta"><li><span>书稿</span><span>24 篇：22 篇正文 + 2 篇索引卷（数据排障总表与案例库、数据与存储算术速查），另有总览（DATA-00）</span></li><li><span>配图</span><span>218 张，从 spec 生成，SVG 提交在仓库里</span></li><li><span>来源</span><span>只用公开来源：数据库与存储论文（SIGMOD / VLDB / OSDI / FAST）、官方文档与公开故障复盘</span></li><li><span>复算脚本</span><span><code>tools/arith.py</code> 覆盖 RUM 写放大、连接池排队、法定人数容错、复制延迟、缓存击穿与对象存储 EC，只用标准库</span></li></ul>
         <div class="btns">
@@ -319,7 +319,7 @@ ln -s "$PWD/skills/skills/lark-figure" ~/.claude/skills/lark-figure</pre>
       </article>
       <article class="card series wide">
         <h3><a href="https://github.com/zyaochen/sre-security">sre-security</a> <small>SRE-Security</small></h3>
-        <p class="desc">面向 SRE 的安全与零信任工程体系：贯穿信任根与身份、最小权限与隔离、供应链与变更可信、检测响应与防自锁四个维度。密码与证书层讲对称/非对称与随机数原语、TLS 1.3/mTLS 握手、PKI/吊销、证书轮换雪崩与 KMS/HSM 信封加密，身份与机密层讲 OIDC/JWKS、SPIFFE/SPIRE 零信任、IAM/RBAC 策略爆炸半径与 Vault 动态凭据高可用，主机与内核层讲 Linux Capabilities、SELinux/AppArmor/Seccomp、eBPF 运行时检测与 SSH 证书审计，云原生与供应链层讲 K8s 控制面安全、准入 Webhook 防自锁、SLSA/Sigstore 供应链与边缘 WAF 防护，AI 安全与韧性层讲机密计算 GPU、模型权重防投毒与 Agent 沙箱护栏。</p>
+        <p class="desc">把安全机制放在生产高可用视角下审视：既讲如何收紧信任边界，也讲安全组件自身失效时如何避免集群自锁。全书涵盖工程密码学与 TLS/PKI/KMS、OIDC/SPIFFE 零信任与动态凭据、Linux 权限/LSM/eBPF 运行时防护与审计、Kubernetes 控制面与软件供应链，以及机密计算、模型权重保护与 Agent 执行隔离。</p>
         <ul class="tags"><li>密码与证书</li><li>身份与机密</li><li>主机与内核</li><li>云原生与供应链</li><li>AI 安全与韧性</li><li>索引</li></ul>
         <ul class="meta"><li><span>书稿</span><span>22 篇：20 篇正文 + 2 篇索引卷（安全排障总表与案例库、安全工程算术速查），另有总览（SEC-00）</span></li><li><span>配图</span><span>200 张，从 spec 生成，SVG 提交在仓库里</span></li><li><span>来源</span><span>只用公开来源：NIST / IETF RFC 标准、USENIX Security / IEEE S&P / CCS 论文、CNCF / Linux 文档与公开安全事件报告</span></li><li><span>复算脚本</span><span><code>tools/arith.py</code> 覆盖密码熵与生日界、TLS 握手开销、证书轮换窗口、JWKS 击穿、KMS 信封降频与 Webhook 级联可用性，只用标准库</span></li></ul>
         <div class="btns">
@@ -336,7 +336,7 @@ ln -s "$PWD/skills/skills/lark-figure" ~/.claude/skills/lark-figure</pre>
       </article>
       <article class="card series wide">
         <h3><a href="https://github.com/zyaochen/sre-observability">sre-observability</a> <small>SRE-Observability</small></h3>
-        <p class="desc">面向 SRE 的可观测性工程体系：贯穿信号保真与口径、采集背压与隔离、高基数与存储引擎、信噪比与单位成本四个维度。信号与采集层讲直方图与聚合数学、OTel SDK 上下文传播、Collector 背压管道、eBPF 零侵入采集与监控元平面高可用，时序与高基数层讲 Gorilla/XOR 块引擎、高基数内存爆炸、分布式 TSDB 与 PromQL 多窗口燃烧率，日志与链路层讲结构化日志治理、列存日志引擎、头尾采样链路追踪与黑盒拨测/RUM，持续剖析与关联层讲 eBPF 持续剖析火焰图、Exemplar 三信号关联、变更感知定界与看板认知负荷，AI 遥测与成本层讲 GPU/RDMA 硬件遥测、LLM/Agent 追踪与可观测性 FinOps。</p>
+        <p class="desc">讨论如何让监控系统在故障期间依然可信、可读且成本可控。从直方图数学、OpenTelemetry 采集背压、eBPF 遥测与监控自身故障域出发，依次展开时序引擎与高基数治理、列存日志与尾部采样追踪、持续性能剖析与变更定界、看板认知负荷，以及万卡硬件与大模型推理遥测和可观测性成本治理。</p>
         <ul class="tags"><li>信号与采集</li><li>时序与高基数</li><li>日志与链路</li><li>持续剖析与关联</li><li>AI 遥测与成本</li><li>索引</li></ul>
         <ul class="meta"><li><span>书稿</span><span>22 篇：20 篇正文 + 2 篇索引卷（可观测性排障总表与案例库、可观测性算术速查），另有总览（OBS-00）</span></li><li><span>配图</span><span>200 张，从 spec 生成，SVG 提交在仓库里</span></li><li><span>来源</span><span>只用公开来源：W3C / OpenTelemetry 规范、VLDB / SIGMOD / OSDI / NSDI 论文、开源引擎文档与公开故障复盘</span></li><li><span>复算脚本</span><span><code>tools/arith.py</code> 覆盖直方图桶误差、Little 定律队列缓冲、高基数序列膨胀、尾部采样留存、多窗口燃烧率与监控单位成本，只用标准库</span></li></ul>
         <div class="btns">
@@ -353,7 +353,7 @@ ln -s "$PWD/skills/skills/lark-figure" ~/.claude/skills/lark-figure</pre>
       </article>
       <article class="card series wide">
         <h3><a href="https://github.com/zyaochen/sre-control">sre-control</a> <small>SRE-Control</small></h3>
-        <p class="desc">面向 SRE 的运行时控制工程：把限流、弃载、重试、熔断、扩缩、发布和切流都当成「传感、控制器、执行器」组成的反馈回路来读，贯穿信号与时延、增益与稳定、执行与爆炸半径、护栏与回退四个维度。控制论底座讲反馈回路、排队论约束、亚稳态故障与控制器振荡，过载与准入讲自适应并发限制、弃载、重试预算与 deadline 透传、熔断与异常摘除，伸缩与编排讲 HPA/KEDA 扩缩环、预测式扩缩、K8s 控制面过载与 reconcile 爆炸半径，变更控制讲配置秒级推送、渐进发布、金丝雀的序贯检验与功能开关，算力与流量护栏讲功率封顶、GPU 功耗墙与慢节点放大、训练作业弹性与检查点间隔，以及全局切流。</p>
+        <p class="desc">把限流、弃载、重试、熔断、扩缩、发布和切流统一放进「传感、控制器、执行器」的反馈回路里分析，重点拆解时延、振荡与自动化爆炸半径。涵盖排队论与亚稳态故障、自适应并发限制与重试预算、HPA/KEDA 与 Kubernetes 控制面过载、渐进发布与金丝雀序贯检验，以及功率封顶、训练作业控制与全局切流。</p>
         <ul class="tags"><li>控制论底座</li><li>过载与准入</li><li>伸缩与编排</li><li>变更控制</li><li>算力与流量护栏</li><li>索引</li></ul>
         <ul class="meta"><li><span>书稿</span><span>22 篇：20 篇正文 + 2 篇索引卷（控制面 Runbook 总表与控制器失效案例库、控制工程算术速查），另有总览（CTL-00）</span></li><li><span>配图</span><span>198 张，从 spec 生成，SVG 提交在仓库里</span></li><li><span>来源</span><span>只用公开来源：IETF RFC、学术论文、开源项目文档与源码和公开事故复盘</span></li><li><span>复算脚本</span><span><code>tools/arith.py</code> 覆盖利特尔定律与排队尾延迟、重试放大与重试预算、HPA 期望副本、金丝雀样本量与 SPRT、功率封顶，只用标准库</span></li></ul>
         <div class="btns">
@@ -370,7 +370,7 @@ ln -s "$PWD/skills/skills/lark-figure" ~/.claude/skills/lark-figure</pre>
       </article>
       <article class="card series wide">
         <h3><a href="https://github.com/zyaochen/sre-facility">sre-facility</a> <small>SRE-Facility</small></h3>
-        <p class="desc">面向 SRE 的数据中心设施与硬件机群工程：软件层的多副本和跨区切流都默认底下的物理故障域彼此独立，这本书讲这个假设在哪里成立、在哪里被打破，贯穿电力连续性、热余量、物理故障域、硬件可靠性四个维度。供电层讲供电链冗余拓扑、UPS 与柴发、机柜功率预算与 Tier 可用性算术，制冷层讲气流组织、冷机与热浪、液冷和失冷后的热时间常数，灾害与故障域层讲火灾、外部灾害与选址、物理故障域与设施运维失误，硬件机群层讲故障率口径、老化验收、RMA 与备件池、固件与 BMC，AI 设施层讲百千瓦 GPU 机柜供配电与风液散热、GPU 机群硬件故障统计与分域备机、电力容量与供应链、能效与碳强度。</p>
+        <p class="desc">软件层的多副本和跨区切流都默认底层物理故障域彼此独立，本书讲清这个假设在哪里成立、又在哪些环节会被打破。内容覆盖供配电冗余与 UPS/柴发、风冷/液冷与失冷热时间常数、火灾/自然灾害与物理故障域、硬件故障率/老化/RMA 与固件管理，以及百千瓦 GPU 机柜供配电散热、电力供应链与能效口径。</p>
         <ul class="tags"><li>供电</li><li>制冷</li><li>灾害与故障域</li><li>硬件机群</li><li>AI 设施</li><li>索引</li></ul>
         <ul class="meta"><li><span>书稿</span><span>22 篇：20 篇正文 + 2 篇索引卷（设施 Runbook 总表与公开设施事故案例库、设施工程算术速查），另有总览（FAC-00）</span></li><li><span>配图</span><span>200 张，从 spec 生成，SVG 提交在仓库里</span></li><li><span>来源</span><span>只用公开来源：Uptime Institute / ASHRAE / IEC / NFPA / NERC 标准与报告、会议论文、厂商公告和公开事故复盘</span></li><li><span>复算脚本</span><span><code>tools/arith.py</code> 覆盖冗余失去一路后的负载率、柴发切换时序、组合可用性、失冷升温、故障率与备件池，只用标准库</span></li></ul>
         <div class="btns">
@@ -387,7 +387,7 @@ ln -s "$PWD/skills/skills/lark-figure" ~/.claude/skills/lark-figure</pre>
       </article>
       <article class="card series wide">
         <h3><a href="https://github.com/zyaochen/sre-ai-infra">sre-ai-infra</a> <small>SRE-AI Infra</small></h3>
-        <p class="desc">面向 SRE 的 AI 基础设施工程体系：贯穿算力与拓扑、时延与显存、正确性与韧性、效能与经济性四个维度。算力池化与调度层讲 GPU 虚拟化/MIG/MPS 与整机碎片、Gang Scheduling 与多租户配额、NVLink/Rail 拓扑感知与潮汐混部，大规模训练层讲 NCCL 容错、慢卡与静默数据损坏（SDC）、Young-Daly 检查点 ETTR 与后训练数据供给，在线推理层讲 Continuous Batching 与显存动力学、Prefill/Decode 分离、Prefix-Aware 路由与权重冷启动扩缩，模型网关层讲流式 SLO 与 Token 限流、多模型容灾、量化漂移门禁与语义缓存/文法约束，Agent 与经济性层讲多模态推理、Agent 防失控、AI FinOps 单位经济学与多区域容灾。</p>
+        <p class="desc">聚焦大规模模型训练与在线推理集群的可靠性与成本工程。全书涵盖 GPU 池化/Gang 调度与拓扑感知、分布式训练容错/慢卡/静默损坏与检查点 ETTR、推理排队/PD 分离/KV 缓存复用/投机解码与权重冷启动、模型网关限流与量化评测门禁，以及多模态、Agent 运行时容错、单位 Token 成本与多区域容灾。</p>
         <ul class="tags"><li>算力池化与调度</li><li>大规模训练运维</li><li>在线推理集群</li><li>模型网关与治理</li><li>Agent 与 AI 经济性</li><li>索引</li><li>运维与治理</li></ul>
         <ul class="meta"><li><span>书稿</span><span>27 篇：25 篇正文 + 2 篇索引卷（AI 基础设施 Runbook 总表与公开事故案例库、可靠性算术速查），另有总览（AI-00）</span></li><li><span>配图</span><span>245 张，从 spec 生成，SVG 提交在仓库里</span></li><li><span>来源</span><span>只用公开来源：OSDI / SOSP / NSDI / MLSys 等顶会论文、vLLM / SGLang / Kueue 等开源源码与文档和公开事故复盘</span></li><li><span>复算脚本</span><span><code>tools/arith.py</code> 与 <code>calc/01–20.py</code> 覆盖整机碎片、ETTR、KV 显存、PD 配比与单位 Token 成本，只用标准库</span></li></ul>
         <div class="btns">
@@ -404,7 +404,7 @@ ln -s "$PWD/skills/skills/lark-figure" ~/.claude/skills/lark-figure</pre>
       </article>
       <article class="card series wide">
         <h3><a href="https://github.com/zyaochen/sre-runtime">sre-runtime</a> <small>SRE-Runtime</small></h3>
-        <p class="desc">面向 SRE 的应用运行时与服务可靠性工程体系：聚焦线上服务进程本身，从机制、失效模式、度量口径与可复算算术展开。内存与回收层讲 JVM、Go、Python/Node.js 的堆与 GC 停顿及原生分配器/堆外内存，并发与过载层讲线程池与舱壁、事件循环与 GIL、锁竞争与伪共享、进程内背压与内存队列，客户端与协议层讲 HTTP/gRPC 连接池、客户端 DNS/TLS/Keepalive、序列化负载放大与正则/解析器 CPU DoS，异步与工作流层讲消息消费者重平衡、任务队列与幂等、持久化执行与 Schema/API 版本兼容，韧性与诊断层讲优雅启停与探针、运行时热重载与 SDK 膨胀、线上低开销剖析取证与服务自愈降级。</p>
+        <p class="desc">把镜头拉回到线上服务进程内部，拆解内存、并发、协议客户端与异步任务引发的真实故障。依次覆盖 JVM/Go/Python/Node.js 的堆与原生分配器、线程池/事件循环/锁竞争与进程内背压、HTTP/gRPC 连接池与序列化/解析器 CPU 耗尽、消息消费/定时任务/持久化工作流与协议演进，以及优雅启停、低开销活体诊断和进程自保。</p>
         <ul class="tags"><li>内存与回收</li><li>并发与过载</li><li>客户端与协议</li><li>异步与工作流</li><li>韧性与诊断</li><li>索引</li></ul>
         <ul class="meta"><li><span>书稿</span><span>22 篇：20 篇正文 + 2 篇索引卷（运行时 Runbook 总表与公开事故案例库、运行时算术速查），另有总览（RT-00）</span></li><li><span>配图</span><span>200 张，从 spec 生成，SVG 提交在仓库里</span></li><li><span>来源</span><span>只用公开来源：语言运行时源码与官方文档、IETF RFC、开源项目 Issue/PR 和公开事故复盘</span></li><li><span>复算脚本</span><span><code>tools/arith.py</code> 与 <code>calc/01–20.py</code> 覆盖 GC 停顿、连接池排队、重平衡风暴与进程诊断算术，只用标准库</span></li></ul>
         <div class="btns">
@@ -421,7 +421,7 @@ ln -s "$PWD/skills/skills/lark-figure" ~/.claude/skills/lark-figure</pre>
       </article>
       <article class="card series wide">
         <h3><a href="https://github.com/zyaochen/sre-platform">sre-platform</a> <small>SRE-Platform</small></h3>
-        <p class="desc">面向 SRE 的平台工程与云交付可靠性体系：贯穿状态与漂移、交付与自依赖、容量与经济性、验证与冷启动四个维度。声明式底座层讲 Terraform/OpenTofu State 切分与误删防线、基础设施漂移与导入治理、Crossplane/CRD 规模化代价与不可变镜像工厂，交付与自依赖层讲 CI/CD 自依赖破局、OCI 镜像分发与 P2P 加速、大规模 GitOps 协调与离线 Break-Glass 工程，多集群平台层讲 Cell 化舰队架构、K8s 舰队升级与 PDB 死锁、APF 多租户隔离与 IDP 黄金路径边界，容量与经济性层讲容量建模、生产压测与影子流量、云配额/限流/库存枯竭与跨 AZ/承诺折扣 FinOps，混沌与冷启动层讲混沌护栏与演练真效度、隐蔽依赖与静态稳定、云区域逃生与区域级零依赖冷启动 DAG。</p>
+        <p class="desc">讨论支撑业务运行的基础设施平台与交付体系如何在大规模变更和区域故障下保持稳定。涵盖 IaC 状态切分与漂移治理、CI/CD 自依赖破局与大规模镜像/GitOps 分发、多集群 Cell 化舰队升级与租户隔离、容量建模/生产压测与云配额成本权衡，以及混沌演练、隐蔽依赖审计与区域级零依赖冷启动。</p>
         <ul class="tags"><li>声明式底座</li><li>交付与自依赖</li><li>多集群平台</li><li>容量与经济性</li><li>混沌与冷启动</li><li>索引</li></ul>
         <ul class="meta"><li><span>书稿</span><span>22 篇：20 篇正文 + 2 篇索引卷（平台工程 Runbook 总表与公开事故案例库、可靠性算术速查），另有总览（PLT-00）</span></li><li><span>配图</span><span>200 张，从 spec 生成，SVG 提交在仓库里</span></li><li><span>来源</span><span>只用公开来源：云厂商官方事故复盘、Terraform / Kubernetes / Argo CD / Envoy / Karpenter 等开源文档与 Issue/PR 和安全公告</span></li><li><span>复算脚本</span><span><code>tools/arith.py</code> 与 <code>calc/01–20.py</code> 覆盖状态锁排队、爆炸半径、镜像分发、N+1/FinOps 与冷启动放大，只用标准库</span></li></ul>
         <div class="btns">
@@ -438,9 +438,9 @@ ln -s "$PWD/skills/skills/lark-figure" ~/.claude/skills/lark-figure</pre>
       </article>
       <article class="card series wide">
         <h3><a href="https://github.com/zyaochen/sre-edge">sre-edge</a> <small>SRE-Edge</small></h3>
-        <p class="desc">面向 SRE 的全球边缘、CDN 与端侧韧性工程体系：聚焦中心数据中心机房墙外的全部故障面，贯穿路由与收敛、命中与护源、端网与体验、经济与韧性四个维度。全球接入与路由层讲 Anycast/BGP 优雅排空、全球权威 DNS 调度、多 CDN 融合编排与边缘 TLS 1.3/QUIC/HTTP/3，缓存与源站防线层讲多级缓存与 Origin Shield、Cache Key/Vary 防毒化、请求折叠抗惊群与全球刷新，边缘计算与流量治理层讲 V8 Isolate/Wasm 边缘计算、边缘 KV 最终一致性、线速抗 DDoS/WAF 与流媒体分发，端侧与移动韧性层讲移动端弱网与连接迁移、退避抖动与重试预算、客户端分阶段放量/18 个月长尾兼容与离线优先同步，边缘可观测与经济性层讲 RUM/W3C NEL/住宅拨测四维观测、边缘日志采样降本、95 计费与回源 FinOps 以及全球边缘混沌演练与整网逃逸。</p>
+        <p class="desc">聚焦中心数据中心机房之外的全球边缘、CDN 与端侧故障面。依次展开 Anycast/DNS 调度与多 CDN 切换、多级缓存/防投毒/请求合并与全局失效、边缘沙箱计算/状态同步与 L7 防护、移动端弱网/重试预算/灰度发布与离线同步，以及全球 RUM 拨测、边缘日志降本、95 计费优化和整网逃逸演练。</p>
         <ul class="tags"><li>全球接入与路由</li><li>缓存与源站防线</li><li>边缘计算与流量治理</li><li>端侧与移动韧性</li><li>边缘可观测与经济性</li><li>索引</li></ul>
-        <ul class="meta"><li><span>书稿</span><span>22 篇：20 篇正文 + 2 篇索引卷（边缘排障 Runbook 总表与公开事故案例库、边缘可靠性算术速查），另有总览（EDGE-00）</span></li><li><span>配图</span><span>200 张，从 spec 生成，SVG 提交在仓库里</span></li><li><span>来源</span><span>只用公开来源：IETF RFC / W3C 规范、ACM SIGCOMM / NSDI 论文、CDN 与云厂商公开事故复盘和开源源码文档</span></li><li><span>复算脚本</span><span><code>tools/arith.py</code> 与 <code>calc/01–20.py</code> 覆盖 DNS TTL 排空、回源倍率、重试放大、RUM 幸存者偏差、95 计费悬崖与单 POP 溢出红线，只用标准库</span></li></ul>
+        <ul class="meta"><li><span>书稿</span><span>22 篇：20 篇正文 + 2 篇索引卷（边缘排障 Runbook 总表与公开事故案例库、边缘可靠性算术速查），另有总览（EDGE-00）</span></li><li><span>配图</span><span>200 张，从 spec 生成，SVG 提交在仓库里</span></li><li><span>来源</span><span>只用公开来源：IETF RFC / W3C 规范、ACM SIGCOMM / NSDI 论文、CDN 与云厂商公开事故复盘和开源源码文档</span></li><li><span>复算脚本</span><span><code>tools/arith.py</code> 与 <code>calc/01–20.py</code> 覆盖 DNS TTL 排空、回源倍率、重试放大、RUM 幸存者偏差、95 计费突增与单 POP 溢出阈值，只用标准库</span></li></ul>
         <div class="btns">
           <a class="btn primary" href="https://zyaochen.github.io/sre-edge/">在线阅读</a>
           <a class="btn" href="https://github.com/zyaochen/sre-edge">GitHub</a>
