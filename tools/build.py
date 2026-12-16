@@ -137,8 +137,8 @@ SRE = {
     "name": "SRE-RunBook",
     "unit": "篇",
     "wide": True,
-    "desc": "可靠性工作分四步：写下目标（SLO、RTO/RPO），按对的口径和粒度量出现状，算出差距，用闭环收回来。地基层讲 SLO 算术、故障域、排障、告警、事故和变更，韧性层讲容灾、多活、切流、数据面和演练，云原生层讲控制器、网格、IaC 和云事故，AI 时代讲 GPU 集群、AIOps 到 Agent、可执行 Runbook 和角色变化。每篇以一份能照做的清单结尾。",
-    "book": "{n} 篇：26 篇正文 + 2 篇索引卷（清单总表与公开事故案例库、可靠性算术速查），另有总览",
+    "desc": "可靠性工作分四步：写下目标（SLO、RTO/RPO），按对的口径和粒度量出现状，算出差距，用闭环收回来。地基层讲 SLO 算术、故障域、排障、告警、事故和变更，韧性层讲容灾、多活、切流、数据面和演练，云原生层讲控制器、网格、IaC 和云事故，AI 时代讲 GPU 集群、AIOps 到 Agent、可执行 Runbook、持续运营闭环与大规模组织演进。每篇以一份能照做的清单结尾。",
+    "book": "{n} 篇：28 篇正文 + 2 篇索引卷（清单总表与公开事故案例库、可靠性算术速查），另有总览",
     "code": None,
     "meta": [
         ("配图", "{figs} 张，从 spec 生成，SVG 提交在仓库里"),
@@ -200,8 +200,8 @@ DATA = {
     "name": "SRE-Data",
     "unit": "篇",
     "wide": True,
-    "desc": "面向 SRE 的数据与存储工程体系：贯穿持久与事务、复制与共识、吞吐与放大、分片与恢复四个维度。存储引擎层讲 B+Tree/LSM/WAL、MVCC 与死锁、Compaction 写放大与停顿、连接池/慢查询雪崩与静默损坏/PITR，共识与协调层讲 Raft/Paxos 法定人数、时钟漂移与 Fencing Token、etcd/ZooKeeper 控制面与 2PC/Saga/Outbox，数据库与多活层讲 MySQL/PG 高可用切换、分片与 Online DDL、分布式 SQL 与异地多活对账，缓存与流存储层讲 Redis 异常、缓存一致性、Kafka/Pulsar 流存储与列存/检索，AI 数据底座层讲对象存储 EC、Lakehouse 训练供给与向量库/KV 缓存。",
-    "book": "{n} 篇：20 篇正文 + 2 篇索引卷（数据排障总表与案例库、数据与存储算术速查），另有总览（DATA-00）",
+    "desc": "面向 SRE 的数据与存储工程体系：贯穿持久与事务、复制与共识、吞吐与放大、分片与恢复四个维度。存储引擎层讲 B+Tree/LSM/WAL、MVCC 与死锁、Compaction 写放大与停顿、连接池/慢查询雪崩与静默损坏/PITR，共识与协调层讲 Raft/Paxos 法定人数、时钟漂移与 Fencing Token、etcd/ZooKeeper 控制面与 2PC/Saga/Outbox，数据库与多活层讲 MySQL/PG 高可用切换、分片与 Online DDL、分布式 SQL 与异地多活对账，缓存与流存储层讲 Redis 异常、缓存一致性、Kafka/Pulsar 流存储与列存/检索，AI 数据底座与数据密集型扩展层讲对象存储 EC、Lakehouse、向量库、数据流衍生与端到端正确性（含 DDIA 专题）。",
+    "book": "{n} 篇：22 篇正文 + 2 篇索引卷（数据排障总表与案例库、数据与存储算术速查），另有总览（DATA-00）",
     "code": None,
     "meta": [
         ("配图", "{figs} 张，从 spec 生成，SVG 提交在仓库里"),
@@ -371,7 +371,29 @@ PLT = {
     "btn3": ("Runbook 总表与案例库", f"{SITE}/sre-platform/21-platform-runbook-index/"),
 }
 
-SRE_BOOKS = [SRE, NET, SYS, DATA, SEC, OBS, CTL, FAC, AI, RT, PLT]
+EDGE = {
+    "repo": "sre-edge",
+    "name": "SRE-Edge",
+    "unit": "篇",
+    "wide": True,
+    "desc": "面向 SRE 的全球边缘、CDN 与端侧韧性工程体系：聚焦中心数据中心机房墙外的全部故障面，贯穿路由与收敛、命中与护源、端网与体验、经济与韧性四个维度。全球接入与路由层讲 Anycast/BGP 优雅排空、全球权威 DNS 调度、多 CDN 融合编排与边缘 TLS 1.3/QUIC/HTTP/3，缓存与源站防线层讲多级缓存与 Origin Shield、Cache Key/Vary 防毒化、请求折叠抗惊群与全球刷新，边缘计算与流量治理层讲 V8 Isolate/Wasm 边缘计算、边缘 KV 最终一致性、线速抗 DDoS/WAF 与流媒体分发，端侧与移动韧性层讲移动端弱网与连接迁移、退避抖动与重试预算、客户端分阶段放量/18 个月长尾兼容与离线优先同步，边缘可观测与经济性层讲 RUM/W3C NEL/住宅拨测四维观测、边缘日志采样降本、95 计费与回源 FinOps 以及全球边缘混沌演练与整网逃逸。",
+    "book": "{n} 篇：20 篇正文 + 2 篇索引卷（边缘排障 Runbook 总表与公开事故案例库、边缘可靠性算术速查），另有总览（EDGE-00）",
+    "code": None,
+    "meta": [
+        ("配图", "{figs} 张，从 spec 生成，SVG 提交在仓库里"),
+        (
+            "来源",
+            "只用公开来源：IETF RFC / W3C 规范、ACM SIGCOMM / NSDI 论文、CDN 与云厂商公开事故复盘和开源源码文档",
+        ),
+        (
+            "复算脚本",
+            "<code>tools/arith.py</code> 与 <code>calc/01–20.py</code> 覆盖 DNS TTL 排空、回源倍率、重试放大、RUM 幸存者偏差、95 计费悬崖与单 POP 溢出红线，只用标准库",
+        ),
+    ],
+    "btn3": ("Runbook 总表与案例库", f"{SITE}/sre-edge/21-edge-runbook-index/"),
+}
+
+SRE_BOOKS = [SRE, NET, SYS, DATA, SEC, OBS, CTL, FAC, AI, RT, PLT, EDGE]
 
 
 def chapters(s):
@@ -515,6 +537,7 @@ def main():
         .replace("{{AI_TOTAL}}", str(len(chapters(AI))))
         .replace("{{RT_TOTAL}}", str(len(chapters(RT))))
         .replace("{{PLT_TOTAL}}", str(len(chapters(PLT))))
+        .replace("{{EDGE_TOTAL}}", str(len(chapters(EDGE))))
         .replace("{{NGINX_CARD}}", series_card(NGINX))
         .replace("{{BOOK_TOTAL}}", str(book))
         .replace("{{NB_TOTAL}}", str(nb))
