@@ -395,6 +395,31 @@ EDGE = {
 
 SRE_BOOKS = [SRE, NET, SYS, DATA, SEC, OBS, CTL, FAC, AI, RT, PLT, EDGE]
 
+DIST = {
+    "repo": "distributed-algorithms",
+    "name": "分布式算法演进录",
+    "unit": "篇",
+    "wide": True,
+    "desc": "沿着「旧方案撞墙 → 新算法破局 → 企业源码级魔改 → 场景选型与仿真」一条因果主线，梳理 1978–2026 年主流分布式算法的历史起源与工业分叉。覆盖逻辑时钟与 TrueTime/HLC、FLP/CAP/PACELC、Paxos/VR/ZAB/EPaxos、Raft 原理与八大工业实现魔改、Flexible Paxos 与存算分离、一致性哈希与 Dynamo、CRDT、2PC/分布式事务、租约与 Redlock 论战、Gossip/SWIM、Chandy-Lamport 流式快照、PBFT 到 HotStuff 以及 TLA+/DST/Jepsen。",
+    "book": "{n} 篇：18 篇正文 + 1 篇全景选型速查（演进谱系、22 套工业系统基因总表与反例清单），另有总览（DIST-00）",
+    "code": None,
+    "meta": [
+        (
+            "配图",
+            "{figs} 张，纯标准库手绘风引擎 <code>tools/sketch_svg.py</code> 确定性生成，SVG 提交在仓库里",
+        ),
+        (
+            "配套仿真",
+            "<code>tools/sim.py</code> 内置 18 个零依赖 Python 仿真，复现 Paxos 活锁、Raft Figure 8、一致性哈希偏斜与 DST 种子回放",
+        ),
+        (
+            "来源",
+            "只用公开论文、开源源码与官方架构文档；教学算例标明示意，线上值班排障请配合 SRE-Data",
+        ),
+    ],
+    "btn3": ("全景选型与企业魔改总表", f"{SITE}/distributed-algorithms/19-selection-atlas/"),
+}
+
 
 def chapters(s):
     """Return [(path, number, stage, title)] parsed from the chapter headings.
@@ -488,7 +513,7 @@ def series_card(s):
 def shelf():
     """Compact links to every online edition, listed in page order."""
     items = []
-    for s in [*SERIES, *SRE_BOOKS, NGINX]:
+    for s in [*SERIES, *SRE_BOOKS, DIST, NGINX]:
         n = len(chapters(s))
         unit = s.get("unit", "章")
         items.append(
@@ -499,7 +524,7 @@ def shelf():
 
 
 def totals():
-    book = sum(len(chapters(s)) for s in [*SERIES, *SRE_BOOKS, NGINX])
+    book = sum(len(chapters(s)) for s in [*SERIES, *SRE_BOOKS, DIST, NGINX])
     nb = sum(len(list((ROOT / s["repo"] / "colab").glob("*.ipynb"))) for s in SERIES)
     return len(SERIES), book, nb
 
@@ -508,7 +533,7 @@ def main():
     global ROOT
     args = sys.argv[1:]
     if args == ["--repos"]:
-        print(" ".join(s["repo"] for s in [*SERIES, *SRE_BOOKS, NGINX]))
+        print(" ".join(s["repo"] for s in [*SERIES, *SRE_BOOKS, DIST, NGINX]))
         return
     check = "--check" in args
     paths = [a for a in args if a != "--check"]
@@ -538,6 +563,7 @@ def main():
         .replace("{{RT_TOTAL}}", str(len(chapters(RT))))
         .replace("{{PLT_TOTAL}}", str(len(chapters(PLT))))
         .replace("{{EDGE_TOTAL}}", str(len(chapters(EDGE))))
+        .replace("{{DIST_CARD}}", series_card(DIST))
         .replace("{{NGINX_CARD}}", series_card(NGINX))
         .replace("{{BOOK_TOTAL}}", str(book))
         .replace("{{NB_TOTAL}}", str(nb))
