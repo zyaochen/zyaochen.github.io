@@ -218,6 +218,7 @@ DATA = {
         ),
     ],
     "btn3": ("排障总表与案例库", f"{SITE}/sre-data/21-data-runbook-index/"),
+    "btn4": ("交互游乐场（8 大实验）", f"{SITE}/sre-data/playground/"),
 }
 
 SEC = {
@@ -284,6 +285,7 @@ CTL = {
         ),
     ],
     "btn3": ("Runbook 总表与案例库", f"{SITE}/sre-control/21-control-runbook-index/"),
+    "btn4": ("交互游乐场（8 大实验）", f"{SITE}/sre-control/playground/"),
 }
 
 FAC = {
@@ -421,6 +423,7 @@ DIST = {
         ),
     ],
     "btn3": ("全景选型与企业魔改总表", f"{SITE}/distributed-algorithms/19-selection-atlas/"),
+    "btn4": ("交互游乐场（24 大实验）", f"{SITE}/distributed-algorithms/playground/"),
 }
 
 
@@ -479,6 +482,8 @@ def series_card(s):
     btn3_label, btn3_href = s.get(
         "btn3", ("在 Colab 打开第 2 章", f"{COLAB}/{repo}/blob/main/colab/02-ledger.ipynb")
     )
+    btn4 = s.get("btn4")  # optional fourth button, e.g. the hand-drawn playground
+    btn4_html = f'\n          <a class="btn" href="{btn4[1]}">{btn4[0]}</a>' if btn4 else ""
     wide = " wide" if s.get("wide") else ""
     items = []
     for stem, no, stage, title in rows:
@@ -502,7 +507,7 @@ def series_card(s):
         <div class="btns">
           <a class="btn primary" href="{site}">在线阅读</a>
           <a class="btn" href="{GH}/{repo}">{"配套代码" if code else "GitHub"}</a>
-          <a class="btn" href="{btn3_href}">{btn3_label}</a>
+          <a class="btn" href="{btn3_href}">{btn3_label}</a>{btn4_html}
         </div>
         <details>
           <summary>章节目录（{len(rows)} 章）</summary>
