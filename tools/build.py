@@ -406,7 +406,7 @@ DIST = {
     "unit": "篇",
     "wide": True,
     "desc": "沿着「旧方案撞墙 → 新算法破局 → 企业源码级魔改 → 场景选型与仿真」一条因果主线，梳理 1978–2026 年主流分布式算法的历史起源与工业分叉。覆盖逻辑时钟与 TrueTime/HLC、FLP/CAP/PACELC、Paxos/VR/ZAB/EPaxos、Raft 原理与八大工业实现魔改、Flexible Paxos 与存算分离、一致性哈希与 Dynamo、CRDT、2PC/分布式事务、租约与 Redlock 论战、Gossip/SWIM、Chandy-Lamport 流式快照、PBFT 到 HotStuff 以及 TLA+/DST/Jepsen。",
-    "book": "{n} 篇：18 篇正文 + 1 篇全景选型速查（演进谱系、22 套工业系统基因总表与反例清单），另有总览（DIST-00）",
+    "book": "{n} 篇：18 篇正文 + 5 篇前沿番外 + 1 篇全景选型速查（演进谱系、22 套工业系统基因总表与反例清单），另有总览（DIST-00）",
     "code": None,
     "meta": [
         (
