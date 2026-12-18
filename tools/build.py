@@ -146,7 +146,7 @@ SRE = {
             "来源",
             "只用公开资料：书、论文、标准文档和各家公开的事故报告；算例可复算，示意数字已标明",
         ),
-        ("复算脚本", "<code>tools/arith.py</code> 只用标准库，书里的算例由单测逐个断言"),
+        ("复算脚本", "<code>tools/arith.py</code> 与 <code>calc/01–26, 29–30.py</code> 只用标准库，书里的算例由单测逐个断言"),
     ],
     "btn3": ("清单总表与案例库", f"{SITE}/sre-runbook/27-runbook-index/"),
 }
@@ -157,7 +157,7 @@ NET = {
     "unit": "篇",
     "wide": True,
     "desc": "沿着数据包从单机内核走到跨洲骨干网与万卡集群的路径，讲清网络故障怎么发生、怎么收敛。内容依次覆盖协议栈基础（MTU、ECMP、TCP/QUIC、Linux 网络栈）、数据中心（Clos、eBGP+BFD、EVPN/DPU、微突发）、多数据中心（骨干网、公网 BGP/Anycast、多活与 DDoS）、云原生网络（CNI、eBPF、Gateway/Mesh）以及 AI 集合通信与 RoCEv2/RDMA 运维。",
-    "book": "{n} 篇：20 篇正文 + 2 篇索引卷（排障清单总表与 18 起公开网络事故、网络工程算术速查），另有总览（NET-00）",
+    "book": "{n} 篇：20 篇正文 + 2 篇索引卷（排障清单总表与 32 起公开网络事故、网络工程算术速查），另有总览（NET-00）",
     "code": None,
     "meta": [
         ("配图", "{figs} 张，从 spec 生成，SVG 提交在仓库里"),
@@ -167,7 +167,7 @@ NET = {
         ),
         (
             "复算脚本",
-            "<code>tools/arith.py</code> 覆盖 BDP、微突发、ECMP 碰撞、PFC 水线与集合通信耗时，只用标准库",
+            "<code>tools/arith.py</code> 与 <code>calc/01–20.py</code> 覆盖 BDP、微突发、ECMP 碰撞、PFC 水线与集合通信耗时，只用标准库",
         ),
     ],
     "btn3": ("排障总表与事故库", f"{SITE}/sre-network/21-runbook-outage-index/"),
@@ -189,7 +189,7 @@ SYS = {
         ),
         (
             "复算脚本",
-            "<code>tools/arith.py</code> 覆盖扩展律、CFS 节流、页表与脏页墙、NVMe 写放大、EPT 与 Checkpoint 算术，只用标准库",
+            "<code>tools/arith.py</code> 与 <code>calc/01–20.py</code> 覆盖扩展律、CFS 节流、页表与脏页墙、NVMe 写放大、EPT 与 Checkpoint 算术，只用标准库",
         ),
     ],
     "btn3": ("排障总表与案例库", f"{SITE}/sre-system/21-system-runbook-index/"),
@@ -211,7 +211,7 @@ DATA = {
         ),
         (
             "复算脚本",
-            "<code>tools/arith.py</code> 覆盖 RUM 写放大、连接池排队、法定人数容错、复制延迟、缓存击穿与对象存储 EC，只用标准库",
+            "<code>tools/arith.py</code> 与 <code>calc/01–20, 23–24.py</code> 覆盖 RUM 写放大、连接池排队、法定人数容错、复制延迟、缓存击穿与对象存储 EC，只用标准库",
         ),
     ],
     "btn3": ("排障总表与案例库", f"{SITE}/sre-data/21-data-runbook-index/"),
@@ -222,8 +222,8 @@ SEC = {
     "name": "SRE-Security",
     "unit": "篇",
     "wide": True,
-    "desc": "把安全机制放在生产高可用视角下审视：既讲如何收紧信任边界，也讲安全组件自身失效时如何避免集群自锁。全书涵盖工程密码学与 TLS/PKI/KMS、OIDC/SPIFFE 零信任与动态凭据、Linux 权限/LSM/eBPF 运行时防护与审计、Kubernetes 控制面与软件供应链，以及机密计算、模型权重保护与 Agent 执行隔离。",
-    "book": "{n} 篇：20 篇正文 + 2 篇索引卷（安全排障总表与案例库、安全工程算术速查），另有总览（SEC-00）",
+    "desc": "把安全机制放在生产高可用视角下审视：既讲如何收紧信任边界，也讲安全组件自身失效时如何避免集群自锁。全书涵盖工程密码学与 TLS/PKI/KMS、OIDC/SPIFFE 零信任与动态凭据、Linux 权限/LSM/eBPF 运行时防护与审计、Kubernetes 控制面与软件供应链、破坏性攻击下的不可变保险库/洁净室恢复与数据主权治理，以及机密计算、模型权重保护与 Agent 执行隔离。",
+    "book": "{n} 篇：21 篇正文 + 2 篇索引卷（安全排障总表与案例库、安全工程算术速查），另有总览（SEC-00）",
     "code": None,
     "meta": [
         ("配图", "{figs} 张，从 spec 生成，SVG 提交在仓库里"),
@@ -233,7 +233,7 @@ SEC = {
         ),
         (
             "复算脚本",
-            "<code>tools/arith.py</code> 覆盖密码熵与生日界、TLS 握手开销、证书轮换窗口、JWKS 击穿、KMS 信封降频与 Webhook 级联可用性，只用标准库",
+            "<code>tools/arith.py</code> 与 <code>calc/01–20, 23.py</code> 覆盖密码熵与生日界、TLS 握手开销、证书轮换窗口、JWKS 击穿、KMS 信封降频、Webhook 级联可用性与洁净室恢复算术，只用标准库",
         ),
     ],
     "btn3": ("排障总表与案例库", f"{SITE}/sre-security/21-security-runbook-index/"),
@@ -255,7 +255,7 @@ OBS = {
         ),
         (
             "复算脚本",
-            "<code>tools/arith.py</code> 覆盖直方图桶误差、Little 定律队列缓冲、高基数序列膨胀、尾部采样留存、多窗口燃烧率与监控单位成本，只用标准库",
+            "<code>tools/arith.py</code> 与 <code>calc/01–20.py</code> 覆盖直方图桶误差、Little 定律队列缓冲、高基数序列膨胀、尾部采样留存、多窗口燃烧率与监控单位成本，只用标准库",
         ),
     ],
     "btn3": ("排障总表与案例库", f"{SITE}/sre-observability/21-observability-runbook-index/"),
@@ -277,7 +277,7 @@ CTL = {
         ),
         (
             "复算脚本",
-            "<code>tools/arith.py</code> 覆盖利特尔定律与排队尾延迟、重试放大与重试预算、HPA 期望副本、金丝雀样本量与 SPRT、功率封顶，只用标准库",
+            "<code>tools/arith.py</code> 与 <code>calc/01–20.py</code> 覆盖利特尔定律与排队尾延迟、重试放大与重试预算、HPA 期望副本、金丝雀样本量与 SPRT、功率封顶，只用标准库",
         ),
     ],
     "btn3": ("Runbook 总表与案例库", f"{SITE}/sre-control/21-control-runbook-index/"),
@@ -299,7 +299,7 @@ FAC = {
         ),
         (
             "复算脚本",
-            "<code>tools/arith.py</code> 覆盖冗余失去一路后的负载率、柴发切换时序、组合可用性、失冷升温、故障率与备件池，只用标准库",
+            "<code>tools/arith.py</code> 与 <code>calc/01–21.py</code> 覆盖冗余失去一路后的负载率、柴发切换时序、组合可用性、失冷升温、故障率与备件池，只用标准库",
         ),
     ],
     "btn3": ("Runbook 总表与案例库", f"{SITE}/sre-facility/21-facility-runbook-index/"),
@@ -321,7 +321,7 @@ AI = {
         ),
         (
             "复算脚本",
-            "<code>tools/arith.py</code> 与 <code>calc/01–20.py</code> 覆盖整机碎片、ETTR、KV 显存、PD 配比与单位 Token 成本，只用标准库",
+            "<code>tools/arith.py</code> 与 <code>calc/01–20, 23–27.py</code> 覆盖整机碎片、ETTR、KV 显存、PD 配比与单位 Token 成本，只用标准库",
         ),
     ],
     "btn3": ("Runbook 总表与案例库", f"{SITE}/sre-ai-infra/21-ai-runbook-index/"),
@@ -354,8 +354,8 @@ PLT = {
     "name": "SRE-Platform",
     "unit": "篇",
     "wide": True,
-    "desc": "讨论支撑业务运行的基础设施平台与交付体系如何在大规模变更和区域故障下保持稳定。涵盖 IaC 状态切分与漂移治理、CI/CD 自依赖破局与大规模镜像/GitOps 分发、多集群 Cell 化舰队升级与租户隔离、容量建模/生产压测与云配额成本权衡，以及混沌演练、隐蔽依赖审计与区域级零依赖冷启动。",
-    "book": "{n} 篇：20 篇正文 + 2 篇索引卷（平台工程 Runbook 总表与公开事故案例库、可靠性算术速查），另有总览（PLT-00）",
+    "desc": "讨论支撑业务运行的基础设施平台与交付体系如何在大规模变更和区域故障下保持稳定。涵盖 IaC 状态切分与漂移治理、CI/CD 自依赖破局与大规模镜像/GitOps 分发、多集群 Cell 化舰队升级与租户隔离、容量建模/生产压测与云配额成本权衡，以及混沌演练、隐蔽依赖审计、区域级零依赖冷启动与计划内大规模迁移退服。",
+    "book": "{n} 篇：21 篇正文 + 2 篇索引卷（平台工程 Runbook 总表与公开事故案例库、可靠性算术速查），另有总览（PLT-00）",
     "code": None,
     "meta": [
         ("配图", "{figs} 张，从 spec 生成，SVG 提交在仓库里"),
@@ -365,7 +365,7 @@ PLT = {
         ),
         (
             "复算脚本",
-            "<code>tools/arith.py</code> 与 <code>calc/01–20.py</code> 覆盖状态锁排队、爆炸半径、镜像分发、N+1/FinOps 与冷启动放大，只用标准库",
+            "<code>tools/arith.py</code> 与 <code>calc/01–20, 23.py</code> 覆盖状态锁排队、爆炸半径、镜像分发、N+1/FinOps、冷启动放大与迁移追平回本，只用标准库",
         ),
     ],
     "btn3": ("Runbook 总表与案例库", f"{SITE}/sre-platform/21-platform-runbook-index/"),
