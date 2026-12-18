@@ -146,7 +146,10 @@ SRE = {
             "来源",
             "只用公开资料：书、论文、标准文档和各家公开的事故报告；算例可复算，示意数字已标明",
         ),
-        ("复算脚本", "<code>tools/arith.py</code> 与 <code>calc/01–26, 29–30.py</code> 只用标准库，书里的算例由单测逐个断言"),
+        (
+            "复算脚本",
+            "<code>tools/arith.py</code> 与 <code>calc/01–26, 29–30.py</code> 只用标准库，书里的算例由单测逐个断言",
+        ),
     ],
     "btn3": ("清单总表与案例库", f"{SITE}/sre-runbook/27-runbook-index/"),
 }
