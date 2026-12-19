@@ -219,13 +219,14 @@ Kimi K3        27648 B/token =   27.0 KiB/token
         </div>
       </div>
       <div class="card" style="margin-top: 20px">
-        <h3>不想在本地装环境：四套引擎和 GPU 系列有 Colab</h3>
-        <p>每章的 notebook 依次做四件事：克隆仓库、装 <code>requirements-cpu.txt</code>、跑本章单元测试、跑正文里的 CPU 命令。</p>
+        <h3>不想在本地装环境：五套 zero-to-* 系列都有 Colab</h3>
+        <p>每章的 notebook 在默认 CPU 运行时即可打开：克隆仓库、按需装依赖、跑本章单元测试或核对脚本、运行正文里的 CPU 命令。</p>
         <div class="btns">
           <a class="btn primary" href="https://colab.research.google.com/github/zyaochen/zero-to-vllm/blob/main/colab/02-ledger.ipynb">vLLM 第 2 章</a>
           <a class="btn" href="https://colab.research.google.com/github/zyaochen/zero-to-sglang/blob/main/colab/02-ledger.ipynb">SGLang 第 2 章</a>
           <a class="btn" href="https://colab.research.google.com/github/zyaochen/zero-to-llama/blob/main/colab/02-ledger.ipynb">llama.cpp 第 2 章</a>
           <a class="btn" href="https://colab.research.google.com/github/zyaochen/zero-to-gpu/blob/main/colab/02-ledger.ipynb">GPU 第 2 章</a>
+          <a class="btn" href="https://colab.research.google.com/github/zyaochen/zero-to-llm/blob/main/colab/08-attention.ipynb">大模型 第 8 章</a>
         </div>
         <p class="note">各章 notebook 的入口也在上面每套系列的「章节目录」里。</p>
       </div>
@@ -238,7 +239,7 @@ Kimi K3        27648 B/token =   27.0 KiB/token
       <div class="card">
         <ul class="plain">
           <li><b>zero-to-* 是学习用的配套代码，不是库。</b>模拟器复现的是引擎主干里的关键账本，结果要和真实日志对账才算数。四个引擎和 GPU 仓库的 README 写了版本基线（具体到 commit），换了版本数字可能对不上。</li>
-          <li><b>zero-to-llm 后半部分的案例读数是假设读数。</b>准确率、时延、成本这些案例数字是示意用的，不是实测；能复算的是代码输出和公式推导，正文里都标明了。这个仓库没有 Colab notebook。</li>
+          <li><b>zero-to-llm 后半部分的业务场景输入为建模设定。</b>日均调用量、SLA 门槛与单价等前提为教学场景设定，核心对比由配套确定性仿真与算法脚本实算产出，其余局部示意案例均已在正文标明。</li>
           <li><b>Colab notebook 只放 CPU 能跑的命令。</b>要 GPU、模型文件或运行中服务的命令没有放进去，要自己找机器跑。</li>
           <li><b>部分大模型章节还没有 GPU 实测。</b>例如 llama.cpp 系列的双模型部署层只做启动前的字节推算，实测前标为 <code>pending_gpu_measurement</code>；以各章正文的说明为准。</li>
           <li><b>Weft 的画布数据存在浏览器 IndexedDB 里</b>，没有同步也没有账号，用「导出备份（.json）」备份。桌面安装包未签名，限制和排障见它的 <a href="https://github.com/zyaochen/weft/blob/main/README_ZH.md#限制">README</a>。</li>
