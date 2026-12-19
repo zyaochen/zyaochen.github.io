@@ -114,6 +114,38 @@ SERIES = [
             ),
         ],
     },
+    {
+        "repo": "zero-to-rl",
+        "name": "从 0 开始后训练与 RL 系统",
+        "desc": "从单卡 SFT / LoRA 显存账到 512 卡 Agentic RL 集群：DPO、PPO、GRPO / DAPO、verl / OpenRLHF 异构分离、NCCL 权重同步、长尾 Rollout 气泡与稳定性交付。",
+        "meta": [
+            ("配图", "{figs} 张，由 lark-figure 从 spec 生成"),
+            (
+                "运行环境",
+                "<code>sim_*.py</code> 只需 Python ≥ 3.10 标准库（CPU 可跑完 18 章与 213 个单测）",
+            ),
+        ],
+        "btn3": (
+            "在 Colab 打开第 1 章",
+            f"{COLAB}/zero-to-rl/blob/main/colab/01-posttrain-ledger.ipynb",
+        ),
+    },
+    {
+        "repo": "zero-to-agent",
+        "name": "从 0 开始 Agent 运行时",
+        "desc": "从最小消息状态机到生产级长运行 Agent：上下文四区预算、前缀缓存经济、历史压缩、MCP 按需加载、幂等恢复、分层记忆、沙箱审批门、多 Agent 隔离与 Eval 治理。",
+        "meta": [
+            ("配图", "{figs} 张，由 lark-figure 从 spec 生成"),
+            (
+                "运行环境",
+                "<code>sim_*.py</code> 只需 Python ≥ 3.10 标准库（CPU 可跑完 16 章与 185 个单测）",
+            ),
+        ],
+        "btn3": (
+            "在 Colab 打开第 2 章",
+            f"{COLAB}/zero-to-agent/blob/main/colab/02-context-budget-economics.ipynb",
+        ),
+    },
 ]
 
 NGINX = {

@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>zyaochen · 项目</title>
-  <meta name="description" content="陈子瑶（zyaochen）的项目主页：LLM 系列（LLM 长文，从零掌握大模型，从 0 开始 vLLM / SGLang / llama.cpp / GPU 优化）的书稿与配套代码，十二本面向 SRE 的电子书（SRE-RunBook 到 SRE-Edge），四卷 SRE 编外体系（分布式算法演进录、世界级生产事故解剖录、SRE 架构评审与故障推演、可靠性形式化验证与故障仿真），基于 nginx 1.31.10 源码的运维篇、开发篇与云原生篇，以及几个 agent 工具：上下文画布 Weft、飞书里驱动本机 agent 的 weaverbird、多网关中继 llm-relay、任务总管 Jarvis 和一组 agent skill。" />
+  <meta name="description" content="陈子瑶（zyaochen）的项目主页：LLM 系列（LLM 长文，从零掌握大模型，从 0 开始 vLLM / SGLang / llama.cpp / GPU 优化 / 后训练与 RL 系统 / Agent 运行时）的书稿与配套代码，十二本面向 SRE 的电子书（SRE-RunBook 到 SRE-Edge），四卷 SRE 编外体系（分布式算法演进录、世界级生产事故解剖录、SRE 架构评审与故障推演、可靠性形式化验证与故障仿真），基于 nginx 1.31.10 源码的运维篇、开发篇与云原生篇，以及几个 agent 工具：上下文画布 Weft、飞书里驱动本机 agent 的 weaverbird、多网关中继 llm-relay、任务总管 Jarvis 和一组 agent skill。" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <script>
     try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
@@ -60,7 +60,7 @@
   <section id="read">
     <div class="wrap">
       <h2>在线阅读</h2>
-      <p class="sub">二十三套书稿都有在线版，带侧边目录、全文搜索和深浅色切换；点开直接从总览读起。</p>
+      <p class="sub">二十五套书稿都有在线版，带侧边目录、全文搜索和深浅色切换；点开直接从总览读起。</p>
       <ul class="shelf">{{SHELF}}</ul>
     </div>
   </section>
@@ -134,7 +134,7 @@ ln -s "$PWD/skills/skills/lark-figure" ~/.claude/skills/lark-figure</pre>
   <section id="llm">
     <div class="wrap">
       <h2>LLM 系列</h2>
-      <p class="sub">六套书稿，从原理讲到能跑的代码。llm-atlas 是按主题写的长文，不配代码，讲清一个方向的原理、取舍和数字出处；zero-to-llm 是从数学到交付的大模型基础课，正文代码可以逐字复算；另外四套「从 0 开始」拆推理引擎和 GPU，每章一个代码目录，配能在 CPU 上跑的模拟器或实验脚本、单元测试和 Colab notebook。每套都有在线阅读版（侧边目录、全文搜索），「章节目录」里的链接直接打开对应章节；Markdown 原稿和配图在各仓库的 <code>book/</code> 下。</p>
+      <p class="sub">八套书稿，从原理讲到能跑的代码。llm-atlas 是按主题写的长文，不配代码，讲清一个方向的原理、取舍和数字出处；zero-to-llm 是从数学到交付的大模型基础课，正文代码可以逐字复算；另外六套「从 0 开始」覆盖推理引擎（vLLM / SGLang / llama.cpp）、GPU 优化、后训练与 RL 系统以及 Agent 运行时，每章一个代码目录，配能在 CPU 上跑的模拟器或实验脚本、单元测试和 Colab notebook。每套都有在线阅读版（侧边目录、全文搜索），「章节目录」里的链接直接打开对应章节；Markdown 原稿和配图在各仓库的 <code>book/</code> 下。</p>
       <div class="grid">{{SERIES_CARDS}}
       </div>
     </div>
@@ -219,7 +219,7 @@ Kimi K3        27648 B/token =   27.0 KiB/token
         </div>
       </div>
       <div class="card" style="margin-top: 20px">
-        <h3>不想在本地装环境：五套 zero-to-* 系列都有 Colab</h3>
+        <h3>不想在本地装环境：七套 zero-to-* 系列都有 Colab</h3>
         <p>每章的 notebook 在默认 CPU 运行时即可打开：克隆仓库、按需装依赖、跑本章单元测试或核对脚本、运行正文里的 CPU 命令。</p>
         <div class="btns">
           <a class="btn primary" href="https://colab.research.google.com/github/zyaochen/zero-to-vllm/blob/main/colab/02-ledger.ipynb">vLLM 第 2 章</a>
@@ -227,6 +227,8 @@ Kimi K3        27648 B/token =   27.0 KiB/token
           <a class="btn" href="https://colab.research.google.com/github/zyaochen/zero-to-llama/blob/main/colab/02-ledger.ipynb">llama.cpp 第 2 章</a>
           <a class="btn" href="https://colab.research.google.com/github/zyaochen/zero-to-gpu/blob/main/colab/02-ledger.ipynb">GPU 第 2 章</a>
           <a class="btn" href="https://colab.research.google.com/github/zyaochen/zero-to-llm/blob/main/colab/08-attention.ipynb">大模型 第 8 章</a>
+          <a class="btn" href="https://colab.research.google.com/github/zyaochen/zero-to-rl/blob/main/colab/01-posttrain-ledger.ipynb">后训练与 RL 第 1 章</a>
+          <a class="btn" href="https://colab.research.google.com/github/zyaochen/zero-to-agent/blob/main/colab/02-context-budget-economics.ipynb">Agent 运行时 第 2 章</a>
         </div>
         <p class="note">各章 notebook 的入口也在上面每套系列的「章节目录」里。</p>
       </div>
@@ -238,7 +240,7 @@ Kimi K3        27648 B/token =   27.0 KiB/token
       <h2>使用前要知道的</h2>
       <div class="card">
         <ul class="plain">
-          <li><b>zero-to-* 是学习用的配套代码，不是库。</b>模拟器复现的是引擎主干里的关键账本，结果要和真实日志对账才算数。四个引擎和 GPU 仓库的 README 写了版本基线（具体到 commit），换了版本数字可能对不上。</li>
+          <li><b>zero-to-* 是学习用的配套代码，不是库。</b>模拟器复现的是引擎主干里的关键账本，结果要和真实日志对账才算数。引擎、GPU、后训练 RL 与 Agent 仓库的 README 写了版本或规格基线，换了版本数字可能对不上。</li>
           <li><b>zero-to-llm 后半部分的业务场景输入为建模设定。</b>日均调用量、SLA 门槛与单价等前提为教学场景设定，核心对比由配套确定性仿真与算法脚本实算产出，其余局部示意案例均已在正文标明。</li>
           <li><b>Colab notebook 只放 CPU 能跑的命令。</b>要 GPU、模型文件或运行中服务的命令没有放进去，要自己找机器跑。</li>
           <li><b>部分大模型章节还没有 GPU 实测。</b>例如 llama.cpp 系列的双模型部署层只做启动前的字节推算，实测前标为 <code>pending_gpu_measurement</code>；以各章正文的说明为准。</li>
