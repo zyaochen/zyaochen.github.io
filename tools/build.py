@@ -173,7 +173,7 @@ SRE = {
     "unit": "篇",
     "wide": True,
     "desc": "以四步主线组织可靠性工作：先写下目标（SLO、RTO/RPO），再按统一口径和粒度量出现状，算出差距，并持续收回。全书覆盖地基（SLO 算术、故障域、排障、告警、事故与变更）、韧性（容灾、多活、切流、数据面与演练）、云原生（控制器、网格、IaC 与云故障）以及 AI 时代的运维工程与大规模组织演进，每篇附可直接照做的排障清单。",
-    "book": "{n} 篇：28 篇正文 + 2 篇索引卷（清单总表与公开事故案例库、可靠性算术速查），另有总览",
+    "book": "{n} 篇：29 篇正文 + 2 篇索引卷（清单总表与公开事故案例库、可靠性算术速查），另有总览",
     "code": None,
     "meta": [
         ("配图", "{figs} 张，从 spec 生成，SVG 提交在仓库里"),
@@ -183,7 +183,7 @@ SRE = {
         ),
         (
             "复算脚本",
-            "<code>tools/arith.py</code> 与 <code>calc/01–26, 29–30.py</code> 只用标准库，书里的算例由单测逐个断言",
+            "<code>tools/arith.py</code> 与 <code>calc/01–26, 29–31.py</code> 只用标准库，书里的算例由单测逐个断言",
         ),
     ],
     "btn3": ("清单总表与案例库", f"{SITE}/sre-runbook/27-runbook-index/"),
@@ -196,7 +196,7 @@ NET = {
     "unit": "篇",
     "wide": True,
     "desc": "沿着数据包从单机内核走到跨洲骨干网与万卡集群的路径，讲清网络故障怎么发生、怎么收敛。内容依次覆盖协议栈基础（MTU、ECMP、TCP/QUIC、Linux 网络栈）、数据中心（Clos、eBGP+BFD、EVPN/DPU、微突发）、多数据中心（骨干网、公网 BGP/Anycast、多活与 DDoS）、云原生网络（CNI、eBPF、Gateway/Mesh）以及 AI 集合通信与 RoCEv2/RDMA 运维。",
-    "book": "{n} 篇：20 篇正文 + 2 篇索引卷（排障清单总表与 32 起公开网络事故、网络工程算术速查），另有总览（NET-00）",
+    "book": "{n} 篇：21 篇正文 + 2 篇索引卷（排障清单总表与公开网络事故、网络工程算术速查），另有总览（NET-00）",
     "code": None,
     "meta": [
         ("配图", "{figs} 张，从 spec 生成，SVG 提交在仓库里"),
@@ -206,7 +206,7 @@ NET = {
         ),
         (
             "复算脚本",
-            "<code>tools/arith.py</code> 与 <code>calc/01–20.py</code> 覆盖 BDP、微突发、ECMP 碰撞、PFC 水线与集合通信耗时，只用标准库",
+            "<code>tools/arith.py</code> 与 <code>calc/01–20, 23.py</code> 覆盖 BDP、微突发、ECMP 碰撞、PFC 水线、DNS/xDS 风暴与集合通信耗时，只用标准库",
         ),
     ],
     "btn3": ("排障总表与事故库", f"{SITE}/sre-network/21-runbook-outage-index/"),
@@ -219,7 +219,7 @@ SYS = {
     "unit": "篇",
     "wide": True,
     "desc": "深入 Linux 单机内核、虚拟化、容器运行时与 AI 算力节点的底层故障机制。依次展开 CPU/调度/内存/存储 I/O 与 eBPF 剖析、NUMA/PCIe/KVM/VFIO 与启动链路、Namespace/cgroups v2/容器存储与微虚机沙箱、Kubernetes 拓扑调度与在离线混部，以及多卡 GPU 节点、高速 Checkpoint 与静默硬件错误治理。",
-    "book": "{n} 篇：20 篇正文 + 2 篇索引卷（系统排障总表与案例库、系统工程算术速查），另有总览（SYS-00）",
+    "book": "{n} 篇：21 篇正文 + 2 篇索引卷（系统排障总表与案例库、系统工程算术速查），另有总览（SYS-00）",
     "code": None,
     "meta": [
         ("配图", "{figs} 张，从 spec 生成，SVG 提交在仓库里"),
@@ -229,7 +229,7 @@ SYS = {
         ),
         (
             "复算脚本",
-            "<code>tools/arith.py</code> 与 <code>calc/01–20.py</code> 覆盖扩展律、CFS 节流、页表与脏页墙、NVMe 写放大、EPT 与 Checkpoint 算术，只用标准库",
+            "<code>tools/arith.py</code> 与 <code>calc/01–20, 23.py</code> 覆盖扩展律、CFS 节流、页表与脏页墙、NVMe 写放大、机群内核升级与 Checkpoint 算术，只用标准库",
         ),
     ],
     "btn3": ("排障总表与案例库", f"{SITE}/sre-system/21-system-runbook-index/"),
@@ -242,7 +242,7 @@ DATA = {
     "unit": "篇",
     "wide": True,
     "desc": "从单机存储引擎到跨地域分布式数据面，拆解持久化、复制、一致性与恢复的真实边界。覆盖 B+Tree/LSM/WAL 与 MVCC 并发控制、Raft 共识与时钟租约、主从高可用/在线 DDL/分布式 SQL 与多活对账、Redis/Kafka/列存与检索运维，以及面向 AI 的对象存储、湖仓、向量检索与无主复制/有状态流处理专题。",
-    "book": "{n} 篇：22 篇正文 + 2 篇索引卷（数据排障总表与案例库、数据与存储算术速查），另有总览（DATA-00）",
+    "book": "{n} 篇：23 篇正文 + 2 篇索引卷（数据排障总表与案例库、数据与存储算术速查），另有总览（DATA-00）",
     "code": None,
     "meta": [
         ("配图", "{figs} 张，从 spec 生成，SVG 提交在仓库里"),
@@ -252,7 +252,7 @@ DATA = {
         ),
         (
             "复算脚本",
-            "<code>tools/arith.py</code> 与 <code>calc/01–20, 23–24.py</code> 覆盖 RUM 写放大、连接池排队、法定人数容错、复制延迟、缓存击穿与对象存储 EC，只用标准库",
+            "<code>tools/arith.py</code> 与 <code>calc/01–20, 23–25.py</code> 覆盖 RUM 写放大、连接池排队、法定人数容错、复制延迟、并行文件系统 MDS 与对象存储 EC，只用标准库",
         ),
     ],
     "btn3": ("排障总表与案例库", f"{SITE}/sre-data/21-data-runbook-index/"),
@@ -357,7 +357,7 @@ AI = {
     "unit": "篇",
     "wide": True,
     "desc": "聚焦大规模模型训练与在线推理集群的可靠性与成本工程。全书涵盖 GPU 池化/Gang 调度与拓扑感知、分布式训练容错/慢卡/静默损坏与检查点 ETTR、推理排队/PD 分离/KV 缓存复用/投机解码与权重冷启动、模型网关限流与量化评测门禁，以及多模态、Agent 运行时容错、单位 Token 成本与多区域容灾。",
-    "book": "{n} 篇：25 篇正文 + 2 篇索引卷（AI 基础设施 Runbook 总表与公开事故案例库、可靠性算术速查），另有总览（AI-00）",
+    "book": "{n} 篇：27 篇正文 + 2 篇索引卷（AI 基础设施 Runbook 总表与公开事故案例库、可靠性算术速查），另有总览（AI-00）",
     "code": None,
     "meta": [
         ("配图", "{figs} 张，从 spec 生成，SVG 提交在仓库里"),
@@ -367,7 +367,7 @@ AI = {
         ),
         (
             "复算脚本",
-            "<code>tools/arith.py</code> 与 <code>calc/01–20, 23–27.py</code> 覆盖整机碎片、ETTR、KV 显存、PD 配比与单位 Token 成本，只用标准库",
+            "<code>tools/arith.py</code> 与 <code>calc/01–20, 23–29.py</code> 覆盖整机碎片、ETTR、KV 显存、PD 配比、MoE EP 路由、RL 训推一体与单位 Token 成本，只用标准库",
         ),
     ],
     "btn3": ("Runbook 总表与案例库", f"{SITE}/sre-ai-infra/21-ai-runbook-index/"),
@@ -553,7 +553,35 @@ VERIFY = {
     "btn4": ("交互游乐场（11 大实验）", f"{SITE}/reliability-verification/playground/"),
 }
 
-SRE_EXT_BOOKS = [DIST, OUTAGE, DRILLS, VERIFY]
+DEBUG_LABS = {
+    "repo": "sre-debugging-labs",
+    "name": "生产故障现场取证与排障实录",
+    "unit": "篇",
+    "wide": True,
+    "desc": "站在深夜值班终端前，以 18 起跨六大基础设施域（Linux 内核、网络边界、语言运行时、存储数据面、云原生控制面、AI/GPU 集群）的典型生产故障现场，训练「30 秒只读保全 → 1 分钟业务止血 → 5–15 分钟假设树证伪 2–3 条干扰假线索 → 跨层定量取证闭环」的一线排障肌肉记忆。",
+    "book": "{n} 篇：18 篇六大故障域现场取证实战 + 1 篇症状反查总表与命令矩阵，另有总览（DBG-00）",
+    "code": None,
+    "meta": [
+        (
+            "配图",
+            "{figs} 张，基于 <code>sketch-figure v0.2.0</code>（XML 文本碰撞检查 + <code>series_plot</code> 实跑波形）确定性生成",
+        ),
+        (
+            "取证引擎",
+            "<code>tools/forensics.py --verify-all</code>（纯标准库，18 个场景字节级可复现终端快照、假线索证伪与波形导出）",
+        ),
+        (
+            "边界",
+            "全书 18 案为按真实生产机理脱敏合成的【示意】现场，不涉及具体企业线上数据；底层系统原理通过跨书回链直达 12 本正传",
+        ),
+    ],
+    "btn3": (
+        "18 案症状反查与命令矩阵",
+        f"{SITE}/sre-debugging-labs/19-forensics-symptom-atlas/",
+    ),
+}
+
+SRE_EXT_BOOKS = [DIST, OUTAGE, DRILLS, VERIFY, DEBUG_LABS]
 
 
 def chapters(s):
