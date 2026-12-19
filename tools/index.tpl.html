@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>zyaochen · 项目</title>
-  <meta name="description" content="陈子瑶（zyaochen）的项目主页：LLM 系列（LLM 长文，从零掌握大模型，从 0 开始 vLLM / SGLang / llama.cpp / GPU 优化）的书稿与配套代码，十二本面向 SRE 的电子书（SRE-RunBook 到 SRE-Edge），分布式算法通史与工业变种专著（分布式算法演进录），基于 nginx 1.31.10 源码的运维篇、开发篇与云原生篇，以及几个 agent 工具：上下文画布 Weft、飞书里驱动本机 agent 的 weaverbird、多网关中继 llm-relay、任务总管 Jarvis 和一组 agent skill。" />
+  <meta name="description" content="陈子瑶（zyaochen）的项目主页：LLM 系列（LLM 长文，从零掌握大模型，从 0 开始 vLLM / SGLang / llama.cpp / GPU 优化）的书稿与配套代码，十二本面向 SRE 的电子书（SRE-RunBook 到 SRE-Edge），四卷 SRE 编外体系（分布式算法演进录、世界级生产事故解剖录、SRE 架构评审与故障推演、可靠性形式化验证与故障仿真），基于 nginx 1.31.10 源码的运维篇、开发篇与云原生篇，以及几个 agent 工具：上下文画布 Weft、飞书里驱动本机 agent 的 weaverbird、多网关中继 llm-relay、任务总管 Jarvis 和一组 agent skill。" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <script>
     try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
@@ -21,7 +21,7 @@
         <li><a href="#agent">Agent 工具</a></li>
         <li><a href="#llm">LLM 系列</a></li>
         <li><a href="#sre">SRE 系列</a></li>
-        <li><a href="#dist">分布式算法</a></li>
+        <li><a href="#sre-ext">SRE 编外体系</a></li>
         <li><a href="#nginx">nginx</a></li>
         <li><a href="#try">30 秒试一下</a></li>
         <li><a href="#limits">使用前要知道的</a></li>
@@ -38,14 +38,14 @@
     <div class="wrap">
       <h1>陈子瑶<span class="handle">zyaochen</span></h1>
       <p class="lead">
-        我是一名 SRE，主要做全球高可用机房架构、数据面可靠性和度量。这里放业余时间做的几块事：{{SERIES_TOTAL}} 套 LLM 与推理引擎书稿（配能在 CPU 上跑的代码）、{{SRE_SERIES_TOTAL}} 本覆盖全栈的 SRE 电子书、1 本手绘插画版《分布式算法演进录》、基于 nginx 1.31.10 源码的运维/开发/云原生教程，以及给 Claude Code / Codex 用的几个日常工具（Weft、weaverbird、llm-relay、Jarvis 和一组 skill）。
+        我是一名 SRE，主要做全球高可用机房架构、数据面可靠性和度量。这里放业余时间做的几块事：{{SERIES_TOTAL}} 套 LLM 与推理引擎书稿（配能在 CPU 上跑的代码）、{{SRE_SERIES_TOTAL}} 本覆盖全栈的 SRE 电子书、{{SRE_EXT_SERIES_TOTAL}} 卷手绘插画版 SRE 编外体系（分布式算法演进录、世界级生产事故解剖录、架构评审与故障推演、形式化验证与故障仿真）、基于 nginx 1.31.10 源码的运维/开发/云原生教程，以及给 Claude Code / Codex 用的几个日常工具（Weft、weaverbird、llm-relay、Jarvis 和一组 skill）。
       </p>
       <ul class="stats">
         <li><b>{{SERIES_TOTAL}} 套</b>LLM 系列书稿</li>
         <li><b>{{SRE_SERIES_TOTAL}} 本 · {{SRE_BOOK_TOTAL}} 篇</b>SRE 系列电子书</li>
+        <li><b>{{SRE_EXT_SERIES_TOTAL}} 卷 · {{SRE_EXT_BOOK_TOTAL}} 篇</b>SRE 编外体系</li>
         <li><b>{{BOOK_TOTAL}} 章</b>书稿，可在线阅读</li>
         <li><b>{{NB_TOTAL}} 个</b>Colab notebook</li>
-        <li><b>1 本</b>分布式算法演进录</li>
         <li><b>1 套</b>nginx 源码教程</li>
         <li><b>5 个</b>agent 工具</li>
       </ul>
@@ -60,7 +60,7 @@
   <section id="read">
     <div class="wrap">
       <h2>在线阅读</h2>
-      <p class="sub">二十套书稿都有在线版，带侧边目录、全文搜索和深浅色切换；点开直接从总览读起。</p>
+      <p class="sub">二十三套书稿都有在线版，带侧边目录、全文搜索和深浅色切换；点开直接从总览读起。</p>
       <ul class="shelf">{{SHELF}}</ul>
     </div>
   </section>
@@ -153,11 +153,12 @@ ln -s "$PWD/skills/skills/lark-figure" ~/.claude/skills/lark-figure</pre>
     </div>
   </section>
 
-  <section id="dist">
+  <section id="sre-ext">
     <div class="wrap">
-      <h2>分布式算法</h2>
-      <p class="sub">写给对分布式算法历史、机理反例与大厂源码魔改感兴趣的读者：不写值班 Runbook，专注讲清每次算法演进被前一代的什么痛点逼出来、同一篇论文（如 Raft、Paxos、Dynamo、2PC）在不同企业手里为何长出截然不同的变种，以及面向真实业务约束的选型取舍。全书配手绘风矢量插画与零依赖 Python 仿真脚本。</p>
-      <div class="grid">{{DIST_CARD}}
+      <span id="dist"></span>
+      <h2>SRE 编外体系</h2>
+      <p class="sub">十二卷 SRE 正传之外的四本独立手绘插画专著，不写值班 Runbook 清单，而是换四个互补维度与正传双向互链：<b>《分布式算法演进录》</b>讲协议起源、反例与大厂源码魔改，<b>《世界级生产事故解剖录》</b>逐分钟解剖 22 起跨层公开大停机，<b>《SRE 架构评审与故障推演》</b>提供 50 道带三档标尺的开放推演题，<b>《可靠性形式化验证与故障仿真》</b>用 9 套 CI 实跑的 TLA+ 双配置反例与 10 个离散事件仿真把可靠性推进到机器可证明。四本书统一采用纯标准库手绘矢量引擎 <code>tools/sketch_svg.py</code>。</p>
+      <div class="grid">{{SRE_EXT_CARDS}}
       </div>
     </div>
   </section>
@@ -246,7 +247,7 @@ Kimi K3        27648 B/token =   27.0 KiB/token
           <li><b>SRE-RunBook 讲方法，不讲某个团队的做法。</b>书里没有工作中的案例，阈值和算例是公开资料里的或标为示意；26 起公开事故是为说明机制挑的，不代表事故的总体分布。</li>
           <li><b>其余十一本 SRE 专著（Network / System / Data / Security / Observability / Control / Facility / AI Infra / Runtime / Platform / Edge）只用公开标准、论文、开源源码与故障报告。</b>算例由标准库脚本 <code>tools/arith.py</code>（及各篇 <code>calc/NN.py</code>）复算，正文写明了前提条件与失效边界，不替代真实硬件压测；各篇的内核、网络、存储、安全、控制器、运行时、平台与边缘变更命令上线前需先在实验环境演练，设施侧操作以现场操作规程为准。</li>
           <li><b>weaverbird、llm-relay、Jarvis 和 skills 是个人工具。</b>只在我自己的电脑上长期用过，版本之间不保证配置和命令兼容；weaverbird 不设使用名单时任何能给机器人发消息的人都能在你电脑上执行命令，Jarvis 的门禁是正则约定、不是沙箱。</li>
-          <li><b>《分布式算法演进录》专注算法历史、不变量反例与企业实现差异，不替代 SRE-Data 的值班排障清单。</b>配套 <code>tools/sim.py</code> 是轻量离散教学模拟器，用于在几秒内复现协议不变量与边界反例，不等价于生产压测。</li>
+          <li><b>四卷 SRE 编外体系不替代十二卷正传的值班排障清单。</b>《分布式算法演进录》专注算法历史、不变量反例与企业实现差异；《世界级生产事故解剖录》只采用公开一手复盘与监管报告，推演参数均标「示意」；《SRE 架构评审与故障推演》的 50 道题为按机理构造的开放评审场景；《可靠性形式化验证与故障仿真》的 TLA+ 有限状态模型与 <code>tools/sim.py</code> 离散仿真用于定位并发反例与相变拐点，不等价于生产硬件压测。</li>
           <li><b>nginx-devops 的实验只在 macOS arm64 上跑过。</b>Linux 上事件模块是 epoll，debug 日志和页大小相关的数字会不同；图从 spec 生成，生成引擎没有公开。</li>
         </ul>
       </div>

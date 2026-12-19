@@ -429,6 +429,89 @@ DIST = {
     "btn4": ("交互游乐场（24 大实验）", f"{SITE}/distributed-algorithms/playground/"),
 }
 
+OUTAGE = {
+    "repo": "outage-anatomy",
+    "name": "世界级生产事故解剖录",
+    "unit": "篇",
+    "wide": True,
+    "desc": "精选 2012–2025 年间 22 起影响全球且横跨多层基础设施的公开生产事故，按「潜伏脆弱点 → 逐分钟 UTC 全栈时间线 → 跨层级联放大与自锁机理 → 多锚点反事实推演 → 回归 SRE 正传」五步解剖现代基础设施的真实失效规律，并在索引卷提炼 12 类系统性放大器与 12 本 SRE 正传双向反查总表。",
+    "book": "{n} 篇：22 篇跨层事故解剖 + 1 篇级联分类学与 12 书反查总表，另有总览（PM-00）",
+    "code": None,
+    "meta": [
+        (
+            "配图",
+            "{figs} 张，纯标准库手绘风引擎 <code>tools/sketch_svg.py</code> 确定性生成，CI 字节级校验",
+        ),
+        (
+            "复算脚本",
+            "<code>calc/01–22.py</code> 与 <code>tools/arith.py</code>（12 个跨层放大器模型）只用标准库，支持 <code>--json</code> 复算",
+        ),
+        (
+            "来源",
+            "只用官方事故复盘、状态页、监管报告与权威第三方观测；示意参数已明标，值班排障请回链 12 本 SRE 正传",
+        ),
+    ],
+    "btn3": ("级联分类学与 12 书反查总表", f"{SITE}/outage-anatomy/23-cascade-taxonomy-index/"),
+}
+
+DRILLS = {
+    "repo": "sre-review-drills",
+    "name": "SRE 架构评审与故障推演",
+    "unit": "篇",
+    "wide": True,
+    "desc": "覆盖全部 12 层基础设施的 50 道生产级开放推演题（10 章 × 5 题），不给标准答案，训练在约束冲突下的 5 分钟止血定界、15 分钟信封背面定量取舍与长期架构根治。每题均配三轮递进追问、Pass / Strong / Staff 三档可观察评估标尺、致命反模式与直达 12 本 SRE 正传的 Runbook 回链。",
+    "book": "{n} 篇：10 篇专题（共 50 道开放推演）+ 1 篇能力矩阵、60 分钟主持手册与评分校准表，另有总览（DRILL-00）",
+    "code": None,
+    "meta": [
+        (
+            "配图",
+            "{figs} 张，纯标准库手绘风引擎 <code>tools/sketch_svg.py</code> 确定性生成，CI 字节级校验",
+        ),
+        (
+            "复算脚本",
+            "<code>calc/01–10.py</code> 覆盖全书 50 题信封背面算术，<code>tools/arith.py</code> 汇总 12 个高频评审模型，只用标准库",
+        ),
+        (
+            "用途",
+            "面向架构评审（ARB）、高级 SRE 面试与团队 60 分钟桌面故障推演；示意场景不冒充未公开企业案例",
+        ),
+    ],
+    "btn3": (
+        "50 题矩阵与 60 分钟主持手册",
+        f"{SITE}/sre-review-drills/11-rubric-calibration-index/",
+    ),
+}
+
+VERIFY = {
+    "repo": "reliability-verification",
+    "name": "可靠性形式化验证与故障仿真",
+    "unit": "篇",
+    "wide": True,
+    "desc": "用机器可复现证明补齐单元测试与架构评审的并发盲区：前半卷以 9 套 TLA+ 双配置规约（Buggy 反例 Trace vs Fixed 穷举 0 违背）证明切换、租约 Fencing、脑裂、双写迁移、Saga、配置毒丸、证书轮换与切流互斥；后半卷以 10 个纯标准库离散事件仿真与实跑手绘相变曲线揭示重试亚稳态、队头阻塞、缓存惊群、HPA 振荡、自适应限流、万卡 ETTR 与 DST 种子猎雷。",
+    "book": "{n} 篇：16 篇可执行验证正文 + 1 篇验证清单与方法选型树，另有总览（VER-00）",
+    "code": None,
+    "meta": [
+        (
+            "配图",
+            "{figs} 张，内置第 8 种 <code>series_plot</code> 实跑相变曲线图型，<code>tools/sketch_svg.py --check</code> 字节级校验",
+        ),
+        (
+            "可执行验证",
+            "<code>labs/tla/run_tlc.py --verify</code>（9 套 TLA+ / 18 个配置 CI 真跑）与 <code>tools/sim.py --verify-all</code>（10 个 DES 仿真）",
+        ),
+        (
+            "边界",
+            "有限状态模型检验与离散仿真验证架构不变量与动力学拐点，不替代生产压测与真实混沌演练",
+        ),
+    ],
+    "btn3": (
+        "TLA+/DES 验证清单与选型树",
+        f"{SITE}/reliability-verification/17-verification-atlas-index/",
+    ),
+}
+
+SRE_EXT_BOOKS = [DIST, OUTAGE, DRILLS, VERIFY]
+
 
 def chapters(s):
     """Return [(path, number, stage, title)] parsed from the chapter headings.
@@ -525,7 +608,7 @@ def series_card(s):
 def shelf():
     """Compact links to every online edition, listed in page order."""
     items = []
-    for s in [*SERIES, *SRE_BOOKS, DIST, NGINX]:
+    for s in [*SERIES, *SRE_BOOKS, *SRE_EXT_BOOKS, NGINX]:
         n = len(chapters(s))
         unit = s.get("unit", "章")
         items.append(
@@ -536,7 +619,7 @@ def shelf():
 
 
 def totals():
-    book = sum(len(chapters(s)) for s in [*SERIES, *SRE_BOOKS, DIST, NGINX])
+    book = sum(len(chapters(s)) for s in [*SERIES, *SRE_BOOKS, *SRE_EXT_BOOKS, NGINX])
     nb = sum(len(list((ROOT / s["repo"] / "colab").glob("*.ipynb"))) for s in SERIES)
     return len(SERIES), book, nb
 
@@ -545,7 +628,7 @@ def main():
     global ROOT
     args = sys.argv[1:]
     if args == ["--repos"]:
-        print(" ".join(s["repo"] for s in [*SERIES, *SRE_BOOKS, DIST, NGINX]))
+        print(" ".join(s["repo"] for s in [*SERIES, *SRE_BOOKS, *SRE_EXT_BOOKS, NGINX]))
         return
     check = "--check" in args
     paths = [a for a in args if a != "--check"]
@@ -556,6 +639,8 @@ def main():
     cards = "".join(series_card(s) for s in SERIES)
     sre_cards = "".join(series_card(s) for s in SRE_BOOKS)
     sre_total = sum(len(chapters(s)) for s in SRE_BOOKS)
+    sre_ext_cards = "".join(series_card(s) for s in SRE_EXT_BOOKS)
+    sre_ext_total = sum(len(chapters(s)) for s in SRE_EXT_BOOKS)
     tpl = (TOOLS / "index.tpl.html").read_text(encoding="utf-8")
     html = (
         tpl.replace("{{SERIES_CARDS}}", cards)
@@ -563,6 +648,9 @@ def main():
         .replace("{{SRE_CARDS}}", sre_cards)
         .replace("{{SRE_SERIES_TOTAL}}", str(len(SRE_BOOKS)))
         .replace("{{SRE_BOOK_TOTAL}}", str(sre_total))
+        .replace("{{SRE_EXT_CARDS}}", sre_ext_cards)
+        .replace("{{SRE_EXT_SERIES_TOTAL}}", str(len(SRE_EXT_BOOKS)))
+        .replace("{{SRE_EXT_BOOK_TOTAL}}", str(sre_ext_total))
         .replace("{{SRE_TOTAL}}", str(len(chapters(SRE))))
         .replace("{{NET_TOTAL}}", str(len(chapters(NET))))
         .replace("{{SYS_TOTAL}}", str(len(chapters(SYS))))
@@ -575,7 +663,6 @@ def main():
         .replace("{{RT_TOTAL}}", str(len(chapters(RT))))
         .replace("{{PLT_TOTAL}}", str(len(chapters(PLT))))
         .replace("{{EDGE_TOTAL}}", str(len(chapters(EDGE))))
-        .replace("{{DIST_CARD}}", series_card(DIST))
         .replace("{{NGINX_CARD}}", series_card(NGINX))
         .replace("{{BOOK_TOTAL}}", str(book))
         .replace("{{NB_TOTAL}}", str(nb))
