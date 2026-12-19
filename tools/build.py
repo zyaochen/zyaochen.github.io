@@ -173,7 +173,7 @@ SRE = {
     "unit": "篇",
     "wide": True,
     "desc": "以四步主线组织可靠性工作：先写下目标（SLO、RTO/RPO），再按统一口径和粒度量出现状，算出差距，并持续收回。全书覆盖地基（SLO 算术、故障域、排障、告警、事故与变更）、韧性（容灾、多活、切流、数据面与演练）、云原生（控制器、网格、IaC 与云故障）以及 AI 时代的运维工程与大规模组织演进，每篇附可直接照做的排障清单。",
-    "book": "{n} 篇：29 篇正文 + 2 篇索引卷（清单总表与公开事故案例库、可靠性算术速查），另有总览",
+    "book": "{n} 篇：30 篇正文 + 2 篇索引卷（清单总表与公开事故案例库、可靠性算术速查），另有总览",
     "code": None,
     "meta": [
         ("配图", "{figs} 张，从 spec 生成，SVG 提交在仓库里"),
@@ -183,7 +183,7 @@ SRE = {
         ),
         (
             "复算脚本",
-            "<code>tools/arith.py</code> 与 <code>calc/01–26, 29–31.py</code> 只用标准库，书里的算例由单测逐个断言",
+            "<code>tools/arith.py</code> 与 <code>calc/01–26, 29–32.py</code> 只用标准库，书里的算例由单测逐个断言",
         ),
     ],
     "btn3": ("清单总表与案例库", f"{SITE}/sre-runbook/27-runbook-index/"),
@@ -265,7 +265,7 @@ SEC = {
     "unit": "篇",
     "wide": True,
     "desc": "把安全机制放在生产高可用视角下审视：既讲如何收紧信任边界，也讲安全组件自身失效时如何避免集群自锁。全书涵盖工程密码学与 TLS/PKI/KMS、OIDC/SPIFFE 零信任与动态凭据、Linux 权限/LSM/eBPF 运行时防护与审计、Kubernetes 控制面与软件供应链、破坏性攻击下的不可变保险库/洁净室恢复与数据主权治理，以及机密计算、模型权重保护与 Agent 执行隔离。",
-    "book": "{n} 篇：21 篇正文 + 2 篇索引卷（安全排障总表与案例库、安全工程算术速查），另有总览（SEC-00）",
+    "book": "{n} 篇：22 篇正文 + 2 篇索引卷（安全排障总表与案例库、安全工程算术速查），另有总览（SEC-00）",
     "code": None,
     "meta": [
         ("配图", "{figs} 张，从 spec 生成，SVG 提交在仓库里"),
@@ -275,7 +275,7 @@ SEC = {
         ),
         (
             "复算脚本",
-            "<code>tools/arith.py</code> 与 <code>calc/01–20, 23.py</code> 覆盖密码熵与生日界、TLS 握手开销、证书轮换窗口、JWKS 击穿、KMS 信封降频、Webhook 级联可用性与洁净室恢复算术，只用标准库",
+            "<code>tools/arith.py</code> 与 <code>calc/01–20, 23–24.py</code> 覆盖密码熵与生日界、TLS 握手开销、证书轮换窗口、JWKS 击穿、KMS 信封降频、Webhook 级联可用性、洁净室恢复与多 Agent 零信任证据算术，只用标准库",
         ),
     ],
     "btn3": ("排障总表与案例库", f"{SITE}/sre-security/21-security-runbook-index/"),
@@ -311,7 +311,7 @@ CTL = {
     "unit": "篇",
     "wide": True,
     "desc": "把限流、弃载、重试、熔断、扩缩、发布和切流统一放进「传感、控制器、执行器」的反馈回路里分析，重点拆解时延、振荡与自动化爆炸半径。涵盖排队论与亚稳态故障、自适应并发限制与重试预算、HPA/KEDA 与 Kubernetes 控制面过载、渐进发布与金丝雀序贯检验，以及功率封顶、训练作业控制与全局切流。",
-    "book": "{n} 篇：20 篇正文 + 2 篇索引卷（控制面 Runbook 总表与控制器失效案例库、控制工程算术速查），另有总览（CTL-00）",
+    "book": "{n} 篇：21 篇正文 + 2 篇索引卷（控制面 Runbook 总表与控制器失效案例库、控制工程算术速查），另有总览（CTL-00）",
     "code": None,
     "meta": [
         ("配图", "{figs} 张，从 spec 生成，SVG 提交在仓库里"),
@@ -321,7 +321,7 @@ CTL = {
         ),
         (
             "复算脚本",
-            "<code>tools/arith.py</code> 与 <code>calc/01–20.py</code> 覆盖利特尔定律与排队尾延迟、重试放大与重试预算、HPA 期望副本、金丝雀样本量与 SPRT、功率封顶，只用标准库",
+            "<code>tools/arith.py</code> 与 <code>calc/01–20, 23.py</code> 覆盖利特尔定律与排队尾延迟、重试放大与重试预算、HPA 期望副本、金丝雀样本量与 SPRT、功率封顶与概率型 Agent Simplex 安全壳，只用标准库",
         ),
     ],
     "btn3": ("Runbook 总表与案例库", f"{SITE}/sre-control/21-control-runbook-index/"),
@@ -529,8 +529,8 @@ VERIFY = {
     "name": "可靠性形式化验证与故障仿真",
     "unit": "篇",
     "wide": True,
-    "desc": "用机器可复现证明补齐单元测试与架构评审的并发盲区：前半卷以 9 套 TLA+ 双配置规约（Buggy 反例 Trace vs Fixed 穷举 0 违背）证明切换、租约 Fencing、脑裂、双写迁移、Saga、配置毒丸、证书轮换与切流互斥；后半卷以 10 个纯标准库离散事件仿真与实跑手绘相变曲线揭示重试亚稳态、队头阻塞、缓存惊群、HPA 振荡、自适应限流、万卡 ETTR 与 DST 种子猎雷。",
-    "book": "{n} 篇：16 篇可执行验证正文 + 1 篇验证清单与方法选型树，另有总览（VER-00）",
+    "desc": "用机器可复现证明补齐单元测试与架构评审的并发盲区：前半卷以 10 套 TLA+ 双配置规约（Buggy 反例 Trace vs Fixed 穷举 0 违背）证明切换、租约 Fencing、脑裂、双写迁移、Saga、配置毒丸、证书轮换、切流互斥与拜占庭多 Agent 仲裁；后半卷以 11 个纯标准库离散事件仿真与实跑手绘相变曲线揭示重试亚稳态、队头阻塞、缓存惊群、HPA 振荡、自适应限流、万卡 ETTR、DST 种子猎雷与防欺骗仲裁相变。",
+    "book": "{n} 篇：17 篇可执行验证正文 + 1 篇验证清单与方法选型树，另有总览（VER-00）",
     "code": None,
     "meta": [
         (
@@ -539,7 +539,7 @@ VERIFY = {
         ),
         (
             "可执行验证",
-            "<code>labs/tla/run_tlc.py --verify</code>（9 套 TLA+ / 18 个配置 CI 真跑）与 <code>tools/sim.py --verify-all</code>（10 个 DES 仿真）",
+            "<code>labs/tla/run_tlc.py --verify</code>（10 套 TLA+ / 20 个配置 CI 真跑）与 <code>tools/sim.py --verify-all</code>（11 个 DES 仿真）",
         ),
         (
             "边界",
