@@ -47,13 +47,16 @@ SERIES = [
         "wide": True,
         "desc": "从矩阵乘法一路讲到推理服务、RAG、Agent 和工程交付，七层由浅入深。每个技术决策都落到效果、显存、时延、成本四笔账上算清楚；正文里的表格和结论都来自代码的真实输出。",
         "book": "{n} 篇正文 + 1 篇总览（ZTL-00）",
-        "code": "{ex} 段可运行代码，<code>tools/verify.py</code> 逐段运行并和正文贴出的输出逐字核对",
+        "code": "{ex} 段可运行代码，{nb} 个 Colab notebook；<code>tools/verify.py</code> 逐段运行并和正文贴出的输出逐字核对",
         "meta": [
             (
                 "运行环境",
-                "只要 CPU；Python ≥ 3.10，部分篇要 PyTorch CPU 版，其余只要 NumPy 或标准库",
+                "只要 CPU；Python ≥ 3.10，9 篇需要 PyTorch CPU 版，其余 21 篇只依赖 NumPy 或标准库",
             ),
-            ("注意", "后半部分案例里的准确率、时延、成本读数是示意，不是实测，正文已标明"),
+            (
+                "注意",
+                "后半部分业务场景的流量与单价为建模设定，核心对比由确定性仿真或算法脚本实算产出",
+            ),
         ],
         "btn3": (
             "看核对脚本",
@@ -107,7 +110,7 @@ SERIES = [
             ("版本基线", "CUDA 13.4 Update 2，PyTorch 2.15.0，NCCL 2.32.3"),
             (
                 "运行环境",
-                "<code>sim_*.py</code> 在 CPU 上跑（Python ≥ 3.10 + numpy）；<code>*.cu</code> 和 <code>gpu_*.py</code> 要 GPU",
+                "<code>sim_*.py</code> 只需 Python ≥ 3.10 标准库（CPU 可跑完 34 章）；<code>*.cu</code> 和 <code>gpu_*.py</code> 要 GPU",
             ),
         ],
     },
@@ -470,6 +473,7 @@ def series_card(s):
     elif "code" in s:
         code = s["code"].format(
             ex=len(list((ROOT / repo).glob("[0-9]*/ex*.py"))),
+            nb=len(notebooks),
             labs=len([p for p in (ROOT / repo / "labs").glob("*-*") if (p / "run.sh").is_file()]),
         )
     else:
