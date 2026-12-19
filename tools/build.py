@@ -155,6 +155,7 @@ SRE = {
         ),
     ],
     "btn3": ("清单总表与案例库", f"{SITE}/sre-runbook/27-runbook-index/"),
+    "btn4": ("交互游乐场（8 大实验）", f"{SITE}/sre-runbook/playground/"),
 }
 
 NET = {
@@ -177,6 +178,7 @@ NET = {
         ),
     ],
     "btn3": ("排障总表与事故库", f"{SITE}/sre-network/21-runbook-outage-index/"),
+    "btn4": ("交互游乐场（8 大实验）", f"{SITE}/sre-network/playground/"),
 }
 
 SYS = {
@@ -199,6 +201,7 @@ SYS = {
         ),
     ],
     "btn3": ("排障总表与案例库", f"{SITE}/sre-system/21-system-runbook-index/"),
+    "btn4": ("交互游乐场（8 大实验）", f"{SITE}/sre-system/playground/"),
 }
 
 DATA = {
@@ -244,6 +247,7 @@ SEC = {
         ),
     ],
     "btn3": ("排障总表与案例库", f"{SITE}/sre-security/21-security-runbook-index/"),
+    "btn4": ("交互游乐场（8 大实验）", f"{SITE}/sre-security/playground/"),
 }
 
 OBS = {
@@ -266,6 +270,7 @@ OBS = {
         ),
     ],
     "btn3": ("排障总表与案例库", f"{SITE}/sre-observability/21-observability-runbook-index/"),
+    "btn4": ("交互游乐场（8 大实验）", f"{SITE}/sre-observability/playground/"),
 }
 
 CTL = {
@@ -311,6 +316,7 @@ FAC = {
         ),
     ],
     "btn3": ("Runbook 总表与案例库", f"{SITE}/sre-facility/21-facility-runbook-index/"),
+    "btn4": ("交互游乐场（8 大实验）", f"{SITE}/sre-facility/playground/"),
 }
 
 AI = {
@@ -333,6 +339,7 @@ AI = {
         ),
     ],
     "btn3": ("Runbook 总表与案例库", f"{SITE}/sre-ai-infra/21-ai-runbook-index/"),
+    "btn4": ("交互游乐场（8 大实验）", f"{SITE}/sre-ai-infra/playground/"),
 }
 
 RT = {
@@ -355,6 +362,7 @@ RT = {
         ),
     ],
     "btn3": ("Runbook 总表与案例库", f"{SITE}/sre-runtime/21-runtime-runbook-index/"),
+    "btn4": ("交互游乐场（8 大实验）", f"{SITE}/sre-runtime/playground/"),
 }
 
 PLT = {
@@ -377,6 +385,7 @@ PLT = {
         ),
     ],
     "btn3": ("Runbook 总表与案例库", f"{SITE}/sre-platform/21-platform-runbook-index/"),
+    "btn4": ("交互游乐场（8 大实验）", f"{SITE}/sre-platform/playground/"),
 }
 
 EDGE = {
@@ -399,6 +408,7 @@ EDGE = {
         ),
     ],
     "btn3": ("Runbook 总表与案例库", f"{SITE}/sre-edge/21-edge-runbook-index/"),
+    "btn4": ("交互游乐场（8 大实验）", f"{SITE}/sre-edge/playground/"),
 }
 
 SRE_BOOKS = [SRE, NET, SYS, DATA, SEC, OBS, CTL, FAC, AI, RT, PLT, EDGE]

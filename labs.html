@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>SRE 实验场 · zyaochen</title>
-  <meta name="description" content="SRE 工程电子书系列的手绘交互游乐场索引：每本书配一个零后端、纯浏览器运行的游乐场，把亚稳态、排队论、缓存杠杆、法定组、写放大这类抽象机制做成可拖参数、可看反例的实验，支持深浅色手账、分享现场链接、存为卡片与通关徽章。" />
+  <meta name="description" content="SRE 工程电子书系列的手绘交互游乐场索引：12 本 SRE 专著各配一个零后端、纯浏览器运行的游乐场，把亚稳态、排队论、缓存、网络、内核、设施、可观测、运行时、边缘、安全、AI 基础设施、平台与 RunBook 中的抽象机制做成可拖参数、可看反例的实验，支持深浅色手账、分享现场链接、存为卡片与通关徽章。" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <script>
     try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
@@ -32,14 +32,14 @@
 
   <header class="hero">
     <div class="wrap">
-      <h1>SRE 实验场<span class="handle">手绘交互游乐场</span></h1>
+      <h1>SRE 实验场<span class="handle">12 本专著 · 手绘交互游乐场</span></h1>
       <p class="lead">
-        每本书配一个零后端、纯浏览器运行的交互游乐场：把亚稳态迟滞环、排队论拐点、缓存命中率杠杆、法定组交集这类只靠文字很难想象的机制，做成可以拖参数、看反例、分享现场链接的实验。全部手绘风，支持浅/深色手账、存为卡片 PNG 与通关徽章。
+        SRE 工程电子书系列十二卷每本配一个零后端、纯浏览器运行的交互游乐场：把亚稳态迟滞环、缓存穿透、Mathis 吞吐上界、伪共享 USL、基数爆炸、PFC 队头阻塞、TLS 握手风暴、Gang 调度死锁、JVM 容器预算、错误预算回收、Toil 50% 上限这类抽象机制，做成可以拖参数、看反例、分享现场链接的实验。全部手绘风，支持浅/深色手账、存为卡片 PNG 与通关徽章。
       </p>
       <ul class="stats">
-        <li><b>2 个</b>已上线游乐场</li>
-        <li><b>16 组</b>可玩实验模块</li>
-        <li><b>24 枚</b>通关徽章（含 dist 12 枚）</li>
+        <li><b>13 个</b>已上线游乐场</li>
+        <li><b>108 组</b>可玩实验模块</li>
+        <li><b>96 枚</b>通关徽章（+ dist 12 枚）</li>
         <li><b>0 后端</b>纯浏览器运行</li>
       </ul>
       <div class="btns">
@@ -51,16 +51,16 @@
 
   <section id="labs">
     <div class="wrap">
-      <h2>已上线的游乐场</h2>
-      <p class="sub">两本先用游乐场覆盖：SRE-Control（控制器）与 SRE-Data（数据层代价权衡）。《分布式算法演进录》那本更早就有了 24 个模块，三个游乐场用的是同一台引擎（pg_core.js）。</p>
+      <h2>已上线的 12 本 SRE 专著游乐场</h2>
+      <p class="sub">同一条手绘引擎（pg_core.js），每本约 7 个实验 + 一条时间剧场导航。外加《分布式算法演进录》的 24 模块先行者。</p>
 
       <div class="grid">
         <article class="card series">
           <h3><a href="https://zyaochen.github.io/distributed-algorithms/playground/">分布式算法演进录 · 手绘交互游乐场</a></h3>
-          <p class="desc">24 块模块覆盖 24 章：从拜占庭将军、Lamport/向量时钟、CAP、Dynamo NWR、Paxos 决斗、Raft Fig.8 幽灵覆盖、Redlock GC、2PC/3PC、一致性哈希、S3 无盘共识，到演进长河剧场与 TLA+ 工业魔改反例回放。</p>
-          <ul class="meta" aria-label="游乐场要点">
+          <p class="desc">先行者：24 块模块覆盖 24 章——拜占庭、Lamport/向量时钟、CAP/PACELC、Dynamo NWR、Paxos 决斗、Raft Fig.8 幽灵覆盖、Redlock GC、2PC/3PC、一致性哈希、S3 无盘、TLA+ 工业魔改反例回放。</p>
+          <ul class="meta">
             <li><span>模块数</span><span>24（24 章全覆盖）</span></li>
-            <li><span>徽章</span><span>12 枚（搅乱军心 / 幽灵覆盖 / 脑裂现场…）</span></li>
+            <li><span>徽章</span><span>12 枚</span></li>
             <li><span>入口</span><span><a href="https://zyaochen.github.io/distributed-algorithms/playground/">distributed-algorithms/playground</a></span></li>
           </ul>
           <div class="btns">
@@ -70,11 +70,25 @@
         </article>
 
         <article class="card series">
-          <h3><a href="https://zyaochen.github.io/sre-control/playground/">SRE-Control · 手绘交互游乐场</a></h3>
-          <p class="desc">8 块模块覆盖 7 个控制器 + 一条主线剧场：亚稳态迟滞环（calc/03 不动点模型，崩溃点 vs 恢复点）、利特尔定律拐点、反馈回路阻尼与振荡、自适应并发、优先级弃载、断路器三态机、分层重试预算。</p>
-          <ul class="meta" aria-label="游乐场要点">
-            <li><span>模块数</span><span>8（7 章覆盖 + 剧场导航）</span></li>
-            <li><span>徽章</span><span>8 枚（锁进故障分支 / 调出自持振荡 / 看出乘法失控…）</span></li>
+          <h3><a href="https://zyaochen.github.io/sre-runbook/playground/">SRE-RunBook · 方法论总纲</a></h3>
+          <p class="desc">Toil 50% 上限防自食、可用性级别与预算兑换、失败域 k-of-n vs 串行、Canary 泊松统计检验、MTTR 右偏与中位数、Leveling 削峰岸谷、Chaos 实验爆炸半径。</p>
+          <ul class="meta">
+            <li><span>模块数</span><span>7 + 剧场（全书结构）（calc/01,02,03,07,09,16）</span></li>
+            <li><span>徽章</span><span>8 枚（Toil 危险、slo_five9、Chaos 1%…）</span></li>
+            <li><span>入口</span><span><a href="https://zyaochen.github.io/sre-runbook/playground/">sre-runbook/playground</a></span></li>
+          </ul>
+          <div class="btns">
+            <a class="btn primary" href="https://zyaochen.github.io/sre-runbook/playground/">进入游乐场</a>
+            <a class="btn" href="https://zyaochen.github.io/sre-runbook/">先看电子书</a>
+          </div>
+        </article>
+
+        <article class="card series">
+          <h3><a href="https://zyaochen.github.io/sre-control/playground/">SRE-Control · 控制器</a></h3>
+          <p class="desc">亚稳态迟滞环（calc/03 不动点模型）、利特尔定律拐点、反馈回路阻尼与振荡、自适应并发、优先级弃载、断路器三态机、分层重试预算、控制剧场。</p>
+          <ul class="meta">
+            <li><span>模块数</span><span>8（calc/03 不动点 + 剧场）</span></li>
+            <li><span>徽章</span><span>8 枚</span></li>
             <li><span>入口</span><span><a href="https://zyaochen.github.io/sre-control/playground/">sre-control/playground</a></span></li>
           </ul>
           <div class="btns">
@@ -84,16 +98,142 @@
         </article>
 
         <article class="card series">
-          <h3><a href="https://zyaochen.github.io/sre-data/playground/">SRE-Data · 手绘交互游乐场</a></h3>
-          <p class="desc">8 块模块覆盖 7 个数据层权衡：缓存穿透/击穿/雪崩（calc/14 model2 回源放大口径）、MVCC 快照写偏斜、Raft W+R&gt;N 法定组、2PC vs Saga 补偿、B 树 vs LSM 写放大、Kafka acks × min.insync.replicas、Redis 大/热 Key 与 fork COW。</p>
-          <ul class="meta" aria-label="游乐场要点">
-            <li><span>模块数</span><span>8（7 章覆盖 + 剧场导航）</span></li>
-            <li><span>徽章</span><span>8 枚（雪崩目击 / 写出偏斜 / 网卡烧满…）</span></li>
+          <h3><a href="https://zyaochen.github.io/sre-data/playground/">SRE-Data · 数据层代价</a></h3>
+          <p class="desc">缓存穿透/击穿/雪崩（calc/14 model2 回源放大口径）、MVCC 快照写偏斜、Raft W+R&gt;N 法定组、2PC vs Saga、B 树 vs LSM 写放大、Kafka acks × min.insync、Redis 大/热 Key 与 fork COW。</p>
+          <ul class="meta">
+            <li><span>模块数</span><span>8（calc/14 + 剧场）</span></li>
+            <li><span>徽章</span><span>8 枚</span></li>
             <li><span>入口</span><span><a href="https://zyaochen.github.io/sre-data/playground/">sre-data/playground</a></span></li>
           </ul>
           <div class="btns">
             <a class="btn primary" href="https://zyaochen.github.io/sre-data/playground/">进入游乐场</a>
             <a class="btn" href="https://zyaochen.github.io/sre-data/">先看电子书</a>
+          </div>
+        </article>
+
+        <article class="card series">
+          <h3><a href="https://zyaochen.github.io/sre-network/playground/">SRE-Network · 网络工程</a></h3>
+          <p class="desc">Mathis 吞吐上界（MSS·8/(RTT·√p)）、Cubic vs NewReno 恢复时间、ECMP 哈希极化不均衡、微突发冲垮缓冲区、PFC 队头阻塞、QUIC 1-RTT/0-RTT 握手、Nagle 与 TCP_NODELAY（calc/03）。</p>
+          <ul class="meta">
+            <li><span>模块数</span><span>8（calc/03 + 剧场）</span></li>
+            <li><span>徽章</span><span>8 枚</span></li>
+            <li><span>入口</span><span><a href="https://zyaochen.github.io/sre-network/playground/">sre-network/playground</a></span></li>
+          </ul>
+          <div class="btns">
+            <a class="btn primary" href="https://zyaochen.github.io/sre-network/playground/">进入游乐场</a>
+            <a class="btn" href="https://zyaochen.github.io/sre-network/">先看电子书</a>
+          </div>
+        </article>
+
+        <article class="card series">
+          <h3><a href="https://zyaochen.github.io/sre-system/playground/">SRE-System · 内核机制</a></h3>
+          <p class="desc">伪共享 USL 拐点、缓存延迟阶梯、直接回收水位线、CFS 限流停顿、PSI 卡顿探针、块设备 Little 定律 + %util 陷阱、NUMA 跨跳代价（calc/01,03,04,06,11）。</p>
+          <ul class="meta">
+            <li><span>模块数</span><span>8（calc/01,03,04,06,11 + 剧场）</span></li>
+            <li><span>徽章</span><span>8 枚</span></li>
+            <li><span>入口</span><span><a href="https://zyaochen.github.io/sre-system/playground/">sre-system/playground</a></span></li>
+          </ul>
+          <div class="btns">
+            <a class="btn primary" href="https://zyaochen.github.io/sre-system/playground/">进入游乐场</a>
+            <a class="btn" href="https://zyaochen.github.io/sre-system/">先看电子书</a>
+          </div>
+        </article>
+
+        <article class="card series">
+          <h3><a href="https://zyaochen.github.io/sre-observability/playground/">SRE-Observability · 可观测</a></h3>
+          <p class="desc">线性桶边界盲区、基数爆炸内存攀枚、burn-rate 三档报警、Head vs Tail 采样错误保留率、Collector 背压内存预算、recording-rule 子查询放大、仪表盘认知负荷（calc/01,03,07,09,12）。</p>
+          <ul class="meta">
+            <li><span>模块数</span><span>8（calc/01,03,07,09,12 + 剧场）</span></li>
+            <li><span>徽章</span><span>8 枚</span></li>
+            <li><span>入口</span><span><a href="https://zyaochen.github.io/sre-observability/playground/">sre-observability/playground</a></span></li>
+          </ul>
+          <div class="btns">
+            <a class="btn primary" href="https://zyaochen.github.io/sre-observability/playground/">进入游乐场</a>
+            <a class="btn" href="https://zyaochen.github.io/sre-observability/">先看电子书</a>
+          </div>
+        </article>
+
+        <article class="card series">
+          <h3><a href="https://zyaochen.github.io/sre-runtime/playground/">SRE-Runtime · 运行时默认</a></h3>
+          <p class="desc">JVM 容器内存预算（-Xmx 不是进程驻留）、GOGC 内存对 CPU 对换、glibc arena 碎片化、事件环 PK 阻塞、线程池无界队列 OOM、Little 定律定池、连接池超时重试风暴（calc/01,02,04,05,06,09）。</p>
+          <ul class="meta">
+            <li><span>模块数</span><span>8（calc/01,02,04,05,06,09 + 剧场）</span></li>
+            <li><span>徽章</span><span>8 枚</span></li>
+            <li><span>入口</span><span><a href="https://zyaochen.github.io/sre-runtime/playground/">sre-runtime/playground</a></span></li>
+          </ul>
+          <div class="btns">
+            <a class="btn primary" href="https://zyaochen.github.io/sre-runtime/playground/">进入游乐场</a>
+            <a class="btn" href="https://zyaochen.github.io/sre-runtime/">先看电子书</a>
+          </div>
+        </article>
+
+        <article class="card series">
+          <h3><a href="https://zyaochen.github.io/sre-edge/playground/">SRE-Edge · 边缘/CDN</a></h3>
+          <p class="desc">Anycast 撤路由 abort vs SYN 黑洞、DNS TTL 指数残留、Origin Shield 回源合并放大、缓存键 query/Vary 毒药、热点过期惊群与请求合并、边缘 isolate 冷启动密度、95 分位带宽计费（calc/01,02,05,06,07,09,19）。</p>
+          <ul class="meta">
+            <li><span>模块数</span><span>8（calc/01,02,05,06,07,09,19 + 剧场）</span></li>
+            <li><span>徽章</span><span>8 枚</span></li>
+            <li><span>入口</span><span><a href="https://zyaochen.github.io/sre-edge/playground/">sre-edge/playground</a></span></li>
+          </ul>
+          <div class="btns">
+            <a class="btn primary" href="https://zyaochen.github.io/sre-edge/playground/">进入游乐场</a>
+            <a class="btn" href="https://zyaochen.github.io/sre-edge/">先看电子书</a>
+          </div>
+        </article>
+
+        <article class="card series">
+          <h3><a href="https://zyaochen.github.io/sre-facility/playground/">SRE-Facility · 数据中心设施</a></h3>
+          <p class="desc">供电链 N+1 冗余上限、Tier 可用性预算与恢复债、旁路气流风机立方放大、液冷换热数量级、机柜三相不均衡、GPU 机柜密度跃迁、失冷热惯性窗口（calc/01,03,04,05,08,17）。</p>
+          <ul class="meta">
+            <li><span>模块数</span><span>8（calc/01,03,04,05,08,17 + 剧场）</span></li>
+            <li><span>徽章</span><span>8 枚</span></li>
+            <li><span>入口</span><span><a href="https://zyaochen.github.io/sre-facility/playground/">sre-facility/playground</a></span></li>
+          </ul>
+          <div class="btns">
+            <a class="btn primary" href="https://zyaochen.github.io/sre-facility/playground/">进入游乐场</a>
+            <a class="btn" href="https://zyaochen.github.io/sre-facility/">先看电子书</a>
+          </div>
+        </article>
+
+        <article class="card series">
+          <h3><a href="https://zyaochen.github.io/sre-security/playground/">SRE-Security · 安全負載与规模</a></h3>
+          <p class="desc">凭据信息熵与穷举、TLS 握手风暴 CPU、证书轮换窗自动化、OCSP Stapling 源站盾、JWT TTL 安全对负载、KMS 包络加密水位、RBAC 组合爆炸（calc/01,02,03,04,05,06,08）。</p>
+          <ul class="meta">
+            <li><span>模块数</span><span>8（calc/01,02,03,04,05,06,08 + 剧场）</span></li>
+            <li><span>徽章</span><span>8 枚</span></li>
+            <li><span>入口</span><span><a href="https://zyaochen.github.io/sre-security/playground/">sre-security/playground</a></span></li>
+          </ul>
+          <div class="btns">
+            <a class="btn primary" href="https://zyaochen.github.io/sre-security/playground/">进入游乐场</a>
+            <a class="btn" href="https://zyaochen.github.io/sre-security/">先看电子书</a>
+          </div>
+        </article>
+
+        <article class="card series">
+          <h3><a href="https://zyaochen.github.io/sre-ai-infra/playground/">SRE-AI-Infra · GPU 与模型栈</a></h3>
+          <p class="desc">Gang 调度死锁与串行、KV cache 拼柟内存、prefill/decode 拆分、Checkpoint ETTR 有效训练时间、Daly 最优间隔、Speculative 解码接受速率、GPU-Util vs goodput 单位经济（calc/02,04,07,09,10,19,23）。</p>
+          <ul class="meta">
+            <li><span>模块数</span><span>8（calc/02,04,07,09,10,19,23 + 剧场）</span></li>
+            <li><span>徽章</span><span>8 枚</span></li>
+            <li><span>入口</span><span><a href="https://zyaochen.github.io/sre-ai-infra/playground/">sre-ai-infra/playground</a></span></li>
+          </ul>
+          <div class="btns">
+            <a class="btn primary" href="https://zyaochen.github.io/sre-ai-infra/playground/">进入游乐场</a>
+            <a class="btn" href="https://zyaochen.github.io/sre-ai-infra/">先看电子书</a>
+          </div>
+        </article>
+
+        <article class="card series">
+          <h3><a href="https://zyaochen.github.io/sre-platform/playground/">SRE-Platform · 平台工程</a></h3>
+          <p class="desc">错误预算与不可变回滚、镜像拉取风暴 P2P、IaC 爆炸半径隔离、串行级联 SLA、容量趋势+季节+安全库存、云承诺与 Spot 阶梯、双写迁移 90/10 成本（calc/01,05,06,13,16,23）。</p>
+          <ul class="meta">
+            <li><span>模块数</span><span>8（calc/01,05,06,13,16,23 + 剧场）</span></li>
+            <li><span>徽章</span><span>8 枚</span></li>
+            <li><span>入口</span><span><a href="https://zyaochen.github.io/sre-platform/playground/">sre-platform/playground</a></span></li>
+          </ul>
+          <div class="btns">
+            <a class="btn primary" href="https://zyaochen.github.io/sre-platform/playground/">进入游乐场</a>
+            <a class="btn" href="https://zyaochen.github.io/sre-platform/">先看电子书</a>
           </div>
         </article>
       </div>
@@ -103,12 +243,12 @@
   <section>
     <div class="wrap">
       <h2>这套游乐场怎么搭起来的</h2>
-      <p class="sub">三个游乐场用的是同一台引擎（pg_core.js），先在《分布式算法演进录》抽出，再在 SRE-Control / SRE-Data 落地验证模板化。引擎只负责手绘 SVG 助手、播放控制、深/浅主题、分享链接、徽章、存卡片；模块代码每本书自己写，不互相污染。</p>
+      <p class="sub">所有 13 个游乐场用同一台引擎（pg_core.js），先《分布式算法演进录》抽出，再由 MD-图书系列模板同步到十二本 SRE 专著；引擎只负责手绘 SVG 助手、播放控制、深浅主题、分享链接、徽章、存卡片；模块代码每本书自己写不互相污染。每台游乐场约 7 个可拖参数实验（钙 calc/ 计算口径）+ 一条时间剧场导航。</p>
       <ul class="meta" aria-label="实现要点">
         <li><span>零 CDN</span><span>纯原生 HTML5 / CSS3 / ES6 / 手绘 SVG，GitHub Pages 一份静态文件就能跑</span></li>
         <li><span>同一引擎</span><span><a href="https://github.com/zyaochen/distributed-algorithms/blob/main/playground/pg_core.js">distributed-algorithms/playground/pg_core.js</a>（字节一致同步到每本书）</span></li>
         <li><span>三件套</span><span>分享现场链接（带参数的深链）· 存为卡片 PNG · localStorage 通关徽章</span></li>
-        <li><span>免责声明</span><span>示意图口径都标在卡上（如 calc/14 model2），真实事故数据另有章节引用</span></li>
+        <li><span>免责声明</span><span>示意图口径都标在卡上（如 calc/14 model2、calc/03 不动点），真实事故数据另有章节引用</span></li>
       </ul>
     </div>
   </section>
