@@ -32,14 +32,14 @@
 
   <header class="hero">
     <div class="wrap">
-      <h1>SRE 实验场<span class="handle">12 本专著 + 编外验证卷 · 手绘交互游乐场</span></h1>
+      <h1>SRE 实验场<span class="handle">14 本书 · 16 个手绘交互游乐场</span></h1>
       <p class="lead">
-        SRE 工程电子书系列十二卷每本配一个零后端、纯浏览器运行的交互游乐场：把亚稳态迟滞环、缓存穿透、Mathis 吞吐上界、伪共享 USL、基数爆炸、PFC 队头阻塞、TLS 握手风暴、Gang 调度死锁、JVM 容器预算、错误预算回收、Toil 50% 上限这类抽象机制，做成可以拖参数、看反例、分享现场链接的实验。外加《可靠性形式化验证与故障仿真》编外卷——唯一一本把 9 台真实 TLC 反例回放器（OpenJDK + tla2tools.jar 真机跑出的最短反例与穷举状态数）与 DES 相变实验室合进一个游乐场的收官卷。全部手绘风，支持浅/深色手账、存为卡片 PNG 与通关徽章。
+        SRE 工程电子书系列十二卷每本配一个零后端、纯浏览器运行的交互游乐场：把亚稳态迟滞环、缓存穿透、Mathis 吞吐上界、伪共享 USL、基数爆炸、PFC 队头阻塞、TLS 握手风暴、Gang 调度死锁、JVM 容器预算、错误预算回收、Toil 50% 上限这类抽象机制，做成可以拖参数、看反例、分享现场链接的实验。外加四本编外——《可靠性形式化验证与故障仿真》（9 台真 OpenJDK TLC 反例 + DES 相变）、《世界级生产事故解剖录》（8 起事故原护栏 vs 拔护栏双曲线反事实）、《SRE 架构评审与故障推演》（30 道题卡 + 10 类反模式池）、《分布式算法演进录》（先行者 24 模块）。全部手绘风，支持浅/深色手账、存为卡片 PNG 与通关徽章。
       </p>
       <ul class="stats">
-        <li><b>14 个</b>已上线游乐场</li>
-        <li><b>119 组</b>可玩实验模块</li>
-        <li><b>104 枚</b>通关徽章（+ dist 12 枚）</li>
+        <li><b>16 个</b>已上线游乐场</li>
+        <li><b>147 组</b>可玩实验模块</li>
+        <li><b>128 枚</b>通关徽章（+ dist 12 枚）</li>
         <li><b>0 后端</b>纯浏览器运行</li>
       </ul>
       <div class="btns">
@@ -51,8 +51,8 @@
 
   <section id="labs">
     <div class="wrap">
-      <h2>已上线的 12 本 SRE 专著游乐场</h2>
-      <p class="sub">同一条手绘引擎（pg_core.js），每本约 7 个实验 + 一条时间剧场导航。外加《分布式算法演进录》的 24 模块先行者。</p>
+      <h2>已上线的 14 本书游乐场</h2>
+      <p class="sub">同一条手绘引擎（pg_core.js），SRE 十二卷每本约 7 个实验 + 一条时间剧场导航；外加《分布式算法演进录》的 24 模块先行者，以及事故解剖、评审抽题两本新编外。</p>
 
       <div class="grid">
         <article class="card series">
@@ -250,6 +250,34 @@
             <a class="btn" href="https://zyaochen.github.io/reliability-verification/">先看电子书</a>
           </div>
         </article>
+
+        <article class="card series">
+          <h3><a href="https://zyaochen.github.io/outage-anatomy/playground/">世界级生产事故解剖录 · 反事实剪断</a></h3>
+          <p class="desc">8 起真实公开事故（Meta 配置回滚、AWS S3 索引、Knight 代码复用、Kinesis 膜、Slack 级联、GitHub 双写、PDX-04 失冷、容器凭证泄漏）各做一台「护栏曲线 vs 拔护栏曲线」双曲线反事实实验：拖 x 轴滑块，看原护栏救回多少个点；22 起事故五阶段时间剧场总览。</p>
+          <ul class="meta">
+            <li><span>模块数</span><span>9（8 台反事实实验 + 1 剧场）</span></li>
+            <li><span>徽章</span><span>9 枚</span></li>
+            <li><span>入口</span><span><a href="https://zyaochen.github.io/outage-anatomy/playground/">outage-anatomy/playground</a></span></li>
+          </ul>
+          <div class="btns">
+            <a class="btn primary" href="https://zyaochen.github.io/outage-anatomy/playground/">进入游乐场</a>
+            <a class="btn" href="https://zyaochen.github.io/outage-anatomy/">先看电子书</a>
+          </div>
+        </article>
+
+        <article class="card series">
+          <h3><a href="https://zyaochen.github.io/sre-review-drills/playground/">SRE 架构评审与故障推演 · 抽题排练</a></h3>
+          <p class="desc">按 R1→R5 五个评审阶段各搭一台题卡实验：每题一张手绘题卡（章节、反模式标签、R2 红线口径出自 calc 实算），三级答案逐格掀开自查，及格线一票降档；附 30 道打乱自如的「全局抽题」与 10 类反模式总池（A1 均值幻觉 → A10 Agent 共振）。</p>
+          <ul class="meta">
+            <li><span>模块数</span><span>8（5 阶段 + 全局抽题 + 反模式池 + 剧场）</span></li>
+            <li><span>徽章</span><span>8 枚</span></li>
+            <li><span>入口</span><span><a href="https://zyaochen.github.io/sre-review-drills/playground/">sre-review-drills/playground</a></span></li>
+          </ul>
+          <div class="btns">
+            <a class="btn primary" href="https://zyaochen.github.io/sre-review-drills/playground/">进入游乐场</a>
+            <a class="btn" href="https://zyaochen.github.io/sre-review-drills/">先看电子书</a>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -257,7 +285,7 @@
   <section>
     <div class="wrap">
       <h2>这套游乐场怎么搭起来的</h2>
-      <p class="sub">所有 14 个游乐场用同一台引擎（pg_core.js），先《分布式算法演进录》抽出，再由 MD-图书系列模板同步到十二本 SRE 专著与编外卷；引擎只负责手绘 SVG 助手、播放控制、深浅主题、分享链接、徽章、存卡片；模块代码每本书自己写不互相污染。每台 SRE 游乐场约 7 个可拖参数实验（钙 calc/ 计算口径）+ 一条时间剧场导航；编外卷可靠性形式化验证走另一条路线——9 台真实 TLC 反例（带状态统计与 spec 代码高亮）+ DES 相变拖参。</p>
+      <p class="sub">所有 16 个游乐场共用同一台引擎（pg_core.js），先《分布式算法演进录》抽出，再由 MD-图书系列模板同步到全体；引擎只负责手绘 SVG 助手、播放控制、深浅主题、分享链接、徽章、存卡片；模块代码每本书自己写不互相污染。模块形态分三种：SRE 十二卷每本约 7 个可拖参数实验（数字口径照 calc/NN.py 实算）+ 一条时间剧场导航；编外卷可靠性形式化验证走另一条路线——9 台真实 TLC 反例（带状态统计与 spec 代码高亮）+ DES 相变拖参；两本新编外再把事故双曲线反事实剪断和评审题卡翻答案搬上浏览器，一台机器、一条链接就能复现时钟漂移、双写链路和反模式教诲。</p>
       <ul class="meta" aria-label="实现要点">
         <li><span>零 CDN</span><span>纯原生 HTML5 / CSS3 / ES6 / 手绘 SVG，GitHub Pages 一份静态文件就能跑</span></li>
         <li><span>同一引擎</span><span><a href="https://github.com/zyaochen/distributed-algorithms/blob/main/playground/pg_core.js">distributed-algorithms/playground/pg_core.js</a>（字节一致同步到每本书）</span></li>
