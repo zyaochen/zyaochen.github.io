@@ -494,6 +494,7 @@ OUTAGE = {
         ),
     ],
     "btn3": ("级联分类学与 12 书反查总表", f"{SITE}/outage-anatomy/23-cascade-taxonomy-index/"),
+    "btn4": ("交互游乐场（9 大实验）", f"{SITE}/outage-anatomy/playground/"),
 }
 
 DRILLS = {
@@ -522,6 +523,7 @@ DRILLS = {
         "50 题矩阵与 60 分钟主持手册",
         f"{SITE}/sre-review-drills/11-rubric-calibration-index/",
     ),
+    "btn4": ("交互游乐场（8 大实验）", f"{SITE}/sre-review-drills/playground/"),
 }
 
 VERIFY = {
