@@ -555,6 +555,34 @@ VERIFY = {
     "btn4": ("交互游乐场（11 大实验）", f"{SITE}/reliability-verification/playground/"),
 }
 
+GO_SCROLL = {
+    "repo": "go-source-scroll",
+    "name": "Go 源码长卷",
+    "unit": "篇",
+    "wide": True,
+    "desc": "从 .go 文件一路讲到工具链：编译前端 SSA、调用约定、逃逸、slice/String/Map、interface/defer/for-range/闭包、GMP 调度、抢占、channel、Mutex、timer、分配器、写屏障、Green Tea 与栈、runtime metrics/pprof/trace、go modules 与 race/fuzz/synctest。每篇以『机制 → 源码 → 演进』三步对齐 Go 1.26.1 一手源码与 release note，配齐 78 起工程界公开事故、22 个可复算脚本与 198 张手绘 SVG。",
+    "book": "{n} 篇：22 大机制域（每篇 9 张手绘图、3+ 起公开事故、16+ 一手引用）+ 1 篇 GS-00 索引与阅读路径",
+    "code": None,
+    "meta": [
+        (
+            "配图",
+            "{figs} 张，统一由 <code>sketch-figure</code> 引擎按 spec 确定性生成（7 种手绘图型）",
+        ),
+        (
+            "事实纪律",
+            "全部版本号、常量与 issue 编号对照 <code>go1.26.1</code> 源码与 Go 官方 release note 一手复核；7 名独立审计员 100 条 findings 全部裁决回填",
+        ),
+        (
+            "上游底书",
+            "接续 draveness《Go 语言设计与实现》与 Changkun Ou《Go 语言原本》主线，未覆盖的 Swiss Table / Green Tea GC / 泛型逃逸 / 模块攻防 / PGO 按官方 proposal 与 release note 续写",
+        ),
+    ],
+    "btn3": (
+        "全书地图与阅读路径（GS-00）",
+        f"{SITE}/go-source-scroll/README/",
+    ),
+}
+
 DEBUG_LABS = {
     "repo": "sre-debugging-labs",
     "name": "生产故障现场取证与排障实录",
@@ -584,6 +612,8 @@ DEBUG_LABS = {
 }
 
 SRE_EXT_BOOKS = [DIST, OUTAGE, DRILLS, VERIFY, DEBUG_LABS]
+
+LANG_BOOKS = [GO_SCROLL]
 
 
 def chapters(s):
@@ -681,7 +711,7 @@ def series_card(s):
 def shelf():
     """Compact links to every online edition, listed in page order."""
     items = []
-    for s in [*SERIES, *SRE_BOOKS, *SRE_EXT_BOOKS, NGINX]:
+    for s in [*SERIES, *SRE_BOOKS, *SRE_EXT_BOOKS, *LANG_BOOKS, NGINX]:
         n = len(chapters(s))
         unit = s.get("unit", "章")
         items.append(
@@ -692,7 +722,7 @@ def shelf():
 
 
 def totals():
-    book = sum(len(chapters(s)) for s in [*SERIES, *SRE_BOOKS, *SRE_EXT_BOOKS, NGINX])
+    book = sum(len(chapters(s)) for s in [*SERIES, *SRE_BOOKS, *SRE_EXT_BOOKS, *LANG_BOOKS, NGINX])
     nb = sum(len(list((ROOT / s["repo"] / "colab").glob("*.ipynb"))) for s in SERIES)
     return len(SERIES), book, nb
 
@@ -701,7 +731,7 @@ def main():
     global ROOT
     args = sys.argv[1:]
     if args == ["--repos"]:
-        print(" ".join(s["repo"] for s in [*SERIES, *SRE_BOOKS, *SRE_EXT_BOOKS, NGINX]))
+        print(" ".join(s["repo"] for s in [*SERIES, *SRE_BOOKS, *SRE_EXT_BOOKS, *LANG_BOOKS, NGINX]))
         return
     check = "--check" in args
     paths = [a for a in args if a != "--check"]
@@ -724,6 +754,9 @@ def main():
         .replace("{{SRE_EXT_CARDS}}", sre_ext_cards)
         .replace("{{SRE_EXT_SERIES_TOTAL}}", str(len(SRE_EXT_BOOKS)))
         .replace("{{SRE_EXT_BOOK_TOTAL}}", str(sre_ext_total))
+        .replace("{{LANG_CARDS}}", "".join(series_card(s) for s in LANG_BOOKS))
+        .replace("{{LANG_SERIES_TOTAL}}", str(len(LANG_BOOKS)))
+        .replace("{{LANG_BOOK_TOTAL}}", str(sum(len(chapters(s)) for s in LANG_BOOKS)))
         .replace("{{SRE_TOTAL}}", str(len(chapters(SRE))))
         .replace("{{NET_TOTAL}}", str(len(chapters(NET))))
         .replace("{{SYS_TOTAL}}", str(len(chapters(SYS))))
