@@ -518,6 +518,7 @@ VERIFY = {
         "TLA+/DES 验证清单与选型树",
         f"{SITE}/reliability-verification/17-verification-atlas-index/",
     ),
+    "btn4": ("交互游乐场（11 大实验）", f"{SITE}/reliability-verification/playground/"),
 }
 
 SRE_EXT_BOOKS = [DIST, OUTAGE, DRILLS, VERIFY]
