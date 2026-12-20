@@ -578,8 +578,8 @@ GO_SCROLL = {
         ),
     ],
     "btn3": (
-        "全书地图与阅读路径（GS-00）",
-        f"{SITE}/go-source-scroll/README/",
+        "从第 01 篇读起（编译前端）",
+        f"{SITE}/go-source-scroll/01-compile-frontend/",
     ),
 }
 
@@ -606,8 +606,8 @@ RUST_SCROLL = {
         ),
     ],
     "btn3": (
-        "全书地图与问题速查（RS-00）",
-        f"{SITE}/rust-source-scroll/README/",
+        "从第 01 篇读起（所有权与 NLL）",
+        f"{SITE}/rust-source-scroll/01-ownership-borrow-nll/",
     ),
 }
 
