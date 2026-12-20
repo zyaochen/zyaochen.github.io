@@ -677,7 +677,7 @@ def stages(rows):
     return seen
 
 
-def series_card(s):
+def series_card(s, *, allow_wide=False):
     repo = s["repo"]
     site = f"{SITE}/{repo}/"
     rows = chapters(s)
@@ -703,7 +703,7 @@ def series_card(s):
     )
     btn4 = s.get("btn4")  # optional fourth button, e.g. the hand-drawn playground
     btn4_html = f'\n          <a class="btn" href="{btn4[1]}">{btn4[0]}</a>' if btn4 else ""
-    wide = " wide" if s.get("wide") else ""
+    wide = " wide" if (allow_wide and s.get("wide")) else ""
     items = []
     for stem, no, stage, title in rows:
         link = f'<a href="{site}{stem}/">{escape(title)}</a>'
@@ -756,13 +756,19 @@ def totals():
     return len(SERIES), book, nb
 
 
+def _render(tpl_name, ctx):
+    html = (TOOLS / tpl_name).read_text(encoding="utf-8")
+    for k, v in ctx.items():
+        html = html.replace("{{" + k + "}}", v)
+    return html
+
+
 def main():
     global ROOT
     args = sys.argv[1:]
+    all_books = [*SERIES, *SRE_BOOKS, *SRE_EXT_BOOKS, *LANG_BOOKS, NGINX]
     if args == ["--repos"]:
-        print(
-            " ".join(s["repo"] for s in [*SERIES, *SRE_BOOKS, *SRE_EXT_BOOKS, *LANG_BOOKS, NGINX])
-        )
+        print(" ".join(s["repo"] for s in all_books))
         return
     check = "--check" in args
     paths = [a for a in args if a != "--check"]
@@ -770,55 +776,60 @@ def main():
         sys.exit(__doc__)
     ROOT = Path(paths[0]).resolve()
     n, book, nb = totals()
-    cards = "".join(series_card(s) for s in SERIES)
-    sre_cards = "".join(series_card(s) for s in SRE_BOOKS)
+    llm_total = sum(len(chapters(s)) for s in SERIES)
     sre_total = sum(len(chapters(s)) for s in SRE_BOOKS)
-    sre_ext_cards = "".join(series_card(s) for s in SRE_EXT_BOOKS)
     sre_ext_total = sum(len(chapters(s)) for s in SRE_EXT_BOOKS)
-    tpl = (TOOLS / "index.tpl.html").read_text(encoding="utf-8")
-    html = (
-        tpl.replace("{{SERIES_CARDS}}", cards)
-        .replace("{{SHELF}}", shelf())
-        .replace("{{SRE_CARDS}}", sre_cards)
-        .replace("{{SRE_SERIES_TOTAL}}", str(len(SRE_BOOKS)))
-        .replace("{{SRE_BOOK_TOTAL}}", str(sre_total))
-        .replace("{{SRE_EXT_CARDS}}", sre_ext_cards)
-        .replace("{{SRE_EXT_SERIES_TOTAL}}", str(len(SRE_EXT_BOOKS)))
-        .replace("{{SRE_EXT_BOOK_TOTAL}}", str(sre_ext_total))
-        .replace("{{LANG_CARDS}}", "".join(series_card(s) for s in LANG_BOOKS))
-        .replace("{{LANG_SERIES_TOTAL}}", str(len(LANG_BOOKS)))
-        .replace("{{LANG_BOOK_TOTAL}}", str(sum(len(chapters(s)) for s in LANG_BOOKS)))
-        .replace("{{SRE_TOTAL}}", str(len(chapters(SRE))))
-        .replace("{{NET_TOTAL}}", str(len(chapters(NET))))
-        .replace("{{SYS_TOTAL}}", str(len(chapters(SYS))))
-        .replace("{{DATA_TOTAL}}", str(len(chapters(DATA))))
-        .replace("{{SEC_TOTAL}}", str(len(chapters(SEC))))
-        .replace("{{OBS_TOTAL}}", str(len(chapters(OBS))))
-        .replace("{{CTL_TOTAL}}", str(len(chapters(CTL))))
-        .replace("{{FAC_TOTAL}}", str(len(chapters(FAC))))
-        .replace("{{AI_TOTAL}}", str(len(chapters(AI))))
-        .replace("{{RT_TOTAL}}", str(len(chapters(RT))))
-        .replace("{{PLT_TOTAL}}", str(len(chapters(PLT))))
-        .replace("{{EDGE_TOTAL}}", str(len(chapters(EDGE))))
-        .replace("{{NGINX_CARD}}", series_card(NGINX))
-        .replace("{{BOOK_TOTAL}}", str(book))
-        .replace("{{NB_TOTAL}}", str(nb))
-        .replace("{{SERIES_TOTAL}}", str(n))
-        .replace("{{ATLAS_TOTAL}}", str(len(chapters(ATLAS))))
-    )
-    out = OUT / "index.html"
+    lang_total = sum(len(chapters(s)) for s in LANG_BOOKS)
+    nginx_total = len(chapters(NGINX))
+    ctx = {
+        "ALL_SERIES_TOTAL": str(len(all_books)),
+        "SERIES_TOTAL": str(n),
+        "LLM_BOOK_TOTAL": str(llm_total),
+        "BOOK_TOTAL": str(book),
+        "NB_TOTAL": str(nb),
+        "SHELF": shelf(),
+        "SERIES_CARDS": "".join(series_card(s) for s in SERIES),
+        "SRE_CARDS": "".join(series_card(s) for s in SRE_BOOKS),
+        "SRE_SERIES_TOTAL": str(len(SRE_BOOKS)),
+        "SRE_BOOK_TOTAL": str(sre_total),
+        "SRE_EXT_CARDS": "".join(series_card(s) for s in SRE_EXT_BOOKS),
+        "SRE_EXT_SERIES_TOTAL": str(len(SRE_EXT_BOOKS)),
+        "SRE_EXT_BOOK_TOTAL": str(sre_ext_total),
+        "SRE_ALL_TOTAL": str(sre_total + sre_ext_total),
+        "LANG_CARDS": "".join(series_card(s) for s in LANG_BOOKS),
+        "LANG_SERIES_TOTAL": str(len(LANG_BOOKS)),
+        "LANG_BOOK_TOTAL": str(lang_total),
+        "LANG_NGINX_SERIES_TOTAL": str(len(LANG_BOOKS) + 1),
+        "LANG_NGINX_BOOK_TOTAL": str(lang_total + nginx_total),
+        "NGINX_CARD": series_card(NGINX, allow_wide=True),
+        "ATLAS_TOTAL": str(len(chapters(ATLAS))),
+    }
+    pages = [
+        ("index.html", "index.tpl.html"),
+        ("sre.html", "sre.tpl.html"),
+        ("llm.html", "llm.tpl.html"),
+        ("lang.html", "lang.tpl.html"),
+    ]
+    stale = []
+    for name, tpl_name in pages:
+        html = _render(tpl_name, ctx)
+        out = OUT / name
+        if check:
+            old = out.read_text(encoding="utf-8") if out.is_file() else ""
+            if old != html:
+                diff = difflib.unified_diff(
+                    old.splitlines(), html.splitlines(), name, "generated", lineterm="", n=0
+                )
+                print("\n".join(line[:300] for line in diff))
+                stale.append(name)
+        else:
+            out.write_text(html, encoding="utf-8")
     if check:
-        old = out.read_text(encoding="utf-8")
-        if old != html:
-            diff = difflib.unified_diff(
-                old.splitlines(), html.splitlines(), "index.html", "generated", lineterm="", n=0
-            )
-            print("\n".join(line[:300] for line in diff))
-            sys.exit("index.html is stale: run python3 tools/build.py <dir> and commit it")
-        print(f"index.html is up to date: {book} chapters, {nb} notebooks")
+        if stale:
+            sys.exit(f"{', '.join(stale)} stale: run python3 tools/build.py <dir> and commit")
+        print(f"{len(pages)} pages up to date: {book} chapters, {nb} notebooks")
         return
-    out.write_text(html, encoding="utf-8")
-    print(f"index.html written: {book} chapters, {nb} notebooks")
+    print(f"{len(pages)} pages written: {book} chapters, {nb} notebooks")
 
 
 if __name__ == "__main__":

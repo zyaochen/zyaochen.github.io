@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>语言源码长卷与 nginx · zyaochen</title>
+  <meta name="description" content="Go 1.26.1 与 Rust 1.91.1 一手源码手绘长卷、基于 nginx 1.31.10 源码的运维/开发/云原生 31 章实验教程，以及两个运维老项目。" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <script>
+    try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="nav">
+    <div class="wrap">
+      <a class="brand" href="index.html">zyaochen</a>
+      <ul>
+        <li><a href="index.html">首页</a></li>
+        <li><a href="sre.html">SRE 体系</a></li>
+        <li><a href="llm.html">LLM 系列</a></li>
+        <li><a href="lang.html" aria-current="page">语言与 nginx</a></li>
+        <li><a href="labs.html">SRE 实验场</a></li>
+        <li><a href="index.html#agent">Agent 工具</a></li>
+        <li><a href="https://github.com/zyaochen">GitHub</a></li>
+      </ul>
+      <button class="theme" type="button" aria-label="切换深浅色" title="切换深浅色">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <header class="hero subhero">
+    <div class="wrap">
+      <h1>语言源码长卷与 nginx<span class="handle">3 套 · 75 篇</span></h1>
+      <p class="lead">
+        往语言与基础组件内部再走一层：按「机制 → 一手源码 → 演进」对齐 Go 1.26.1 与 Rust 1.91.1 源码，以及按 nginx 1.31.10 源码组织的运维、开发与云原生实验教程。
+      </p>
+      <div class="btns">
+        <a class="btn primary" href="#lang">语言运行时（2 本）</a>
+        <a class="btn" href="#nginx">nginx 与运维工具</a>
+        <a class="btn" href="index.html">返回主页</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="lang">
+    <div class="wrap">
+      <h2>语言运行时源码长卷（2 本 · 44 篇）</h2>
+      <p class="sub">每篇配齐 9 张手绘原理图、公开工程事故复盘与可复算脚本，补全 SRE-Runtime 之外的语言内部实现细节。</p>
+      <div class="grid">
+      <article class="card series">
+        <h3><a href="https://github.com/zyaochen/go-source-scroll">go-source-scroll</a> <small>Go 源码长卷</small></h3>
+        <p class="desc">从 .go 文件一路讲到工具链：编译前端 SSA、调用约定、逃逸、slice/String/Map、interface/defer/for-range/闭包、GMP 调度、抢占、channel、Mutex、timer、分配器、写屏障、Green Tea 与栈、runtime metrics/pprof/trace、go modules 与 race/fuzz/synctest。每篇以『机制 → 源码 → 演进』三步对齐 Go 1.26.1 一手源码与 release note，配齐 78 起工程界公开事故、22 个可复算脚本与 198 张手绘 SVG。</p>
+        <ul class="tags"><li>编译前夜</li><li>语言机制</li><li>调度同步</li><li>内存与GC</li><li>工具链与演进</li></ul>
+        <ul class="meta"><li><span>书稿</span><span>22 篇：22 大机制域（每篇 9 张手绘图、3+ 起公开事故、16+ 一手引用）+ 1 篇 GS-00 索引与阅读路径</span></li><li><span>配图</span><span>199 张，统一由 <code>sketch-figure</code> 引擎按 spec 确定性生成（7 种手绘图型）</span></li><li><span>事实纪律</span><span>全部版本号、常量与 issue 编号对照 <code>go1.26.1</code> 源码与 Go 官方 release note 一手复核；7 名独立审计员 100 条 findings 全部裁决回填</span></li><li><span>上游底书</span><span>接续 draveness《Go 语言设计与实现》与 Changkun Ou《Go 语言原本》主线，未覆盖的 Swiss Table / Green Tea GC / 泛型逃逸 / 模块攻防 / PGO 按官方 proposal 与 release note 续写</span></li></ul>
+        <div class="btns">
+          <a class="btn primary" href="https://zyaochen.github.io/go-source-scroll/">在线阅读</a>
+          <a class="btn" href="https://github.com/zyaochen/go-source-scroll">GitHub</a>
+          <a class="btn" href="https://zyaochen.github.io/go-source-scroll/01-compile-frontend/">从第 01 篇读起（编译前端）</a>
+        </div>
+        <details>
+          <summary>章节目录（22 章）</summary>
+          <ol class="chapters">
+            <li><span class="no">01</span><span class="stage">编译前夜</span><span class="t"><a href="https://zyaochen.github.io/go-source-scroll/01-compile-frontend/">从 .go 文件到 SSA：编译器前端怎么读你的代码</a></span></li><li><span class="no">02</span><span class="stage">编译前夜</span><span class="t"><a href="https://zyaochen.github.io/go-source-scroll/02-call-convention/">Plan 9 汇编、调用约定与栈帧</a></span></li><li><span class="no">03</span><span class="stage">编译前夜</span><span class="t"><a href="https://zyaochen.github.io/go-source-scroll/03-escape-analysis/">逃逸分析：为什么有的变量不上堆</a></span></li><li><span class="no">04</span><span class="stage">编译前夜</span><span class="t"><a href="https://zyaochen.github.io/go-source-scroll/04-directives-codegen/">unsafe、cgo 与 go:generate 背后</a></span></li><li><span class="no">05</span><span class="stage">语言机制</span><span class="t"><a href="https://zyaochen.github.io/go-source-scroll/05-array-slice-string/">数组、切片与字符串的内存长相</a></span></li><li><span class="no">06</span><span class="stage">语言机制</span><span class="t"><a href="https://zyaochen.github.io/go-source-scroll/06-map-swisstable/">Map：从拉链桶到 Swiss Table</a></span></li><li><span class="no">07</span><span class="stage">语言机制</span><span class="t"><a href="https://zyaochen.github.io/go-source-scroll/07-interface-reflect/">interface 与 reflect 的代价</a></span></li><li><span class="no">08</span><span class="stage">语言机制</span><span class="t"><a href="https://zyaochen.github.io/go-source-scroll/08-defer-panic-recover/">defer、panic、recover：错误机制的演进</a></span></li><li><span class="no">09</span><span class="stage">语言机制</span><span class="t"><a href="https://zyaochen.github.io/go-source-scroll/09-for-range-select/">for-range、select 与 make/new</a></span></li><li><span class="no">10</span><span class="stage">语言机制</span><span class="t"><a href="https://zyaochen.github.io/go-source-scroll/10-function-closure/">函数值、闭包与方法集</a></span></li><li><span class="no">11</span><span class="stage">调度同步</span><span class="t"><a href="https://zyaochen.github.io/go-source-scroll/11-gmp-scheduler/">GMP：goroutine 是怎么被安排上的</a></span></li><li><span class="no">12</span><span class="stage">调度同步</span><span class="t"><a href="https://zyaochen.github.io/go-source-scroll/12-preemption-sysmon/">抢占、sysmon 与 netpoller</a></span></li><li><span class="no">13</span><span class="stage">调度同步</span><span class="t"><a href="https://zyaochen.github.io/go-source-scroll/13-channel/">channel：从 hchan 到无锁化</a></span></li><li><span class="no">14</span><span class="stage">调度同步</span><span class="t"><a href="https://zyaochen.github.io/go-source-scroll/14-sync-primitives/">Mutex、WaitGroup、atomic、Pool</a></span></li><li><span class="no">15</span><span class="stage">调度同步</span><span class="t"><a href="https://zyaochen.github.io/go-source-scroll/15-timer-context/">timer、context 与取消传播</a></span></li><li><span class="no">16</span><span class="stage">内存与GC</span><span class="t"><a href="https://zyaochen.github.io/go-source-scroll/16-memory-allocator/">分配器：mspan、mcache、mcentral、mheap</a></span></li><li><span class="no">17</span><span class="stage">内存与GC</span><span class="t"><a href="https://zyaochen.github.io/go-source-scroll/17-gc-mark-barrier/">标记、写屏障与 STW 的演化</a></span></li><li><span class="no">18</span><span class="stage">内存与GC</span><span class="t"><a href="https://zyaochen.github.io/go-source-scroll/18-gc-greentea/">Green Tea、分代提案与 GC 的未来</a></span></li><li><span class="no">19</span><span class="stage">内存与GC</span><span class="t"><a href="https://zyaochen.github.io/go-source-scroll/19-stack-management/">栈的增长、收缩与复制</a></span></li><li><span class="no">20</span><span class="stage">工具链与演进</span><span class="t"><a href="https://zyaochen.github.io/go-source-scroll/20-runtime-metrics-trace/">runtime/metrics、pprof、go tool trace</a></span></li><li><span class="no">21</span><span class="stage">工具链与演进</span><span class="t"><a href="https://zyaochen.github.io/go-source-scroll/21-go-modules-mvs/">go modules、MVS 与供应链演进</a></span></li><li><span class="no">22</span><span class="stage">工具链与演进</span><span class="t"><a href="https://zyaochen.github.io/go-source-scroll/22-race-perf-testing/">race detector、perf 与 testing 的内部</a></span></li>
+          </ol>
+        </details>
+      </article>
+      <article class="card series">
+        <h3><a href="https://github.com/zyaochen/rust-source-scroll">rust-source-scroll</a> <small>Rust 源码长卷</small></h3>
+        <p class="desc">从 .rs 源文件一路讲到 MIR、借用检查与编译后机器码：所有权与 NLL、生命周期与 variance、Drop 与展开、Edition 2015–2024、Vec/String/slice、HashMap/hashbrown、trait 一致性与单态化、闭包与迭代器、async/await/Pin/Executor、Send/Sync/Mutex/channel、原子内存序、Cell/RefCell/UnsafeCell、TLS、GlobalAlloc、Box/Rc/Arc/Cow、裸指针与布局、MIR/Polonius、Cargo/MVS 与宏。每篇以『机制 → 源码 → 演进』三步对齐 Rust 1.91.1 一手源码与 RFC，配齐 68 起公开事故、22 份复算脚本与 199 张手绘 SVG。</p>
+        <ul class="tags"><li>所有权与借用</li><li>类型与容器</li><li>语言机制</li><li>并发与同步</li><li>内存与不安全</li><li>编译器与规格</li></ul>
+        <ul class="meta"><li><span>书稿</span><span>22 篇：22 大机制域（每篇 9 张手绘图、3+ 起公开事故、26+ 一手引用）+ 1 篇 RS-00 总览与问题速查</span></li><li><span>配图</span><span>199 张，统一由 <code>sketch-figure</code> 引擎按 spec 确定性生成（7 种手绘图型）</span></li><li><span>事实纪律</span><span>全部源码路径、字段、常量与 RFC/RustSec 编号对照 <code>rustc 1.91.1</code>（<code>ed61e7d7e</code>）一手源码复核；7 名独立审计员 100 条有效 findings 全部裁决回填</span></li><li><span>上游底书</span><span>接续 sunface《Rust 语言圣经》、The Rustonomicon 与 Rust Async Book 主线，按一手源码与 RFC 补齐 Edition 2024、hashbrown/foldhash、新 Trait Solver、Tokio 1.41–1.54、Futex Mutex、Strict Provenance 与 Polonius</span></li></ul>
+        <div class="btns">
+          <a class="btn primary" href="https://zyaochen.github.io/rust-source-scroll/">在线阅读</a>
+          <a class="btn" href="https://github.com/zyaochen/rust-source-scroll">GitHub</a>
+          <a class="btn" href="https://zyaochen.github.io/rust-source-scroll/01-ownership-borrow-nll/">从第 01 篇读起（所有权与 NLL）</a>
+        </div>
+        <details>
+          <summary>章节目录（22 章）</summary>
+          <ol class="chapters">
+            <li><span class="no">01</span><span class="stage">所有权与借用</span><span class="t"><a href="https://zyaochen.github.io/rust-source-scroll/01-ownership-borrow-nll/">所有权系统、借用与 NLL 的实现</a></span></li><li><span class="no">02</span><span class="stage">所有权与借用</span><span class="t"><a href="https://zyaochen.github.io/rust-source-scroll/02-lifetimes-variance/">生命周期、亚型与 variance 的编译期推理</a></span></li><li><span class="no">03</span><span class="stage">所有权与借用</span><span class="t"><a href="https://zyaochen.github.io/rust-source-scroll/03-drop-raii-destructors/">Drop、RAII 与析构顺序</a></span></li><li><span class="no">04</span><span class="stage">所有权与借用</span><span class="t"><a href="https://zyaochen.github.io/rust-source-scroll/04-edition-2015-2018-2021-2024/">Edition：2015 / 2018 / 2021 / 2024 的兼容与跃迁</a></span></li><li><span class="no">05</span><span class="stage">类型与容器</span><span class="t"><a href="https://zyaochen.github.io/rust-source-scroll/05-vec-string-slice-memory/">Vec、String、slice、str 的内存长相与增长策略</a></span></li><li><span class="no">06</span><span class="stage">类型与容器</span><span class="t"><a href="https://zyaochen.github.io/rust-source-scroll/06-hash-sip-hashbrown/">HashMap：SipHash、hashbrown 与 RawTable</a></span></li><li><span class="no">07</span><span class="stage">类型与容器</span><span class="t"><a href="https://zyaochen.github.io/rust-source-scroll/07-trait-coherence-orphan/">trait、coherence 与孤儿规则</a></span></li><li><span class="no">08</span><span class="stage">类型与容器</span><span class="t"><a href="https://zyaochen.github.io/rust-source-scroll/08-generics-monomorphization/">泛型、单态化与动态分派的代价</a></span></li><li><span class="no">09</span><span class="stage">语言机制</span><span class="t"><a href="https://zyaochen.github.io/rust-source-scroll/09-closure-iterator-zero-cost/">闭包、迭代器与零开销抽象</a></span></li><li><span class="no">10</span><span class="stage">语言机制</span><span class="t"><a href="https://zyaochen.github.io/rust-source-scroll/10-async-pin-await/">async/await、Future 与 Pin</a></span></li><li><span class="no">11</span><span class="stage">语言机制</span><span class="t"><a href="https://zyaochen.github.io/rust-source-scroll/11-executor-waker-reactor/">executor、Waker 与 reactor 的内部</a></span></li><li><span class="no">12</span><span class="stage">语言机制</span><span class="t"><a href="https://zyaochen.github.io/rust-source-scroll/12-pin-project-self-referential/">Pin/Projection 与自引用结构</a></span></li><li><span class="no">13</span><span class="stage">并发与同步</span><span class="t"><a href="https://zyaochen.github.io/rust-source-scroll/13-send-sync-mutex-channel/">Send、Sync、Mutex 与 channel 的实现</a></span></li><li><span class="no">14</span><span class="stage">并发与同步</span><span class="t"><a href="https://zyaochen.github.io/rust-source-scroll/14-atomics-memory-ordering/">atomic、内存序与 happens-before</a></span></li><li><span class="no">15</span><span class="stage">并发与同步</span><span class="t"><a href="https://zyaochen.github.io/rust-source-scroll/15-cell-unsafe-cell-interior-mut/">Cell、RefCell、UnsafeCell 与内部可变性</a></span></li><li><span class="no">16</span><span class="stage">并发与同步</span><span class="t"><a href="https://zyaochen.github.io/rust-source-scroll/16-thread-tls-localkey/">线程局部存储与 thread_local</a></span></li><li><span class="no">17</span><span class="stage">内存与不安全</span><span class="t"><a href="https://zyaochen.github.io/rust-source-scroll/17-allocator-global-alloc/">GlobalAlloc、Box 与 jemalloc/mimalloc 替换</a></span></li><li><span class="no">18</span><span class="stage">内存与不安全</span><span class="t"><a href="https://zyaochen.github.io/rust-source-scroll/18-box-rc-arc-weak/">Box、Rc、Arc、Weak 与 COW</a></span></li><li><span class="no">19</span><span class="stage">内存与不安全</span><span class="t"><a href="https://zyaochen.github.io/rust-source-scroll/19-unsafe-pointer-layout/">裸指针、内存布局、MaybeUninit 与 Union</a></span></li><li><span class="no">20</span><span class="stage">编译器与规格</span><span class="t"><a href="https://zyaochen.github.io/rust-source-scroll/20-mir-borrow-checker/">MIR、borrow checker 与 Polonius</a></span></li><li><span class="no">21</span><span class="stage">编译器与规格</span><span class="t"><a href="https://zyaochen.github.io/rust-source-scroll/21-cargo-crates-mvs/">Cargo、crate 解算与 MVS 树</a></span></li><li><span class="no">22</span><span class="stage">编译器与规格</span><span class="t"><a href="https://zyaochen.github.io/rust-source-scroll/22-macros-decl-proc/">声明宏、过程宏与 proc-macro2/quote/syn</a></span></li>
+          </ol>
+        </details>
+      </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="nginx">
+    <div class="wrap">
+      <h2>nginx 与运维工具</h2>
+      <p class="sub">nginx-devops 按 1.31.10 源码讲配置怎么生效，每章配可复现实验；另外两个 2017 年前后的老项目于 2026 年 11 月按当前版本重新整理过。</p>
+      <div class="grid">
+      <article class="card series wide">
+        <h3><a href="https://github.com/zyaochen/nginx-devops">nginx-devops</a> <small>nginx 运维篇、开发篇与云原生篇</small></h3>
+        <p class="desc">按 nginx 1.31.10 源码讲清配置在源码里实际怎么生效：运维篇从安装、路由、反向代理、负载均衡、缓存、限流讲到四层代理和排障，开发篇从源码地图、内存池、事件循环、HTTP 阶段讲到自己写一个模块，云原生篇把 nginx 放进 Kubernetes，讲容器、服务发现、Gateway API、配置下发、证书、可观测和扩展，最后一章梳理 nginx 面对的竞品与压力。</p>
+        <ul class="tags"><li>运维篇</li><li>开发篇</li><li>云原生篇</li></ul>
+        <ul class="meta"><li><span>书稿</span><span>31 章：运维篇 13 章、开发篇 10 章、云原生篇 8 章</span></li><li><span>配套代码</span><span>32 个实验目录，每章一个，另有云原生篇的冒烟实验；<code>tools/verify_labs.sh</code> 运行实验并和正文引用的输出逐行比对</span></li><li><span>版本基线</span><span>nginx 1.31.10（mainline，2026-11-23），引用的源码片段逐行核对过</span></li><li><span>运行环境</span><span>C 编译器、make、OpenSSL 3 和 PCRE2，运维篇和开发篇的实验只在 macOS arm64 上跑过，不支持 Windows；云原生篇的实验要一台装了 docker 和 kind 的 Linux 机器</span></li></ul>
+        <div class="btns">
+          <a class="btn primary" href="https://zyaochen.github.io/nginx-devops/">在线阅读</a>
+          <a class="btn" href="https://github.com/zyaochen/nginx-devops">配套代码</a>
+          <a class="btn" href="https://github.com/zyaochen/nginx-devops/tree/master/labs">看实验</a>
+        </div>
+        <details>
+          <summary>章节目录（31 章）</summary>
+          <ol class="chapters">
+            <li><span class="no">01</span><span class="stage">运维篇</span><span class="t"><a href="https://zyaochen.github.io/nginx-devops/ops/01-install/">版本、安装与实验环境</a></span></li><li><span class="no">02</span><span class="stage">运维篇</span><span class="t"><a href="https://zyaochen.github.io/nginx-devops/ops/02-config/">配置文件</a></span></li><li><span class="no">03</span><span class="stage">运维篇</span><span class="t"><a href="https://zyaochen.github.io/nginx-devops/ops/03-processes-signals/">进程模型、信号与平滑升级</a></span></li><li><span class="no">04</span><span class="stage">运维篇</span><span class="t"><a href="https://zyaochen.github.io/nginx-devops/ops/04-routing/">请求路由</a></span></li><li><span class="no">05</span><span class="stage">运维篇</span><span class="t"><a href="https://zyaochen.github.io/nginx-devops/ops/05-static-transfer/">静态资源与传输</a></span></li><li><span class="no">06</span><span class="stage">运维篇</span><span class="t"><a href="https://zyaochen.github.io/nginx-devops/ops/06-reverse-proxy/">反向代理</a></span></li><li><span class="no">07</span><span class="stage">运维篇</span><span class="t"><a href="https://zyaochen.github.io/nginx-devops/ops/07-load-balancing/">负载均衡与上游容错</a></span></li><li><span class="no">08</span><span class="stage">运维篇</span><span class="t"><a href="https://zyaochen.github.io/nginx-devops/ops/08-tls-http2-http3/">HTTPS、HTTP/2 与 HTTP/3</a></span></li><li><span class="no">09</span><span class="stage">运维篇</span><span class="t"><a href="https://zyaochen.github.io/nginx-devops/ops/09-rate-limiting/">限流与限连</a></span></li><li><span class="no">10</span><span class="stage">运维篇</span><span class="t"><a href="https://zyaochen.github.io/nginx-devops/ops/10-proxy-cache/">代理缓存</a></span></li><li><span class="no">11</span><span class="stage">运维篇</span><span class="t"><a href="https://zyaochen.github.io/nginx-devops/ops/11-logging-monitoring/">日志与监控</a></span></li><li><span class="no">12</span><span class="stage">运维篇</span><span class="t"><a href="https://zyaochen.github.io/nginx-devops/ops/12-stream/">四层代理</a></span></li><li><span class="no">13</span><span class="stage">运维篇</span><span class="t"><a href="https://zyaochen.github.io/nginx-devops/ops/13-troubleshooting/">排障手册</a></span></li><li><span class="no">01</span><span class="stage">开发篇</span><span class="t"><a href="https://zyaochen.github.io/nginx-devops/dev/01-source-map/">源码地图、构建与调试</a></span></li><li><span class="no">02</span><span class="stage">开发篇</span><span class="t"><a href="https://zyaochen.github.io/nginx-devops/dev/02-data-structures/">基础数据结构</a></span></li><li><span class="no">03</span><span class="stage">开发篇</span><span class="t"><a href="https://zyaochen.github.io/nginx-devops/dev/03-memory/">内存池、缓冲区与共享内存</a></span></li><li><span class="no">04</span><span class="stage">开发篇</span><span class="t"><a href="https://zyaochen.github.io/nginx-devops/dev/04-startup-config/">配置解析</a></span></li><li><span class="no">05</span><span class="stage">开发篇</span><span class="t"><a href="https://zyaochen.github.io/nginx-devops/dev/05-process-event-loop/">进程与事件循环</a></span></li><li><span class="no">06</span><span class="stage">开发篇</span><span class="t"><a href="https://zyaochen.github.io/nginx-devops/dev/06-http-request/">HTTP 请求的一生</a></span></li><li><span class="no">07</span><span class="stage">开发篇</span><span class="t"><a href="https://zyaochen.github.io/nginx-devops/dev/07-rewrite-script/">变量与脚本引擎</a></span></li><li><span class="no">08</span><span class="stage">开发篇</span><span class="t"><a href="https://zyaochen.github.io/nginx-devops/dev/08-limit-req/">limit_req 源码</a></span></li><li><span class="no">09</span><span class="stage">开发篇</span><span class="t"><a href="https://zyaochen.github.io/nginx-devops/dev/09-upstream/">upstream 机制与负载均衡</a></span></li><li><span class="no">10</span><span class="stage">开发篇</span><span class="t"><a href="https://zyaochen.github.io/nginx-devops/dev/10-write-a-module/">动手写模块</a></span></li><li><span class="no">01</span><span class="stage">云原生篇</span><span class="t"><a href="https://zyaochen.github.io/nginx-devops/cloud/01-containers/">容器里的 nginx</a></span></li><li><span class="no">02</span><span class="stage">云原生篇</span><span class="t"><a href="https://zyaochen.github.io/nginx-devops/cloud/02-service-discovery/">服务发现与动态上游</a></span></li><li><span class="no">03</span><span class="stage">云原生篇</span><span class="t"><a href="https://zyaochen.github.io/nginx-devops/cloud/03-gateway-api/">从 Ingress 到 Gateway API</a></span></li><li><span class="no">04</span><span class="stage">云原生篇</span><span class="t"><a href="https://zyaochen.github.io/nginx-devops/cloud/04-config-delivery/">配置下发</a></span></li><li><span class="no">05</span><span class="stage">云原生篇</span><span class="t"><a href="https://zyaochen.github.io/nginx-devops/cloud/05-certificates/">证书自动化</a></span></li><li><span class="no">06</span><span class="stage">云原生篇</span><span class="t"><a href="https://zyaochen.github.io/nginx-devops/cloud/06-observability/">可观测</a></span></li><li><span class="no">07</span><span class="stage">云原生篇</span><span class="t"><a href="https://zyaochen.github.io/nginx-devops/cloud/07-extensions/">扩展网关的三条路</a></span></li><li><span class="no">08</span><span class="stage">云原生篇</span><span class="t"><a href="https://zyaochen.github.io/nginx-devops/cloud/08-landscape/">nginx 的竞品与压力</a></span></li>
+          </ol>
+        </details>
+      </article>
+      </div>
+      <div class="two" style="margin-top: 20px">
+        <div class="card">
+          <h3><a href="https://github.com/zyaochen/ngx_stream_upstream_check_module">ngx_stream_upstream_check_module</a></h3>
+          <p>给 nginx <code>stream</code>（四层 TCP/UDP 代理）加主动健康检查，支持 TCP、UDP、HTTP 探测与状态页，补丁覆盖 nginx 1.24–1.31。</p>
+          <div class="btns"><a class="btn" href="https://github.com/zyaochen/ngx_stream_upstream_check_module">GitHub</a></div>
+        </div>
+        <div class="card">
+          <h3><a href="https://github.com/zyaochen/onssh">onssh</a></h3>
+          <p>在浏览器里登录 Linux 服务器的 SSH 终端：Python 3（tornado + paramiko）+ xterm.js，带主机密钥校验和目标白名单，默认只监听本机。</p>
+          <pre>uv run onssh   <span class="c"># http://127.0.0.1:8000/，Python ≥ 3.10</span></pre>
+          <div class="btns"><a class="btn" href="https://github.com/zyaochen/onssh">GitHub</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <a href="index.html">← 返回主页</a> · <a href="sre.html">SRE 体系</a> · <a href="https://github.com/zyaochen">github.com/zyaochen</a>
+    </div>
+  </footer>
+  <script>
+    document.querySelector(".theme").addEventListener("click", function () {
+      var root = document.documentElement;
+      var dark = root.dataset.theme
+        ? root.dataset.theme === "dark"
+        : matchMedia("(prefers-color-scheme: dark)").matches;
+      root.dataset.theme = dark ? "light" : "dark";
+      try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
+    });
+  </script>
+</body>
+</html>

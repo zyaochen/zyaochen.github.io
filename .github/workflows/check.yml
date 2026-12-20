@@ -32,4 +32,4 @@ jobs:
             git clone -q --depth 1 "https://github.com/zyaochen/$repo.git" "$RUNNER_TEMP/series/$repo"
           done
           python tools/build.py "$RUNNER_TEMP/series" --check
-      - run: python tools/check_links.py index.html 404.html README.md
+      - run: python tools/check_links.py index.html sre.html llm.html lang.html labs.html 404.html README.md

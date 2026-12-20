@@ -89,6 +89,12 @@ def main():
                 local = ROOT / u.path.lstrip("/") if u.path.startswith("/") else f.parent / u.path
                 if u.path and not local.exists():
                     bad.append(f"{f}: {url} (missing file)")
+                elif (
+                    u.fragment
+                    and local.is_file()
+                    and f'id="{u.fragment}"' not in local.read_text(encoding="utf-8")
+                ):
+                    bad.append(f"{f}: {url} (no such id in {local.name})")
     with ThreadPoolExecutor(8) as pool:
         results = dict(zip(remote, pool.map(fetch, remote)))
     for t, (status, body) in results.items():
