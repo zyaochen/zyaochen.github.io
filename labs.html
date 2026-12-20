@@ -16,11 +16,12 @@
     <div class="wrap">
       <a class="brand" href="index.html">zyaochen</a>
       <ul>
-        <li><a href="index.html#read">在线阅读</a></li>
+        <li><a href="index.html">首页</a></li>
+        <li><a href="sre.html">SRE 体系</a></li>
+        <li><a href="llm.html">LLM 系列</a></li>
+        <li><a href="lang.html">语言与 nginx</a></li>
+        <li><a href="labs.html" aria-current="page">SRE 实验场</a></li>
         <li><a href="index.html#agent">Agent 工具</a></li>
-        <li><a href="index.html#llm">LLM 系列</a></li>
-        <li><a href="index.html#sre">SRE 系列</a></li>
-        <li><a href="index.html#dist">分布式算法</a></li>
         <li><a href="https://github.com/zyaochen">GitHub</a></li>
       </ul>
       <button class="theme" type="button" aria-label="切换深浅色" title="切换深浅色">
@@ -30,7 +31,7 @@
     </div>
   </nav>
 
-  <header class="hero">
+  <header class="hero subhero">
     <div class="wrap">
       <h1>SRE 实验场<span class="handle">17 本书 · 17 个手绘交互游乐场</span></h1>
       <p class="lead">
@@ -53,9 +54,14 @@
     <div class="wrap">
       <h2>已上线的 17 本书游乐场</h2>
       <p class="sub">同一条手绘引擎（pg_core.js），覆盖 12 本 SRE 正传（其中 10 卷已升级为 9 模块含前沿补篇实验台）与 5 卷 SRE 编外体系，全站 17 本 SRE 专著 100% 覆盖。</p>
+      <div class="filter-bar" role="group" aria-label="按类别筛选游乐场">
+        <button class="filter-btn active" type="button" data-filter="all">全部（17）</button>
+        <button class="filter-btn" type="button" data-filter="core">SRE 正传（12）</button>
+        <button class="filter-btn" type="button" data-filter="ext">SRE 编外（5）</button>
+      </div>
 
       <div class="grid">
-        <article class="card series">
+        <article class="card series" data-group="ext">
           <h3><a href="https://zyaochen.github.io/distributed-algorithms/playground/">分布式算法演进录 · 手绘交互游乐场</a></h3>
           <p class="desc">先行者：24 块模块覆盖 24 章——拜占庭、Lamport/向量时钟、CAP/PACELC、Dynamo NWR、Paxos 决斗、Raft Fig.8 幽灵覆盖、Redlock GC、2PC/3PC、一致性哈希、S3 无盘、TLA+ 工业魔改反例回放。</p>
           <ul class="meta">
@@ -69,7 +75,7 @@
           </div>
         </article>
 
-        <article class="card series">
+        <article class="card series" data-group="core">
           <h3><a href="https://zyaochen.github.io/sre-runbook/playground/">SRE-RunBook · 方法论总纲</a></h3>
           <p class="desc">Toil 50% 上限防自食、可用性级别与预算兑换、失败域 k-of-n vs 串行、Canary 泊松统计检验、MTTR 右偏与中位数、Leveling 削峰填谷、Chaos 爆炸半径，外加大促峰值 M/M/c 与多 Agent 拜占庭仲裁（SRE-31/32）。</p>
           <ul class="meta">
@@ -83,7 +89,7 @@
           </div>
         </article>
 
-        <article class="card series">
+        <article class="card series" data-group="core">
           <h3><a href="https://zyaochen.github.io/sre-control/playground/">SRE-Control · 控制器</a></h3>
           <p class="desc">亚稳态迟滞环（calc/03 不动点模型）、利特尔定律拐点、反馈回路阻尼与振荡、自适应并发、优先级弃载、断路器三态机、分层重试预算，外加概率型 Agent 可变延迟相位裕度崩塌与 Simplex 安全壳（CTL-23）。</p>
           <ul class="meta">
@@ -97,7 +103,7 @@
           </div>
         </article>
 
-        <article class="card series">
+        <article class="card series" data-group="core">
           <h3><a href="https://zyaochen.github.io/sre-data/playground/">SRE-Data · 数据层代价</a></h3>
           <p class="desc">缓存穿透/击穿/雪崩（calc/14）、MVCC 快照写偏斜、Raft W+R&gt;N 法定组、2PC vs Saga、B 树 vs LSM 写放大、Kafka acks × min.insync、Redis 大/热 Key，外加并行 FS 元数据内存墙与 DB 大版本升级 WAL 堆积（DATA-25/26）。</p>
           <ul class="meta">
@@ -111,7 +117,7 @@
           </div>
         </article>
 
-        <article class="card series">
+        <article class="card series" data-group="core">
           <h3><a href="https://zyaochen.github.io/sre-network/playground/">SRE-Network · 网络工程</a></h3>
           <p class="desc">Mathis 吞吐上界、Cubic vs NewReno 恢复时间、ECMP 哈希极化、微突发冲垮缓冲区、PFC 队头阻塞、QUIC 握手、Nagle 与 TCP_NODELAY，外加 CoreDNS conntrack 竞态与 IPv6 NDP gc_thresh3 溢出（NET-23/24）。</p>
           <ul class="meta">
@@ -125,7 +131,7 @@
           </div>
         </article>
 
-        <article class="card series">
+        <article class="card series" data-group="core">
           <h3><a href="https://zyaochen.github.io/sre-system/playground/">SRE-System · 内核机制</a></h3>
           <p class="desc">伪共享 USL 拐点、缓存延迟阶梯、直接回收水位线、CFS 限流停顿、PSI 卡顿探针、块设备 Little 定律 + %util 陷阱、NUMA 跨跳代价，外加万台宿主机内核原地升级冷重启 vs kexec（SYS-23）。</p>
           <ul class="meta">
@@ -139,7 +145,7 @@
           </div>
         </article>
 
-        <article class="card series">
+        <article class="card series" data-group="core">
           <h3><a href="https://zyaochen.github.io/sre-observability/playground/">SRE-Observability · 可观测</a></h3>
           <p class="desc">线性桶边界盲区、基数爆炸内存攀升、burn-rate 三档报警、Head vs Tail 采样、Collector 背压预算、recording-rule 子查询放大、仪表盘认知负荷，外加 Agent 观测语义契约与 Schema 漂移门禁（OBS-23）。</p>
           <ul class="meta">
@@ -153,7 +159,7 @@
           </div>
         </article>
 
-        <article class="card series">
+        <article class="card series" data-group="core">
           <h3><a href="https://zyaochen.github.io/sre-runtime/playground/">SRE-Runtime · 运行时默认</a></h3>
           <p class="desc">JVM 容器内存预算、GOGC 内存对 CPU 对换、glibc arena 碎片化、事件环阻塞、线程池无界队列 OOM、Little 定律定池、连接池超时重试风暴，外加 Rust Tokio 执行器阻塞饥饿 P99 悬崖（RT-23）。</p>
           <ul class="meta">
@@ -167,7 +173,7 @@
           </div>
         </article>
 
-        <article class="card series">
+        <article class="card series" data-group="core">
           <h3><a href="https://zyaochen.github.io/sre-edge/playground/">SRE-Edge · 边缘/CDN</a></h3>
           <p class="desc">Anycast 撤路由 abort vs SYN 黑洞、DNS TTL 指数残留、Origin Shield 回源合并放大、缓存键 query/Vary 毒药、热点过期惊群与请求合并、边缘 isolate 冷启动密度、95 分位带宽计费（calc/01,02,05,06,07,09,19）。</p>
           <ul class="meta">
@@ -181,7 +187,7 @@
           </div>
         </article>
 
-        <article class="card series">
+        <article class="card series" data-group="core">
           <h3><a href="https://zyaochen.github.io/sre-facility/playground/">SRE-Facility · 数据中心设施</a></h3>
           <p class="desc">供电链 N+1 冗余上限、Tier 可用性预算与恢复债、旁路气流风机立方放大、液冷换热数量级、机柜三相不均衡、GPU 机柜密度跃迁、失冷热惯性窗口，外加万卡集群 800G 光模块 AFR 与 MTBI 悬崖（FAC-23）。</p>
           <ul class="meta">
@@ -195,7 +201,7 @@
           </div>
         </article>
 
-        <article class="card series">
+        <article class="card series" data-group="core">
           <h3><a href="https://zyaochen.github.io/sre-security/playground/">SRE-Security · 安全负载与规模</a></h3>
           <p class="desc">凭据信息熵与穷举、TLS 握手风暴 CPU、证书轮换窗自动化、OCSP Stapling 源站盾、JWT TTL 安全对负载、KMS 包络加密水位、RBAC 组合爆炸，外加多 Agent 提示词蠕虫 R0 与签名隔离（SEC-24）。</p>
           <ul class="meta">
@@ -209,7 +215,7 @@
           </div>
         </article>
 
-        <article class="card series">
+        <article class="card series" data-group="core">
           <h3><a href="https://zyaochen.github.io/sre-ai-infra/playground/">SRE-AI-Infra · GPU 与模型栈</a></h3>
           <p class="desc">Gang 调度死锁与串行、KV Cache 显存碎片、prefill/decode 拆分、Checkpoint ETTR、Daly 最优间隔、Speculative 解码、GPU-Util vs goodput，外加 MoE EP=64 路由倾斜与 RL 在线 Rollout 气泡（AI-28/29）。</p>
           <ul class="meta">
@@ -223,7 +229,7 @@
           </div>
         </article>
 
-        <article class="card series">
+        <article class="card series" data-group="core">
           <h3><a href="https://zyaochen.github.io/sre-platform/playground/">SRE-Platform · 平台工程</a></h3>
           <p class="desc">错误预算与不可变回滚、镜像拉取风暴 P2P、IaC 爆炸半径隔离、串行级联 SLA、容量趋势+季节+安全库存、云承诺与 Spot 阶梯、双写迁移 90/10 成本（calc/01,05,06,13,16,23）。</p>
           <ul class="meta">
@@ -237,7 +243,7 @@
           </div>
         </article>
 
-        <article class="card series">
+        <article class="card series" data-group="ext">
           <h3><a href="https://zyaochen.github.io/reliability-verification/playground/">可靠性形式化验证与故障仿真 · 机器可证明卷</a></h3>
           <p class="desc">10 台真实 OpenJDK + tla2tools.jar 跑出的 TLC 反例回放器（含 VER-18 拜占庭多 Agent 仲裁签名探针门控）、4 主题确定性 MT19937 DES 相变实验室（HPA/重试/缓存/Agent 防欺骗）与 18 章时间剧场（labs/tla × 20 cfg）。</p>
           <ul class="meta">
@@ -251,7 +257,7 @@
           </div>
         </article>
 
-        <article class="card series">
+        <article class="card series" data-group="ext">
           <h3><a href="https://zyaochen.github.io/outage-anatomy/playground/">世界级生产事故解剖录 · 22 起反事实全覆盖</a></h3>
           <p class="desc">全书 22 起真实公开生产事故（PM-01..22）100% 覆盖双曲线「原护栏 vs 拔护栏」反事实实验：前 8 经典起各占独立专台（兼容旧深链），新增「云与数据面 6 起」「边缘/设施/AI 8 起」双专台与 22 起五阶段时间剧场。</p>
           <ul class="meta">
@@ -265,7 +271,7 @@
           </div>
         </article>
 
-        <article class="card series">
+        <article class="card series" data-group="ext">
           <h3><a href="https://zyaochen.github.io/sre-review-drills/playground/">SRE 架构评审与故障推演 · 全书 50 题排练</a></h3>
           <p class="desc">由 `tools/export_playground_data.py` 从全书与 `calc/01..10.py` 字节级导出的 50 道生产级推演题（R1→R5 五阶段 × 10 题），每题含场景简报、三轮追问、Pass/Strong/Staff 三档标尺，附 50 题盲抽与 A1–A10 致命反模式总池。</p>
           <ul class="meta">
@@ -279,7 +285,7 @@
           </div>
         </article>
 
-        <article class="card series">
+        <article class="card series" data-group="ext">
           <h3><a href="https://zyaochen.github.io/sre-debugging-labs/playground/">生产故障现场取证与排障实录 · 18 案终端实战</a></h3>
           <p class="desc">从 `tools/forensics.py --seed 42` 确定性导出全部 18 起跨六大基础设施域（Linux 内核/网络边界/运行时/存储数据面/控制面/AI GPU）的异常波形、终端快照与干扰假线索，训练逐项证伪与盲抽值班破案。</p>
           <ul class="meta">
@@ -320,6 +326,16 @@
         b.addEventListener("click", function () {
           var cur = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
           apply(cur === "dark" ? "light" : "dark");
+        });
+      });
+
+      document.querySelectorAll(".filter-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var f = btn.dataset.filter;
+          document.querySelectorAll(".filter-btn").forEach(function (b) { b.classList.toggle("active", b === btn); });
+          document.querySelectorAll("#labs article.card").forEach(function (c) {
+            c.hidden = f !== "all" && c.dataset.group !== f;
+          });
         });
       });
     })();
