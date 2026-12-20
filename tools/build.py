@@ -187,7 +187,7 @@ SRE = {
         ),
     ],
     "btn3": ("清单总表与案例库", f"{SITE}/sre-runbook/27-runbook-index/"),
-    "btn4": ("交互游乐场（8 大实验）", f"{SITE}/sre-runbook/playground/"),
+    "btn4": ("交互游乐场（9 大实验）", f"{SITE}/sre-runbook/playground/"),
 }
 
 NET = {
@@ -195,8 +195,8 @@ NET = {
     "name": "SRE-Network",
     "unit": "篇",
     "wide": True,
-    "desc": "沿着数据包从单机内核走到跨洲骨干网与万卡集群的路径，讲清网络故障怎么发生、怎么收敛。内容依次覆盖协议栈基础（MTU、ECMP、TCP/QUIC、Linux 网络栈）、数据中心（Clos、eBGP+BFD、EVPN/DPU、微突发）、多数据中心（骨干网、公网 BGP/Anycast、多活与 DDoS）、云原生网络（CNI、eBPF、Gateway/Mesh）以及 AI 集合通信与 RoCEv2/RDMA 运维。",
-    "book": "{n} 篇：21 篇正文 + 2 篇索引卷（排障清单总表与公开网络事故、网络工程算术速查），另有总览（NET-00）",
+    "desc": "沿着数据包从单机内核走到跨洲骨干网与万卡集群的路径，讲清网络故障怎么发生、怎么收敛。内容依次覆盖协议栈基础（MTU、ECMP、TCP/QUIC、Linux 网络栈）、数据中心（Clos、eBGP+BFD、EVPN/DPU、微突发）、多数据中心（骨干网、公网 BGP/Anycast、多活与 DDoS）、云原生网络（CNI、eBPF、Gateway/Mesh、DNS/xDS、IPv6 双栈/NAT64）以及 AI 集合通信与 RoCEv2/RDMA 运维。",
+    "book": "{n} 篇：22 篇正文 + 2 篇索引卷（排障清单总表与公开网络事故、网络工程算术速查），另有总览（NET-00）",
     "code": None,
     "meta": [
         ("配图", "{figs} 张，从 spec 生成，SVG 提交在仓库里"),
@@ -206,11 +206,11 @@ NET = {
         ),
         (
             "复算脚本",
-            "<code>tools/arith.py</code> 与 <code>calc/01–20, 23.py</code> 覆盖 BDP、微突发、ECMP 碰撞、PFC 水线、DNS/xDS 风暴与集合通信耗时，只用标准库",
+            "<code>tools/arith.py</code> 与 <code>calc/01–20, 23–24.py</code> 覆盖 BDP、微突发、ECMP 碰撞、PFC 水线、DNS/xDS 风暴、IPv6 NDP/NAT64 与集合通信耗时，只用标准库",
         ),
     ],
     "btn3": ("排障总表与事故库", f"{SITE}/sre-network/21-runbook-outage-index/"),
-    "btn4": ("交互游乐场（8 大实验）", f"{SITE}/sre-network/playground/"),
+    "btn4": ("交互游乐场（9 大实验）", f"{SITE}/sre-network/playground/"),
 }
 
 SYS = {
@@ -233,7 +233,7 @@ SYS = {
         ),
     ],
     "btn3": ("排障总表与案例库", f"{SITE}/sre-system/21-system-runbook-index/"),
-    "btn4": ("交互游乐场（8 大实验）", f"{SITE}/sre-system/playground/"),
+    "btn4": ("交互游乐场（9 大实验）", f"{SITE}/sre-system/playground/"),
 }
 
 DATA = {
@@ -241,8 +241,8 @@ DATA = {
     "name": "SRE-Data",
     "unit": "篇",
     "wide": True,
-    "desc": "从单机存储引擎到跨地域分布式数据面，拆解持久化、复制、一致性与恢复的真实边界。覆盖 B+Tree/LSM/WAL 与 MVCC 并发控制、Raft 共识与时钟租约、主从高可用/在线 DDL/分布式 SQL 与多活对账、Redis/Kafka/列存与检索运维，以及面向 AI 的对象存储、湖仓、向量检索与无主复制/有状态流处理专题。",
-    "book": "{n} 篇：23 篇正文 + 2 篇索引卷（数据排障总表与案例库、数据与存储算术速查），另有总览（DATA-00）",
+    "desc": "从单机存储引擎到跨地域分布式数据面，拆解持久化、复制、一致性与恢复的真实边界。覆盖 B+Tree/LSM/WAL 与 MVCC 并发控制、Raft 共识与时钟租约、主从高可用/在线 DDL/跨大版本升级与云盘突发/分布式 SQL 与多活对账、Redis/Kafka/列存与检索运维，以及面向 AI 的对象存储、并行文件系统、湖仓、向量检索与无主复制/有状态流处理专题。",
+    "book": "{n} 篇：24 篇正文 + 2 篇索引卷（数据排障总表与案例库、数据与存储算术速查），另有总览（DATA-00）",
     "code": None,
     "meta": [
         ("配图", "{figs} 张，从 spec 生成，SVG 提交在仓库里"),
@@ -252,11 +252,11 @@ DATA = {
         ),
         (
             "复算脚本",
-            "<code>tools/arith.py</code> 与 <code>calc/01–20, 23–25.py</code> 覆盖 RUM 写放大、连接池排队、法定人数容错、复制延迟、并行文件系统 MDS 与对象存储 EC，只用标准库",
+            "<code>tools/arith.py</code> 与 <code>calc/01–20, 23–26.py</code> 覆盖 RUM 写放大、连接池排队、法定人数容错、复制延迟、并行文件系统 MDS、DB 大版本升级 WAL 堆积与云盘突发积分，只用标准库",
         ),
     ],
     "btn3": ("排障总表与案例库", f"{SITE}/sre-data/21-data-runbook-index/"),
-    "btn4": ("交互游乐场（8 大实验）", f"{SITE}/sre-data/playground/"),
+    "btn4": ("交互游乐场（9 大实验）", f"{SITE}/sre-data/playground/"),
 }
 
 SEC = {
@@ -279,7 +279,7 @@ SEC = {
         ),
     ],
     "btn3": ("排障总表与案例库", f"{SITE}/sre-security/21-security-runbook-index/"),
-    "btn4": ("交互游乐场（8 大实验）", f"{SITE}/sre-security/playground/"),
+    "btn4": ("交互游乐场（9 大实验）", f"{SITE}/sre-security/playground/"),
 }
 
 OBS = {
@@ -287,8 +287,8 @@ OBS = {
     "name": "SRE-Observability",
     "unit": "篇",
     "wide": True,
-    "desc": "讨论如何让监控系统在故障期间依然可信、可读且成本可控。从直方图数学、OpenTelemetry 采集背压、eBPF 遥测与监控自身故障域出发，依次展开时序引擎与高基数治理、列存日志与尾部采样追踪、持续性能剖析与变更定界、看板认知负荷，以及万卡硬件与大模型推理遥测和可观测性成本治理。",
-    "book": "{n} 篇：20 篇正文 + 2 篇索引卷（可观测性排障总表与案例库、可观测性算术速查），另有总览（OBS-00）",
+    "desc": "讨论如何让监控系统在故障期间依然可信、可读且成本可控。从直方图数学、OpenTelemetry 采集背压、eBPF 遥测与监控自身故障域出发，依次展开时序引擎与高基数治理、列存日志与尾部采样追踪、持续性能剖析与变更定界、看板认知负荷，以及万卡硬件、大模型推理遥测、Agent 观测语义契约与可观测性成本治理。",
+    "book": "{n} 篇：21 篇正文 + 2 篇索引卷（可观测性排障总表与案例库、可观测性算术速查），另有总览（OBS-00）",
     "code": None,
     "meta": [
         ("配图", "{figs} 张，从 spec 生成，SVG 提交在仓库里"),
@@ -298,11 +298,11 @@ OBS = {
         ),
         (
             "复算脚本",
-            "<code>tools/arith.py</code> 与 <code>calc/01–20.py</code> 覆盖直方图桶误差、Little 定律队列缓冲、高基数序列膨胀、尾部采样留存、多窗口燃烧率与监控单位成本，只用标准库",
+            "<code>tools/arith.py</code> 与 <code>calc/01–20, 23.py</code> 覆盖直方图桶误差、Little 定律队列缓冲、高基数序列膨胀、尾部采样留存、多窗口燃烧率、Agent 契约漂移与监控单位成本，只用标准库",
         ),
     ],
     "btn3": ("排障总表与案例库", f"{SITE}/sre-observability/21-observability-runbook-index/"),
-    "btn4": ("交互游乐场（8 大实验）", f"{SITE}/sre-observability/playground/"),
+    "btn4": ("交互游乐场（9 大实验）", f"{SITE}/sre-observability/playground/"),
 }
 
 CTL = {
@@ -325,7 +325,7 @@ CTL = {
         ),
     ],
     "btn3": ("Runbook 总表与案例库", f"{SITE}/sre-control/21-control-runbook-index/"),
-    "btn4": ("交互游乐场（8 大实验）", f"{SITE}/sre-control/playground/"),
+    "btn4": ("交互游乐场（9 大实验）", f"{SITE}/sre-control/playground/"),
 }
 
 FAC = {
@@ -333,8 +333,8 @@ FAC = {
     "name": "SRE-Facility",
     "unit": "篇",
     "wide": True,
-    "desc": "软件层的多副本和跨区切流都默认底层物理故障域彼此独立，本书讲清这个假设在哪里成立、又在哪些环节会被打破。内容覆盖供配电冗余与 UPS/柴发、风冷/液冷与失冷热时间常数、火灾/自然灾害与物理故障域、硬件故障率/老化/RMA 与固件管理，以及百千瓦 GPU 机柜供配电散热、电力供应链与能效口径。",
-    "book": "{n} 篇：20 篇正文 + 2 篇索引卷（设施 Runbook 总表与公开设施事故案例库、设施工程算术速查），另有总览（FAC-00）",
+    "desc": "软件层的多副本和跨区切流都默认底层物理故障域彼此独立，本书讲清这个假设在哪里成立、又在哪些环节会被打破。内容覆盖供配电冗余与 UPS/柴发、风冷/液冷与失冷热时间常数、火灾/自然灾害与物理故障域、硬件故障率/老化/RMA 与固件管理，以及百千瓦 GPU 机柜供配电散热、400G/800G 光模块可靠性、电力供应链与能效口径。",
+    "book": "{n} 篇：21 篇正文 + 2 篇索引卷（设施 Runbook 总表与公开设施事故案例库、设施工程算术速查），另有总览（FAC-00）",
     "code": None,
     "meta": [
         ("配图", "{figs} 张，从 spec 生成，SVG 提交在仓库里"),
@@ -344,11 +344,11 @@ FAC = {
         ),
         (
             "复算脚本",
-            "<code>tools/arith.py</code> 与 <code>calc/01–21.py</code> 覆盖冗余失去一路后的负载率、柴发切换时序、组合可用性、失冷升温、故障率与备件池，只用标准库",
+            "<code>tools/arith.py</code> 与 <code>calc/01–21, 23.py</code> 覆盖冗余失去一路后的负载率、柴发切换时序、组合可用性、失冷升温、万卡光模块 MTBI 与备件池，只用标准库",
         ),
     ],
     "btn3": ("Runbook 总表与案例库", f"{SITE}/sre-facility/21-facility-runbook-index/"),
-    "btn4": ("交互游乐场（8 大实验）", f"{SITE}/sre-facility/playground/"),
+    "btn4": ("交互游乐场（9 大实验）", f"{SITE}/sre-facility/playground/"),
 }
 
 AI = {
@@ -371,7 +371,7 @@ AI = {
         ),
     ],
     "btn3": ("Runbook 总表与案例库", f"{SITE}/sre-ai-infra/21-ai-runbook-index/"),
-    "btn4": ("交互游乐场（8 大实验）", f"{SITE}/sre-ai-infra/playground/"),
+    "btn4": ("交互游乐场（9 大实验）", f"{SITE}/sre-ai-infra/playground/"),
 }
 
 RT = {
@@ -379,8 +379,8 @@ RT = {
     "name": "SRE-Runtime",
     "unit": "篇",
     "wide": True,
-    "desc": "把镜头拉回到线上服务进程内部，拆解内存、并发、协议客户端与异步任务引发的真实故障。依次覆盖 JVM/Go/Python/Node.js 的堆与原生分配器、线程池/事件循环/锁竞争与进程内背压、HTTP/gRPC 连接池与序列化/解析器 CPU 耗尽、消息消费/定时任务/持久化工作流与协议演进，以及优雅启停、低开销活体诊断和进程自保。",
-    "book": "{n} 篇：20 篇正文 + 2 篇索引卷（运行时 Runbook 总表与公开事故案例库、运行时算术速查），另有总览（RT-00）",
+    "desc": "把镜头拉回到线上服务进程内部，拆解内存、并发、协议客户端与异步任务引发的真实故障。依次覆盖 JVM/Go/Python/Node.js/C++/Rust 的堆与原生分配器、线程池/事件循环/Tokio 异步执行器与进程内背压、HTTP/gRPC 连接池与序列化/解析器 CPU 耗尽、消息消费/定时任务/持久化工作流与协议演进，以及优雅启停、低开销活体诊断和进程自保。",
+    "book": "{n} 篇：21 篇正文 + 2 篇索引卷（运行时 Runbook 总表与公开事故案例库、运行时算术速查），另有总览（RT-00）",
     "code": None,
     "meta": [
         ("配图", "{figs} 张，从 spec 生成，SVG 提交在仓库里"),
@@ -390,11 +390,11 @@ RT = {
         ),
         (
             "复算脚本",
-            "<code>tools/arith.py</code> 与 <code>calc/01–20.py</code> 覆盖 GC 停顿、连接池排队、重平衡风暴与进程诊断算术，只用标准库",
+            "<code>tools/arith.py</code> 与 <code>calc/01–20, 23.py</code> 覆盖 GC 停顿、连接池排队、重平衡风暴、C++/Rust 分配器与 Tokio 阻塞算术，只用标准库",
         ),
     ],
     "btn3": ("Runbook 总表与案例库", f"{SITE}/sre-runtime/21-runtime-runbook-index/"),
-    "btn4": ("交互游乐场（8 大实验）", f"{SITE}/sre-runtime/playground/"),
+    "btn4": ("交互游乐场（9 大实验）", f"{SITE}/sre-runtime/playground/"),
 }
 
 PLT = {
@@ -460,7 +460,7 @@ DIST = {
         ),
         (
             "配套仿真",
-            "<code>tools/sim.py</code> 内置 18 个零依赖 Python 仿真，复现 Paxos 活锁、Raft Figure 8、一致性哈希偏斜与 DST 种子回放",
+            "<code>tools/sim.py</code> 内置 23 个零依赖 Python 仿真，复现 Paxos 活锁、Raft Figure 8、一致性哈希偏斜与 DST 种子回放",
         ),
         (
             "来源",
@@ -494,7 +494,7 @@ OUTAGE = {
         ),
     ],
     "btn3": ("级联分类学与 12 书反查总表", f"{SITE}/outage-anatomy/23-cascade-taxonomy-index/"),
-    "btn4": ("交互游乐场（9 大实验）", f"{SITE}/outage-anatomy/playground/"),
+    "btn4": ("交互游乐场（11 大实验）", f"{SITE}/outage-anatomy/playground/"),
 }
 
 DRILLS = {
@@ -552,7 +552,7 @@ VERIFY = {
         "TLA+/DES 验证清单与选型树",
         f"{SITE}/reliability-verification/17-verification-atlas-index/",
     ),
-    "btn4": ("交互游乐场（11 大实验）", f"{SITE}/reliability-verification/playground/"),
+    "btn4": ("交互游乐场（12 大实验）", f"{SITE}/reliability-verification/playground/"),
 }
 
 GO_SCROLL = {
@@ -637,6 +637,7 @@ DEBUG_LABS = {
         "18 案症状反查与命令矩阵",
         f"{SITE}/sre-debugging-labs/19-forensics-symptom-atlas/",
     ),
+    "btn4": ("交互游乐场（8 大实验）", f"{SITE}/sre-debugging-labs/playground/"),
 }
 
 SRE_EXT_BOOKS = [DIST, OUTAGE, DRILLS, VERIFY, DEBUG_LABS]
