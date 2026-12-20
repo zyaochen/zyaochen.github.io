@@ -583,6 +583,34 @@ GO_SCROLL = {
     ),
 }
 
+RUST_SCROLL = {
+    "repo": "rust-source-scroll",
+    "name": "Rust 源码长卷",
+    "unit": "篇",
+    "wide": True,
+    "desc": "从 .rs 源文件一路讲到 MIR、借用检查与编译后机器码：所有权与 NLL、生命周期与 variance、Drop 与展开、Edition 2015–2024、Vec/String/slice、HashMap/hashbrown、trait 一致性与单态化、闭包与迭代器、async/await/Pin/Executor、Send/Sync/Mutex/channel、原子内存序、Cell/RefCell/UnsafeCell、TLS、GlobalAlloc、Box/Rc/Arc/Cow、裸指针与布局、MIR/Polonius、Cargo/MVS 与宏。每篇以『机制 → 源码 → 演进』三步对齐 Rust 1.91.1 一手源码与 RFC，配齐 68 起公开事故、22 份复算脚本与 199 张手绘 SVG。",
+    "book": "{n} 篇：22 大机制域（每篇 9 张手绘图、3+ 起公开事故、26+ 一手引用）+ 1 篇 RS-00 总览与问题速查",
+    "code": None,
+    "meta": [
+        (
+            "配图",
+            "{figs} 张，统一由 <code>sketch-figure</code> 引擎按 spec 确定性生成（7 种手绘图型）",
+        ),
+        (
+            "事实纪律",
+            "全部源码路径、字段、常量与 RFC/RustSec 编号对照 <code>rustc 1.91.1</code>（<code>ed61e7d7e</code>）一手源码复核；7 名独立审计员 100 条有效 findings 全部裁决回填",
+        ),
+        (
+            "上游底书",
+            "接续 sunface《Rust 语言圣经》、The Rustonomicon 与 Rust Async Book 主线，按一手源码与 RFC 补齐 Edition 2024、hashbrown/foldhash、新 Trait Solver、Tokio 1.41–1.54、Futex Mutex、Strict Provenance 与 Polonius",
+        ),
+    ],
+    "btn3": (
+        "全书地图与问题速查（RS-00）",
+        f"{SITE}/rust-source-scroll/README/",
+    ),
+}
+
 DEBUG_LABS = {
     "repo": "sre-debugging-labs",
     "name": "生产故障现场取证与排障实录",
@@ -613,7 +641,7 @@ DEBUG_LABS = {
 
 SRE_EXT_BOOKS = [DIST, OUTAGE, DRILLS, VERIFY, DEBUG_LABS]
 
-LANG_BOOKS = [GO_SCROLL]
+LANG_BOOKS = [GO_SCROLL, RUST_SCROLL]
 
 
 def chapters(s):
@@ -731,7 +759,9 @@ def main():
     global ROOT
     args = sys.argv[1:]
     if args == ["--repos"]:
-        print(" ".join(s["repo"] for s in [*SERIES, *SRE_BOOKS, *SRE_EXT_BOOKS, *LANG_BOOKS, NGINX]))
+        print(
+            " ".join(s["repo"] for s in [*SERIES, *SRE_BOOKS, *SRE_EXT_BOOKS, *LANG_BOOKS, NGINX])
+        )
         return
     check = "--check" in args
     paths = [a for a in args if a != "--check"]
