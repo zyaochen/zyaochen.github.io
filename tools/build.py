@@ -611,6 +611,34 @@ RUST_SCROLL = {
     ),
 }
 
+PYTHON_SCROLL = {
+    "repo": "python-source-scroll",
+    "name": "Python 源码长卷",
+    "unit": "篇",
+    "wide": True,
+    "desc": "从 .py 源文件一路讲到 PEG 解析、字节码虚拟机与无 GIL 运行时：PyObject 与描述符、int/str/bytes、list/Timsort、紧凑 dict 与 frozendict、PEG/AST/marshal、零开销栈帧与 Tail-Call、PEP 659 特化与 Copy-and-Patch JIT、Vectorcall、生成器与 itertools、asyncio 事件循环、ContextVar/HAMT、元类/ABC/PEP 649、GIL/PEP 703 无 GIL/子解释器、BRC/QSBR/临界区、fork 死锁、永生对象、循环 GC、pymalloc/mimalloc、PEP 810 lazy import、C API/abi3t/PyO3、Wheel/uv 与 PEP 669/Tachyon。每篇以『机制 → 源码 → 演进』三步对齐 CPython 3.15.3 一手源码，配齐 66 起公开事故、22 份复算脚本与 199 张手绘 SVG。",
+    "book": "{n} 篇：22 大机制域（每篇 9 张手绘图、3 起公开事故、28+ 一手引用）+ 1 篇 PY-00 总览与问题速查",
+    "code": None,
+    "meta": [
+        (
+            "配图",
+            "{figs} 张，统一由 <code>sketch-figure</code> 引擎按 spec 确定性生成（7 种手绘图型）",
+        ),
+        (
+            "事实纪律",
+            "全部源码路径、字段、常量与 PEP/Issue 编号对照 <code>CPython 3.15.3</code>（<code>3c3c05ec04</code>）一手源码复核；全量独立审计 123 条 findings 全部回填",
+        ),
+        (
+            "上游底书",
+            "接续陈儒《Python 源码剖析》、Anthony Shaw《CPython Internals》与 Developer's Guide 主线，按一手源码与 PEP 补齐 PEG、PEP 659/744、PEP 703/BRC/QSBR、mimalloc v2.5.2、PEP 649/803/810/814 与 Tachyon 采样剖析",
+        ),
+    ],
+    "btn3": (
+        "从第 01 篇读起（PyObject 与描述符）",
+        f"{SITE}/python-source-scroll/01-pyobject-type-descriptor/",
+    ),
+}
+
 DEBUG_LABS = {
     "repo": "sre-debugging-labs",
     "name": "生产故障现场取证与排障实录",
@@ -642,7 +670,7 @@ DEBUG_LABS = {
 
 SRE_EXT_BOOKS = [DIST, OUTAGE, DRILLS, VERIFY, DEBUG_LABS]
 
-LANG_BOOKS = [GO_SCROLL, RUST_SCROLL]
+LANG_BOOKS = [GO_SCROLL, RUST_SCROLL, PYTHON_SCROLL]
 
 
 def chapters(s):
