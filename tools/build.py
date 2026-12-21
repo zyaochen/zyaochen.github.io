@@ -639,6 +639,90 @@ PYTHON_SCROLL = {
     ),
 }
 
+ERLANG_SCROLL = {
+    "repo": "erlang-source-scroll",
+    "name": "Erlang 源码长卷",
+    "unit": "篇",
+    "wide": True,
+    "desc": "从 .erl 源文件一路讲到 BEAM 虚拟机、ERTS 调度器与 OTP 容错体系：Eterm 标记指针与字面量池、二进制与 refc 二进制泄漏、进程/PCB/邮箱、选择性接收与匹配优化、抢占式 Reduction 调度器与 Dirty Schedulers、工作窃取与亲和性、每进程分代私有 GC、ETS 并发哈希/有序表、原子表与代码热加载、NIF/Port 与调度器阻塞、BeamAsm 原生 JIT、BEAM 寄存器与外部项编码、分布式 Erlang 与全连接网状瓶颈、全局注册/pg、Supervisor 重启风暴、gen_server/gen_statem、Mnesia 脑裂、logger 与系统剖析。每篇以『机制 → 源码 → 演进』三步对齐 Erlang/OTP 29.2 一手源码，配齐 66 起公开事故、22 份复算脚本与 199 张手绘 SVG。",
+    "book": "{n} 篇：22 大机制域（每篇 9 张手绘图、3 起公开事故、28+ 一手引用）+ 1 篇 ERL-00 总览与问题速查",
+    "code": None,
+    "meta": [
+        (
+            "配图",
+            "{figs} 张，统一由 <code>sketch-figure</code> 引擎按 spec 确定性生成（7 种手绘图型）",
+        ),
+        (
+            "事实纪律",
+            "全部源码路径、字段、常量与 EEP/Issue 编号对照 <code>Erlang/OTP 29.2</code>（<code>4a11817e5a</code>，ERTS <code>17.1.3</code>）一手源码复核；全量独立审计 53 条 findings 全部回填",
+        ),
+        (
+            "上游底书",
+            "接续《The BEAM Book》、Fred Hebert《Erlang in Anger》与 OTP System Documentation 主线，按一手源码与 EEP 补齐 BeamAsm JIT、ERTS 17 调度与锁拆分、新式选择性接收优化与现代观测工具链",
+        ),
+    ],
+    "btn3": (
+        "从第 01 篇读起（Eterm 与装箱）",
+        f"{SITE}/erlang-source-scroll/01-eterm-tagging-box-atoms/",
+    ),
+}
+
+JAVA_SCROLL = {
+    "repo": "java-source-scroll",
+    "name": "Java 源码长卷",
+    "unit": "篇",
+    "wide": True,
+    "desc": "从 .class 文件一路讲到 HotSpot JVM 底层运行时：oop-klass 与 8 字节紧凑对象头（Lilliput）、类加载与 Elastic Metaspace、Compact String 与 HashMap/ConcurrentHashMap、Project Leyden AOT Cache、模板解释器与 invokedynamic、C1/C2 分层编译与 MethodData、Sea-of-Nodes 与逃逸分析、逆优化与 OSR、JMM/volatile/VarHandle、LockStack 与 ObjectMonitorTable、AQS 与 ForkJoinPool、无 Pinning 虚拟线程与 Continuation、TLAB 与 Thread-Local Handshakes、三色标记/卡表/Reference、G1 双卡表与 Mixed GC、分代 ZGC 低 16 位染色指针、分代 Shenandoah 与 GC 选型、DirectByteBuffer/epoll、JNI 与 FFM API、JFR 协作/CPU 采样、NMT 红黑树/cgroup 与 jcmd/async-profiler。每篇以『机制 → 源码 → 演进』三步对齐 OpenJDK 27 一手源码，配齐 66 起公开事故、22 份复算脚本与 199 张手绘 SVG。",
+    "book": "{n} 篇：22 大机制域（每篇 9 张手绘图、3 起公开事故、28+ 一手引用）+ 1 篇 JVM-00 总览与问题速查",
+    "code": None,
+    "meta": [
+        (
+            "配图",
+            "{figs} 张，统一由 <code>sketch-figure</code> 引擎按 spec 确定性生成（7 种手绘图型）",
+        ),
+        (
+            "事实纪律",
+            "全部源码路径、字段、Flag 与 JEP/Bug 编号对照 <code>OpenJDK 27</code>（<code>jdk-27.0.1.1-ga</code> / <code>03d8fb0da1</code>）一手源码复核；全量独立审计 75 条 findings 全部回填",
+        ),
+        (
+            "上游底书",
+            "接续周志明《深入理解 Java 虚拟机》、Aleksey Shipilëv《JVM Anatomy Quarks》与 OpenJDK JEP 主线，按一手源码补齐 JEP 534 紧凑对象头、Project Leyden、偏向锁移除、JEP 491 无 Pinning 虚拟线程、JEP 522 G1 双卡表、分代 ZGC/Shenandoah 与 FFM/JFR 演进",
+        ),
+    ],
+    "btn3": (
+        "从第 01 篇读起（oop-klass 与紧凑对象头）",
+        f"{SITE}/java-source-scroll/01-oop-klass-compact-headers/",
+    ),
+}
+
+LUAJIT_SCROLL = {
+    "repo": "luajit-source-scroll",
+    "name": "LuaJIT 源码长卷",
+    "unit": "篇",
+    "wide": True,
+    "desc": "从 8 字节 NaN 装箱 TValue 一路讲到 DynASM 汇编解释器、Trace JIT 与 OpenResty 生产运行时：GC64 突破 2 GiB、GCstr 驻留与抗碰撞双层 ARX 哈希、GCtab Brent 混合表、Upvalue 逃逸与协程栈帧、单趟字节码、DynASM 寄存器约定与 Fast Function、Lua/C API 虚拟栈与零开销异常展开、Hotcount 与 Trace Stitching、双向线性 SSA IR/FOLD/LICM、Allocation Sinking 与 Snapshot Side Exit、逆向线性扫描寄存器分配与 MCode 跳距治理、NYI/Blacklist 惩罚、增量三色 GC 与前后向写屏障、lj_alloc 与 GC64 内存治理、FFI CParser/CType/CData、FFI CCall 内联与 Callback 陷阱、OpenResty Worker 单 VM 与阶段钩子、轻线程 Cosocket 连接池、shdict slab 锁与 resty.lrucache、lua-resty-core FFI 与 PCRE2 JIT、openresty/luajit2 与 Kong/APISIX 热路径、jit.v/lj_profile/eBPF 火焰图与排障。每篇以『机制 → 源码 → 演进』三步对齐 LuaJIT 2.1 + OpenResty 一手源码，配齐 66 起公开事故、22 份复算脚本与 199 张手绘 SVG。",
+    "book": "{n} 篇：22 大机制域（每篇 9 张手绘图、3 起公开事故、28+ 一手引用）+ 1 篇 LJT-00 总览与问题速查",
+    "code": None,
+    "meta": [
+        (
+            "配图",
+            "{figs} 张，统一由 <code>sketch-figure</code> 引擎按 spec 确定性生成（7 种手绘图型）",
+        ),
+        (
+            "事实纪律",
+            "全部源码路径、字段、常量与 Issue/PR 编号对照 <code>LuaJIT v2.1</code>（<code>b82d612fe6</code>）、<code>openresty/luajit2</code>（<code>v2.1-20261117</code>）与 <code>lua-nginx-module</code>（<code>v0.10.31</code>）一手源码复核；全量独立审计 108 条 findings 全部回填",
+        ),
+        (
+            "上游底书",
+            "接续 Mike Pall LuaJIT 设计文档与 Yichun Zhang OpenResty Best Practices 主线，按一手源码补齐 GC64、回移 bitop 字节码、MCode 跳距修复、PCRE2 JIT、182 处 FFI 裸 ABI 与混合态火焰图排障",
+        ),
+    ],
+    "btn3": (
+        "从第 01 篇读起（NaN 装箱与 GC64）",
+        f"{SITE}/luajit-source-scroll/01-tvalue-nan-tagging-gc64/",
+    ),
+}
+
 DEBUG_LABS = {
     "repo": "sre-debugging-labs",
     "name": "生产故障现场取证与排障实录",
@@ -670,7 +754,14 @@ DEBUG_LABS = {
 
 SRE_EXT_BOOKS = [DIST, OUTAGE, DRILLS, VERIFY, DEBUG_LABS]
 
-LANG_BOOKS = [GO_SCROLL, RUST_SCROLL, PYTHON_SCROLL]
+LANG_BOOKS = [
+    GO_SCROLL,
+    RUST_SCROLL,
+    PYTHON_SCROLL,
+    ERLANG_SCROLL,
+    JAVA_SCROLL,
+    LUAJIT_SCROLL,
+]
 
 
 def chapters(s):
