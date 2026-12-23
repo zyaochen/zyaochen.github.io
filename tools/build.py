@@ -723,6 +723,62 @@ LUAJIT_SCROLL = {
     ),
 }
 
+JS_SCROLL = {
+    "repo": "js-source-scroll",
+    "name": "JavaScript 源码长卷",
+    "unit": "篇",
+    "wide": True,
+    "desc": "从 64 位指针压缩笼、Map 隐藏类、ElementsKind 与 SlicedString/OrderedHashMap 一路讲到 PreParser 与闭包 Context、Ignition 寄存器字节码、IC 单态/多态/超态悬崖、Sparkplug/Maglev/Turboshaft 四级 JIT、去优化与 OSR、1 TiB V8 沙箱、Orinoco 分代并发 GC、Oilpan CppHeap、Promise 微任务、libuv epoll/io_uring 与 uv_work 线程池、Buffer 64 KiB 池与 Undici 8.14、require(esm) 与 Startup Snapshot、Worker Threads/SAB、Node-API/Fast API、WasmGC/8 GiB 陷阱笼与全栈排障。每篇以『机制 → 源码 → 演进』三步对齐 V8 14.6 + Node.js v26.15.1 一手源码，配齐 66 起公开事故、22 份复算脚本与 199 张手绘 SVG。",
+    "book": "{n} 篇：22 大机制域（每篇 9 张手绘图、3 起公开事故、25+ 一手引用）+ 1 篇 JS-00 总览与问题速查",
+    "code": None,
+    "meta": [
+        (
+            "配图",
+            "{figs} 张，统一由 <code>sketch-figure</code> 引擎按 spec 确定性生成（7 种手绘图型）",
+        ),
+        (
+            "事实纪律",
+            "全部源码路径、字段、默认常量与 CVE/Issue 编号对照 <code>nodejs/node v26.15.1</code>（<code>941629326e</code>，内置 <code>V8 14.6.202.34</code>、<code>libuv 1.52.1</code>、<code>Undici 8.14.1</code>）一手源码复核，558 条一手引用",
+        ),
+        (
+            "核心纠偏",
+            "逐条核对 Node 26 与 V8 14.6 最新常量（<code>Buffer.poolSize</code> 与 <code>highWaterMark</code> 升至 64 KiB、新生代 Scavenger 32 MiB、Wasm 陷阱笼 8 GiB、Turboshaft CFG 与 <code>io_uring</code> 双轨分流）",
+        ),
+    ],
+    "btn3": (
+        "从第 01 篇读起（指针标记与压缩笼）",
+        f"{SITE}/js-source-scroll/01-tagged-pointers-smi-pointer-compression/",
+    ),
+}
+
+CPP_SCROLL = {
+    "repo": "cpp-source-scroll",
+    "name": "C++ 源码长卷",
+    "unit": "篇",
+    "wide": True,
+    "desc": "从 Itanium ABI 对象虚表、值类别与强制拷贝省略、智能指针控制块与 SSO 字符串布局一路讲到两阶段模板查找与 ADL、Concepts 约束包含、constexpr 字节码求值器与 C++20 Modules，再穿透 Clang 前端 AST/Sema、LLVM IR SSA 向量化、UB/TBAA 严格别名与 ld.lld/ThinLTO/PGO/BOLT，深入 PMR/tcmalloc/jemalloc 分配器、零成本 DWARF 异常展开、RTTI 与 ABI 冻结、Happens-Before 原子内存模型、futex 与 C++20 atomic::wait、无栈协程 CoroSplit/HALO 与 C++26 std::execution、Ranges/mdspan/simd，最终落脚到 ASan/HWASan/TSan/MSan/libFuzzer、libc++ Hardening/CFI/PAC/Contracts 与 perf/LBR/eBPF/DWARF5/Minidump 生产排障闭环。每篇以『机制 → 源码 → 演进』三步对齐 LLVM 23.1.8 + GCC 16.2.0 一手源码，配齐 66 起公开记录、22 份复算脚本与 199 张手绘 SVG。",
+    "book": "{n} 篇：22 大机制域（每篇 9 张手绘图、3 起公开记录、20+ 一手引用）+ 1 篇 CPP-00 总览与问题速查",
+    "code": None,
+    "meta": [
+        (
+            "配图",
+            "{figs} 张，统一由 <code>sketch-figure</code> 引擎按 spec 确定性生成（7 种手绘图型）",
+        ),
+        (
+            "事实纪律",
+            "全部源码路径、Pass 入口、常量与 Issue/PR 编号对照 <code>llvm/llvm-project llvmorg-23.1.8</code>（<code>8bd1f7f0e7</code>）与 <code>gcc releases/gcc-16.2.0</code>（<code>78d4ac73dd</code>）一手源码复核，446 条一手引用",
+        ),
+        (
+            "标准覆盖",
+            "打通 C++20/23 全量特性（Concepts、Modules、Coroutines、Ranges、<code>mdspan</code>、<code>expected</code>）与 C++26 核心支柱（P2300 <code>std::execution</code>、P2900 Contracts、P2795 Erroneous Behavior、P1928 <code>std::simd</code>）及亚百分点生产安全加固",
+        ),
+    ],
+    "btn3": (
+        "从第 01 篇读起（对象模型与 Itanium ABI）",
+        f"{SITE}/cpp-source-scroll/01-object-model-vtable-itanium-abi/",
+    ),
+}
+
 DEBUG_LABS = {
     "repo": "sre-debugging-labs",
     "name": "生产故障现场取证与排障实录",
@@ -761,6 +817,8 @@ LANG_BOOKS = [
     ERLANG_SCROLL,
     JAVA_SCROLL,
     LUAJIT_SCROLL,
+    JS_SCROLL,
+    CPP_SCROLL,
 ]
 
 
