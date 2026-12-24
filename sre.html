@@ -41,7 +41,7 @@
         <a class="btn primary" href="labs.html">打开全部 17 个 SRE 实验场</a>
         <a class="btn" href="#sre">12 本正传（295 篇）</a>
         <a class="btn" href="#sre-ext">5 卷编外（95 篇）</a>
-        <a class="btn" href="#guide">按问题找书</a>
+        <a class="btn" href="#guide">分工与按问题找书</a>
       </div>
     </div>
   </header>
@@ -49,7 +49,17 @@
   <section id="sre">
     <div class="wrap">
       <h2>SRE 正传（12 本 · 295 篇）</h2>
-      <p class="sub">每篇以可直接照做的排障/验收清单结尾，算例均可用对应仓库的纯标准库脚本复算。遇到线上具体症状，可以先展开下方速查表。</p>
+      <p class="sub">每卷独立成书，不再在正文里重复铺陈兄弟书目录与跨书导航；系列分工、正传与编外边界以及按症状找书统一收口在本页。每篇均以可直接照做的排障/验收清单结尾，算例均可用对应仓库的纯标准库脚本复算。</p>
+      <div class="two" style="margin-bottom: 18px">
+        <div class="card">
+          <h3>系列定位与十二卷正传分工</h3>
+          <p>十二本正传按生产故障域横向分卷，自底向上覆盖完整基础设施栈：<strong>Facility</strong>（供电/制冷/光模块）→ <strong>System</strong>（Linux 内核/容器/算力节点）→ <strong>Network</strong>（协议栈/Clos/BGP/RDMA）→ <strong>Data</strong>（存储引擎/共识/数据库/缓存）→ <strong>Runtime</strong>（多语言线上进程）→ <strong>Control</strong>（限流/重试/扩缩/发布回路）→ <strong>Observability</strong>（指标/日志/追踪/元监控）→ <strong>Security</strong>（PKI/零信任/洁净室恢复）→ <strong>Platform</strong>（IaC/CI-CD/Cell 舰队/冷启动）→ <strong>Edge</strong>（Anycast/多 CDN/弱网端侧）→ <strong>AI Infra</strong>（万卡训推/MoE/Token 成本），并由 <strong>RunBook</strong> 统摄 SLO、值班、事故、容灾与组织演进总纲。</p>
+        </div>
+        <div class="card">
+          <h3>十二卷正传 × 五卷编外与站内边界</h3>
+          <p><strong>12 本正传</strong>按基础设施域讲清机理、算术与 Runbook；<strong>5 卷编外</strong>按工程能力维度纵向切入，分别覆盖算法演进（<a href="https://zyaochen.github.io/distributed-algorithms/">分布式算法</a>）、真实大停机复盘（<a href="https://zyaochen.github.io/outage-anatomy/">事故解剖录</a>）、开放架构评审（<a href="https://zyaochen.github.io/sre-review-drills/">评审与推演</a>）、TLA+/DES 机器证明（<a href="https://zyaochen.github.io/reliability-verification/">形式化验证</a>）与一线终端排障（<a href="https://zyaochen.github.io/sre-debugging-labs/">现场取证</a>）。与站内其它书系的边界：单门语言编译器/虚拟机一手源码归 <a href="lang.html">语言源码长卷与 nginx</a>，大模型与 Agent 框架从零实现归 <a href="llm.html">LLM 系列</a>。</p>
+        </div>
+      </div>
       <details class="guide" id="guide">
         <summary>按问题找书：遇到什么先读哪几篇</summary>
         <ul class="meta"><li><span>还没定 SLO，告警太吵，事故现场没人指挥</span><span><a href="https://zyaochen.github.io/sre-runbook/02-slo-math/">SRE-02 可靠性从写下目标开始</a>、<a href="https://zyaochen.github.io/sre-runbook/06-alerting-oncall/">SRE-06 告警与值班</a>、<a href="https://zyaochen.github.io/sre-runbook/07-incident-management/">SRE-07 事故管理</a></span></li><li><span>一次小抖动放大成全站过载或重试风暴</span><span><a href="https://zyaochen.github.io/sre-control/03-metastable-failures/">CTL-03 亚稳态故障</a>、<a href="https://zyaochen.github.io/sre-control/07-retry-budget-deadline/">CTL-07 重试预算与截止时间传播</a>、<a href="https://zyaochen.github.io/sre-runbook/15-dependency-governance/">SRE-15 依赖治理</a></span></li><li><span>一次发布或配置推送伤到全网</span><span><a href="https://zyaochen.github.io/sre-control/13-config-push-poison-pill/">CTL-13 配置秒级推送与毒丸防护</a>、<a href="https://zyaochen.github.io/sre-control/14-progressive-delivery-controllers/">CTL-14 渐进发布控制器</a>、<a href="https://zyaochen.github.io/sre-runbook/09-change-management/">SRE-09 变更是头号故障源</a></span></li><li><span>丢包、时延毛刺，跨机房链路或 BGP / IPv6 出问题</span><span><a href="https://zyaochen.github.io/sre-network/03-tcp-congestion/">NET-03 TCP 传输与拥塞控制</a>、<a href="https://zyaochen.github.io/sre-network/09-microburst-kernel-bypass/">NET-09 微突发与高速数据面</a>、<a href="https://zyaochen.github.io/sre-network/24-ipv6-dual-stack-nat64-sre/">NET-24 IPv6 双栈与 NAT64</a></span></li><li><span>节点资源打满，容器被 OOM 或驱逐</span><span><a href="https://zyaochen.github.io/sre-system/03-virtual-memory-oom/">SYS-03 虚拟内存与回收</a>、<a href="https://zyaochen.github.io/sre-system/11-cgroups-v2-psi/">SYS-11 cgroups v2 与资源配额</a>、<a href="https://zyaochen.github.io/sre-system/15-kubelet-qos-eviction/">SYS-15 Kubelet 资源治理</a></span></li><li><span>数据库切主、大版本升级爆盘、缓存击穿</span><span><a href="https://zyaochen.github.io/sre-data/10-mysql-pg-replication-ha/">DATA-10 主从复制与高可用切换</a>、<a href="https://zyaochen.github.io/sre-data/14-redis-cache-anomalies/">DATA-14 内存缓存高可用</a>、<a href="https://zyaochen.github.io/sre-data/26-major-db-upgrade-cloud-disk-burst/">DATA-26 DB 大版本升级与云盘突发</a></span></li><li><span>证书过期，准入 Webhook 卡住集群或 Agent 提示词注入</span><span><a href="https://zyaochen.github.io/sre-security/04-cert-rotation-outages/">SEC-04 全自动证书生命周期</a>、<a href="https://zyaochen.github.io/sre-security/15-admission-webhook-resilience/">SEC-15 准入控制护栏</a>、<a href="https://zyaochen.github.io/sre-security/24-multi-agent-zero-trust-provenance/">SEC-24 多 Agent 零信任证据链</a></span></li><li><span>监控自己挂了，高基数撑爆 TSDB，Agent 观测漂移</span><span><a href="https://zyaochen.github.io/sre-observability/05-meta-monitoring-plane/">OBS-05 观测系统独立故障域</a>、<a href="https://zyaochen.github.io/sre-observability/07-cardinality-explosion/">OBS-07 高基数内存爆炸</a>、<a href="https://zyaochen.github.io/sre-observability/23-agent-telemetry-schema-alert-eval/">OBS-23 Agent 观测契约</a></span></li><li><span>机房失电、失冷或万卡 800G 光模块批量抖动</span><span><a href="https://zyaochen.github.io/sre-facility/01-power-chain/">FAC-01 供电链解剖</a>、<a href="https://zyaochen.github.io/sre-facility/08-thermal-ride-through/">FAC-08 失冷热时间常数</a>、<a href="https://zyaochen.github.io/sre-facility/23-optical-transceivers-link-flap/">FAC-23 光模块与链路抖动</a></span></li><li><span>万卡训练频繁中断、MoE 路由倾斜或推理显存抢占</span><span><a href="https://zyaochen.github.io/sre-ai-infra/05-distributed-training-fault-tolerance/">AI-05 分布式训练容错</a>、<a href="https://zyaochen.github.io/sre-ai-infra/09-inference-queueing-kv-memory/">AI-09 推理排队与显存</a>、<a href="https://zyaochen.github.io/sre-ai-infra/28-moe-ep-routing-all2all/">AI-28 MoE EP 路由</a></span></li><li><span>JVM/Go GC 停顿、C++/Rust 分配器或 Tokio 阻塞</span><span><a href="https://zyaochen.github.io/sre-runtime/01-jvm-memory-gc-sre/">RT-01 JVM 内存与 GC</a>、<a href="https://zyaochen.github.io/sre-runtime/09-http-grpc-client-pooling/">RT-09 客户端连接池</a>、<a href="https://zyaochen.github.io/sre-runtime/23-cpp-rust-native-service-sre/">RT-23 C++/Rust 原生排障</a></span></li><li><span>IaC 误删、CI 自依赖锁死、云配额枯竭或冷启动死锁</span><span><a href="https://zyaochen.github.io/sre-platform/01-iac-state-blast-radius/">PLT-01 IaC 爆炸半径</a>、<a href="https://zyaochen.github.io/sre-platform/05-cicd-pipeline-resilience/">PLT-05 CI/CD 自依赖破局</a>、<a href="https://zyaochen.github.io/sre-platform/20-regional-cold-start-bootstrap/">PLT-20 区域冷启动</a></span></li><li><span>CDN 切流打穿源站、弱网重试风暴或 95 计费暴涨</span><span><a href="https://zyaochen.github.io/sre-edge/03-multi-cdn-orchestration/">EDGE-03 多 CDN 切流</a>、<a href="https://zyaochen.github.io/sre-edge/05-multi-tier-cache-origin-shield/">EDGE-05 多级缓存护盾</a>、<a href="https://zyaochen.github.io/sre-edge/19-cdn-95th-billing-egress-finops/">EDGE-19 95 计费 FinOps</a></span></li></ul>
@@ -279,13 +289,23 @@
     <div class="wrap">
       <span id="dist"></span>
       <h2>SRE 编外体系（5 卷 · 95 篇）</h2>
-      <p class="sub">五本独立手绘插画专著，从分布式算法演进、22 起公开大停机解剖、50 道架构评审推演、10 套 CI 真跑 TLA+/11 个 DES 形式化验证到 18 案终端取证实战，与十二卷正传双向互链。</p>
+      <p class="sub">五本独立手绘插画专著，分别从算法原理、大停机解剖、架构评审、形式化验证与现场取证五个方法维度切入可靠性工程；各卷自成体系，按需与上方十二卷正传配合使用。</p>
+      <details class="guide" id="ext-guide">
+        <summary>五卷编外怎么选：按训练目标与交付场景对照</summary>
+        <ul class="meta">
+          <li><span>搞懂共识、时钟、副本与分布式协议为什么演进成今天这样</span><span><a href="https://zyaochen.github.io/distributed-algorithms/">分布式算法演进录</a>（24 篇 + 23 个 Python 仿真）· 对应正传数据面与控制面</span></li>
+          <li><span>复盘真实跨层大停机的逐分钟时间线、级联放大器与反事实护栏</span><span><a href="https://zyaochen.github.io/outage-anatomy/">世界级生产事故解剖录</a>（23 篇 · 22 起公开事故 + 12 类放大器总表）</span></li>
+          <li><span>准备架构评审（ARB）、高级 SRE 面试或团队 60 分钟桌面故障演练</span><span><a href="https://zyaochen.github.io/sre-review-drills/">SRE 架构评审与故障推演</a>（11 篇 · 50 道开放推演题 + 三档评分标尺）</span></li>
+          <li><span>用机器可复现证明暴露并发脑裂、重试亚稳态、HPA 振荡与仲裁边界</span><span><a href="https://zyaochen.github.io/reliability-verification/">可靠性形式化验证与故障仿真</a>（18 篇 · 10 套真跑 TLA+ / 11 个 DES 仿真）</span></li>
+          <li><span>深夜值班终端前训练 30 秒保全、假线索证伪与跨层定量取证肌肉记忆</span><span><a href="https://zyaochen.github.io/sre-debugging-labs/">生产故障现场取证与排障实录</a>（19 篇 · 18 案可复现终端取证快照）</span></li>
+        </ul>
+      </details>
       <div class="grid">
       <article class="card series">
         <h3><a href="https://github.com/zyaochen/distributed-algorithms">distributed-algorithms</a> <small>分布式算法演进录</small></h3>
         <p class="desc">沿着「旧方案撞墙 → 新算法破局 → 企业源码级魔改 → 场景选型与仿真」一条因果主线，梳理 1978–2026 年主流分布式算法的历史起源与工业分叉。覆盖逻辑时钟与 TrueTime/HLC、FLP/CAP/PACELC、Paxos/VR/ZAB/EPaxos、Raft 原理与八大工业实现魔改、Flexible Paxos 与存算分离、一致性哈希与 Dynamo、CRDT、2PC/分布式事务、租约与 Redlock 论战、Gossip/SWIM、Chandy-Lamport 流式快照、PBFT 到 HotStuff 以及 TLA+/DST/Jepsen。</p>
         <ul class="tags"><li>时间与不可能</li><li>强一致与共识</li><li>数据分布与弱一致</li><li>事务与协调</li><li>大规模集群与前沿</li><li>索引</li><li>前沿番外</li></ul>
-        <ul class="meta"><li><span>书稿</span><span>24 篇：18 篇正文 + 5 篇前沿番外 + 1 篇全景选型速查（演进谱系、22 套工业系统基因总表与反例清单），另有总览（DIST-00）</span></li><li><span>配图</span><span>168 张，纯标准库手绘风引擎 <code>tools/sketch_svg.py</code> 确定性生成，SVG 提交在仓库里</span></li><li><span>配套仿真</span><span><code>tools/sim.py</code> 内置 23 个零依赖 Python 仿真，复现 Paxos 活锁、Raft Figure 8、一致性哈希偏斜与 DST 种子回放</span></li><li><span>来源</span><span>只用公开论文、开源源码与官方架构文档；教学算例标明示意，线上值班排障请配合 SRE-Data</span></li></ul>
+        <ul class="meta"><li><span>书稿</span><span>24 篇：18 篇正文 + 5 篇前沿番外 + 1 篇全景选型速查（演进谱系、22 套工业系统基因总表与反例清单），另有总览（DIST-00）</span></li><li><span>配图</span><span>168 张，纯标准库手绘风引擎 <code>tools/sketch_svg.py</code> 确定性生成，SVG 提交在仓库里</span></li><li><span>配套仿真</span><span><code>tools/sim.py</code> 内置 23 个零依赖 Python 仿真，复现 Paxos 活锁、Raft Figure 8、一致性哈希偏斜与 DST 种子回放</span></li><li><span>来源</span><span>只用公开论文、开源源码与官方架构文档；教学算例标明示意，专注分布式算法原理、工业魔改与仿真验证</span></li></ul>
         <div class="btns">
           <a class="btn primary" href="https://zyaochen.github.io/distributed-algorithms/">在线阅读</a>
           <a class="btn" href="https://github.com/zyaochen/distributed-algorithms">GitHub</a>
@@ -301,13 +321,13 @@
       </article>
       <article class="card series">
         <h3><a href="https://github.com/zyaochen/outage-anatomy">outage-anatomy</a> <small>世界级生产事故解剖录</small></h3>
-        <p class="desc">精选 2012–2025 年间 22 起影响全球且横跨多层基础设施的公开生产事故，按「潜伏脆弱点 → 逐分钟 UTC 全栈时间线 → 跨层级联放大与自锁机理 → 多锚点反事实推演 → 回归 SRE 正传」五步解剖现代基础设施的真实失效规律，并在索引卷提炼 12 类系统性放大器与 12 本 SRE 正传双向反查总表。</p>
+        <p class="desc">精选 2012–2025 年间 22 起影响全球且横跨多层基础设施的公开生产事故，按「潜伏脆弱点 → 逐分钟 UTC 全栈时间线 → 跨层级联放大与自锁机理 → 多锚点反事实推演 → 跨层工程治理落点」五步解剖现代基础设施的真实失效规律，并在索引卷提炼 12 类系统性放大器与十二大基础设施域缺陷反查总表。</p>
         <ul class="tags"><li>控制面与全球路由</li><li>云基础设施与区域雪崩</li><li>数据面与亚稳态</li><li>设施内核与变更</li><li>云原生与AI时代</li><li>索引</li></ul>
-        <ul class="meta"><li><span>书稿</span><span>23 篇：22 篇跨层事故解剖 + 1 篇级联分类学与 12 书反查总表，另有总览（PM-00）</span></li><li><span>配图</span><span>138 张，纯标准库手绘风引擎 <code>tools/sketch_svg.py</code> 确定性生成，CI 字节级校验</span></li><li><span>复算脚本</span><span><code>calc/01–22.py</code> 与 <code>tools/arith.py</code>（12 个跨层放大器模型）只用标准库，支持 <code>--json</code> 复算</span></li><li><span>来源</span><span>只用官方事故复盘、状态页、监管报告与权威第三方观测；示意参数已明标，值班排障请回链 12 本 SRE 正传</span></li></ul>
+        <ul class="meta"><li><span>书稿</span><span>23 篇：22 篇跨层事故解剖 + 1 篇级联分类学与十二域反查总表，另有总览（PM-00）</span></li><li><span>配图</span><span>138 张，纯标准库手绘风引擎 <code>tools/sketch_svg.py</code> 确定性生成，CI 字节级校验</span></li><li><span>复算脚本</span><span><code>calc/01–22.py</code> 与 <code>tools/arith.py</code>（12 个跨层放大器模型）只用标准库，支持 <code>--json</code> 复算</span></li><li><span>来源</span><span>只用官方事故复盘、状态页、监管报告与权威第三方观测；示意参数已明标，每篇独立成文</span></li></ul>
         <div class="btns">
           <a class="btn primary" href="https://zyaochen.github.io/outage-anatomy/">在线阅读</a>
           <a class="btn" href="https://github.com/zyaochen/outage-anatomy">GitHub</a>
-          <a class="btn" href="https://zyaochen.github.io/outage-anatomy/23-cascade-taxonomy-index/">级联分类学与 12 书反查总表</a>
+          <a class="btn" href="https://zyaochen.github.io/outage-anatomy/23-cascade-taxonomy-index/">级联分类学与十二域反查总表</a>
           <a class="btn" href="https://zyaochen.github.io/outage-anatomy/playground/">交互游乐场（11 大实验）</a>
         </div>
         <details>
@@ -319,7 +339,7 @@
       </article>
       <article class="card series">
         <h3><a href="https://github.com/zyaochen/sre-review-drills">sre-review-drills</a> <small>SRE 架构评审与故障推演</small></h3>
-        <p class="desc">覆盖全部 12 层基础设施的 50 道生产级开放推演题（10 章 × 5 题），不给标准答案，训练在约束冲突下的 5 分钟止血定界、15 分钟信封背面定量取舍与长期架构根治。每题均配三轮递进追问、Pass / Strong / Staff 三档可观察评估标尺、致命反模式与直达 12 本 SRE 正传的 Runbook 回链。</p>
+        <p class="desc">覆盖全部 12 层基础设施的 50 道生产级开放推演题（10 章 × 5 题），不给标准答案，训练在约束冲突下的 5 分钟止血定界、15 分钟信封背面定量取舍与长期架构根治。每题均配三轮递进追问、Pass / Strong / Staff 三档可观察评估标尺、致命反模式与覆盖十二大基础设施域的工程治理落点。</p>
         <ul class="tags"><li>全局容灾与边界</li><li>数据面与有状态</li><li>控制回路与运行时</li><li>平台安全与观测</li><li>物理设施与AI</li><li>索引</li></ul>
         <ul class="meta"><li><span>书稿</span><span>11 篇：10 篇专题（共 50 道开放推演）+ 1 篇能力矩阵、60 分钟主持手册与评分校准表，另有总览（DRILL-00）</span></li><li><span>配图</span><span>66 张，纯标准库手绘风引擎 <code>tools/sketch_svg.py</code> 确定性生成，CI 字节级校验</span></li><li><span>复算脚本</span><span><code>calc/01–10.py</code> 覆盖全书 50 题信封背面算术，<code>tools/arith.py</code> 汇总 12 个高频评审模型，只用标准库</span></li><li><span>用途</span><span>面向架构评审（ARB）、高级 SRE 面试与团队 60 分钟桌面故障推演；示意场景不冒充未公开企业案例</span></li></ul>
         <div class="btns">
@@ -357,7 +377,7 @@
         <h3><a href="https://github.com/zyaochen/sre-debugging-labs">sre-debugging-labs</a> <small>生产故障现场取证与排障实录</small></h3>
         <p class="desc">站在深夜值班终端前，以 18 起跨六大基础设施域（Linux 内核、网络边界、语言运行时、存储数据面、云原生控制面、AI/GPU 集群）的典型生产故障现场，训练「30 秒只读保全 → 1 分钟业务止血 → 5–15 分钟假设树证伪 2–3 条干扰假线索 → 跨层定量取证闭环」的一线排障肌肉记忆。</p>
         <ul class="tags"><li>Linux系统与内核</li><li>网络与边界</li><li>语言运行时</li><li>存储与数据面</li><li>云原生与平台控制面</li><li>AI基础设施与GPU</li><li>索引</li></ul>
-        <ul class="meta"><li><span>书稿</span><span>19 篇：18 篇六大故障域现场取证实战 + 1 篇症状反查总表与命令矩阵，另有总览（DBG-00）</span></li><li><span>配图</span><span>114 张，基于 <code>sketch-figure v0.2.0</code>（XML 文本碰撞检查 + <code>series_plot</code> 实跑波形）确定性生成</span></li><li><span>取证引擎</span><span><code>tools/forensics.py --verify-all</code>（纯标准库，18 个场景字节级可复现终端快照、假线索证伪与波形导出）</span></li><li><span>边界</span><span>全书 18 案为按真实生产机理脱敏合成的【示意】现场，不涉及具体企业线上数据；底层系统原理通过跨书回链直达 12 本正传</span></li></ul>
+        <ul class="meta"><li><span>书稿</span><span>19 篇：18 篇六大故障域现场取证实战 + 1 篇症状反查总表与命令矩阵，另有总览（DBG-00）</span></li><li><span>配图</span><span>114 张，基于 <code>sketch-figure v0.2.0</code>（XML 文本碰撞检查 + <code>series_plot</code> 实跑波形）确定性生成</span></li><li><span>取证引擎</span><span><code>tools/forensics.py --verify-all</code>（纯标准库，18 个场景字节级可复现终端快照、假线索证伪与波形导出）</span></li><li><span>边界</span><span>全书 18 案为按真实生产机理脱敏合成的【示意】现场，不涉及具体企业线上数据，每篇自成独立排查闭环</span></li></ul>
         <div class="btns">
           <a class="btn primary" href="https://zyaochen.github.io/sre-debugging-labs/">在线阅读</a>
           <a class="btn" href="https://github.com/zyaochen/sre-debugging-labs">GitHub</a>
