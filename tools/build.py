@@ -218,8 +218,8 @@ SYS = {
     "name": "SRE-System",
     "unit": "篇",
     "wide": True,
-    "desc": "深入 Linux 单机内核、虚拟化、容器运行时与 AI 算力节点的底层故障机制。依次展开 CPU/调度/内存/存储 I/O 与 eBPF 剖析、NUMA/PCIe/KVM/VFIO 与启动链路、Namespace/cgroups v2/容器存储与微虚机沙箱、Kubernetes 拓扑调度与在离线混部，以及多卡 GPU 节点、高速 Checkpoint 与静默硬件错误治理。",
-    "book": "{n} 篇：21 篇正文 + 2 篇索引卷（系统排障总表与案例库、系统工程算术速查），另有总览（SYS-00）",
+    "desc": "深入 Linux 单机内核、虚拟化、容器运行时与 AI 算力节点的底层故障机制。依次展开 CPU/调度/内存/存储 I/O 与 eBPF 剖析、NUMA/PCIe/KVM/VFIO、机群内核升级与精准时间同步（NTP/chrony/PTP/GNSS/闰秒）、Namespace/cgroups v2/容器存储与微虚机沙箱、Kubernetes 拓扑调度与在离线混部，以及多卡 GPU 节点、高速 Checkpoint 与静默硬件错误治理。",
+    "book": "{n} 篇：22 篇正文 + 2 篇索引卷（系统排障总表与案例库、系统工程算术速查），另有总览（SYS-00）",
     "code": None,
     "meta": [
         ("配图", "{figs} 张，从 spec 生成，SVG 提交在仓库里"),
@@ -229,7 +229,7 @@ SYS = {
         ),
         (
             "复算脚本",
-            "<code>tools/arith.py</code> 与 <code>calc/01–20, 23.py</code> 覆盖扩展律、CFS 节流、页表与脏页墙、NVMe 写放大、机群内核升级与 Checkpoint 算术，只用标准库",
+            "<code>tools/arith.py</code> 与 <code>calc/01–20, 23–24.py</code> 覆盖扩展律、CFS 节流、页表与脏页墙、NVMe 写放大、机群内核升级、晶振漂移/PTP 误差与闰秒 Smear 算术，只用标准库",
         ),
     ],
     "btn3": ("排障总表与案例库", f"{SITE}/sre-system/21-system-runbook-index/"),
@@ -402,22 +402,22 @@ PLT = {
     "name": "SRE-Platform",
     "unit": "篇",
     "wide": True,
-    "desc": "讨论支撑业务运行的基础设施平台与交付体系如何在大规模变更和区域故障下保持稳定。涵盖 IaC 状态切分与漂移治理、CI/CD 自依赖破局与大规模镜像/GitOps 分发、多集群 Cell 化舰队升级与租户隔离、容量建模/生产压测与云配额成本权衡，以及混沌演练、隐蔽依赖审计、区域级零依赖冷启动与计划内大规模迁移退服。",
-    "book": "{n} 篇：21 篇正文 + 2 篇索引卷（平台工程 Runbook 总表与公开事故案例库、可靠性算术速查），另有总览（PLT-00）",
+    "desc": "讨论支撑业务运行的基础设施平台与交付体系如何在大规模变更和区域故障下保持稳定。涵盖 IaC 状态切分与漂移治理、CI/CD 自依赖破局与大规模镜像/GitOps 分发、多集群 Cell 化舰队升级、租户隔离与 Kubernetes 有状态平台（Local NVMe PV / DB Operator / Fencing）、容量建模/生产压测与云配额成本权衡，以及混沌演练、隐蔽依赖审计、区域级零依赖冷启动与计划内大规模迁移退服。",
+    "book": "{n} 篇：22 篇正文 + 2 篇索引卷（平台工程 Runbook 总表与公开事故案例库、可靠性算术速查），另有总览（PLT-00）",
     "code": None,
     "meta": [
         ("配图", "{figs} 张，从 spec 生成，SVG 提交在仓库里"),
         (
             "来源",
-            "只用公开来源：云厂商官方事故复盘、Terraform / Kubernetes / Argo CD / Envoy / Karpenter 等开源文档与 Issue/PR 和安全公告",
+            "只用公开来源：云厂商官方事故复盘、Terraform / Kubernetes / Argo CD / Envoy / Karpenter / CloudNativePG 等开源文档与安全公告",
         ),
         (
             "复算脚本",
-            "<code>tools/arith.py</code> 与 <code>calc/01–20, 23.py</code> 覆盖状态锁排队、爆炸半径、镜像分发、N+1/FinOps、冷启动放大与迁移追平回本，只用标准库",
+            "<code>tools/arith.py</code> 与 <code>calc/01–20, 23–24.py</code> 覆盖状态锁排队、爆炸半径、镜像分发、N+1/FinOps、冷启动放大、迁移追平回本与 Local PV 重建丢多数派算术，只用标准库",
         ),
     ],
     "btn3": ("Runbook 总表与案例库", f"{SITE}/sre-platform/21-platform-runbook-index/"),
-    "btn4": ("交互游乐场（8 大实验）", f"{SITE}/sre-platform/playground/"),
+    "btn4": ("交互游乐场（9 大实验）", f"{SITE}/sre-platform/playground/"),
 }
 
 EDGE = {
@@ -425,8 +425,8 @@ EDGE = {
     "name": "SRE-Edge",
     "unit": "篇",
     "wide": True,
-    "desc": "聚焦中心数据中心机房之外的全球边缘、CDN 与端侧故障面。依次展开 Anycast/DNS 调度与多 CDN 切换、多级缓存/防投毒/请求合并与全局失效、边缘沙箱计算/状态同步与 L7 防护、移动端弱网/重试预算/灰度发布与离线同步，以及全球 RUM 拨测、边缘日志降本、95 计费优化和整网逃逸演练。",
-    "book": "{n} 篇：20 篇正文 + 2 篇索引卷（边缘排障 Runbook 总表与公开事故案例库、边缘可靠性算术速查），另有总览（EDGE-00）",
+    "desc": "聚焦中心数据中心机房之外的全球边缘、CDN 与端侧故障面。依次展开 Anycast/DNS 调度与多 CDN 切换、多级缓存/防投毒/请求合并与全局失效、边缘沙箱计算/状态同步、L7 防护与百万级有状态长连接（WebSocket/SSE/LLM 流式）网关、移动端弱网/重试预算/灰度发布与离线同步，以及全球 RUM 拨测、边缘日志降本、95 计费优化和整网逃逸演练。",
+    "book": "{n} 篇：21 篇正文 + 2 篇索引卷（边缘排障 Runbook 总表与公开事故案例库、边缘可靠性算术速查），另有总览（EDGE-00）",
     "code": None,
     "meta": [
         ("配图", "{figs} 张，从 spec 生成，SVG 提交在仓库里"),
@@ -436,11 +436,11 @@ EDGE = {
         ),
         (
             "复算脚本",
-            "<code>tools/arith.py</code> 与 <code>calc/01–20.py</code> 覆盖 DNS TTL 排空、回源倍率、重试放大、RUM 幸存者偏差、95 计费突增与单 POP 溢出阈值，只用标准库",
+            "<code>tools/arith.py</code> 与 <code>calc/01–20, 23.py</code> 覆盖 DNS TTL 排空、回源倍率、重试放大、RUM 幸存者偏差、95 计费突增、单 POP 溢出与百万长连接慢消费/重连惊群算术，只用标准库",
         ),
     ],
     "btn3": ("Runbook 总表与案例库", f"{SITE}/sre-edge/21-edge-runbook-index/"),
-    "btn4": ("交互游乐场（8 大实验）", f"{SITE}/sre-edge/playground/"),
+    "btn4": ("交互游乐场（9 大实验）", f"{SITE}/sre-edge/playground/"),
 }
 
 SRE_BOOKS = [SRE, NET, SYS, DATA, SEC, OBS, CTL, FAC, AI, RT, PLT, EDGE]
@@ -794,7 +794,7 @@ DEBUG_LABS = {
         ),
         (
             "取证引擎",
-            "<code>tools/forensics.py --verify-all</code>（纯标准库，18 个场景字节级可复现终端快照、假线索证伪与波形导出）",
+            "<code>tools/forensics.py --verify-all</code>（纯标准库，18 个场景字节级可复现终端快照）+ <code>labs/</code> 6 套本地可运行故障沙箱（cgroups / conntrack / Go 锁饥饿 / HTTP/2 僵尸连接 / MySQL History List / K8s Webhook 自锁，<code>labs/verify_all.sh</code> 一键验证）",
         ),
         (
             "边界",

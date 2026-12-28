@@ -39,8 +39,8 @@
       </p>
       <ul class="stats">
         <li><b>17 个</b>已上线游乐场</li>
-        <li><b>169 组</b>可玩实验模块</li>
-        <li><b>153 枚</b>通关徽章（含 17 书总计）</li>
+        <li><b>171 组</b>可玩实验模块</li>
+        <li><b>155 枚</b>通关徽章（含 17 书总计）</li>
         <li><b>0 后端</b>纯浏览器运行</li>
       </ul>
       <div class="btns">
@@ -53,7 +53,7 @@
   <section id="labs">
     <div class="wrap">
       <h2>已上线的 17 本书游乐场</h2>
-      <p class="sub">同一条手绘引擎（pg_core.js），覆盖 12 本 SRE 正传（其中 10 卷已升级为 9 模块含前沿补篇实验台）与 5 卷 SRE 编外体系，全站 17 本 SRE 专著 100% 覆盖。</p>
+      <p class="sub">同一条手绘引擎（pg_core.js），覆盖 12 本 SRE 正传（12 卷已全部升级为 9 模块含前沿补篇实验台）与 5 卷 SRE 编外体系，全站 17 本 SRE 专著 100% 覆盖。</p>
       <div class="filter-bar" role="group" aria-label="按类别筛选游乐场">
         <button class="filter-btn active" type="button" data-filter="all">全部（17）</button>
         <button class="filter-btn" type="button" data-filter="core">SRE 正传（12）</button>
@@ -175,10 +175,10 @@
 
         <article class="card series" data-group="core">
           <h3><a href="https://zyaochen.github.io/sre-edge/playground/">SRE-Edge · 边缘/CDN</a></h3>
-          <p class="desc">Anycast 撤路由 abort vs SYN 黑洞、DNS TTL 指数残留、Origin Shield 回源合并放大、缓存键 query/Vary 毒药、热点过期惊群与请求合并、边缘 isolate 冷启动密度、95 分位带宽计费（calc/01,02,05,06,07,09,19）。</p>
+          <p class="desc">Anycast 撤路由 abort vs SYN 黑洞、DNS TTL 指数残留、Origin Shield 回源合并放大、缓存键 query/Vary 投毒、热点过期惊群与请求合并、边缘 isolate 冷启动密度、95 分位带宽计费，外加百万长连接慢消费内存、重连惊群与 CGNAT 心跳实验台（EDGE-23）。</p>
           <ul class="meta">
-            <li><span>模块数</span><span>8（7 实验 + 剧场，含 calc/01..19）</span></li>
-            <li><span>徽章</span><span>8 枚</span></li>
+            <li><span>模块数</span><span>9（8 实验 + 剧场，含 calc/01..19,23）</span></li>
+            <li><span>徽章</span><span>9 枚</span></li>
             <li><span>入口</span><span><a href="https://zyaochen.github.io/sre-edge/playground/">sre-edge/playground</a></span></li>
           </ul>
           <div class="btns">
@@ -231,10 +231,10 @@
 
         <article class="card series" data-group="core">
           <h3><a href="https://zyaochen.github.io/sre-platform/playground/">SRE-Platform · 平台工程</a></h3>
-          <p class="desc">错误预算与不可变回滚、镜像拉取风暴 P2P、IaC 爆炸半径隔离、串行级联 SLA、容量趋势+季节+安全库存、云承诺与 Spot 阶梯、双写迁移 90/10 成本（calc/01,05,06,13,16,23）。</p>
+          <p class="desc">错误预算与不可变回滚、镜像拉取风暴 P2P、IaC 爆炸半径隔离、串行级联 SLA、容量趋势+季节+安全库存、云承诺与 Spot 阶梯、双写迁移 90/10 成本，外加 Local NVMe PV 丢多数派、PDB 三向死锁与长尾回本实验台（PLT-24/23）。</p>
           <ul class="meta">
-            <li><span>模块数</span><span>8（7 实验 + 剧场，含 calc/01..23）</span></li>
-            <li><span>徽章</span><span>8 枚</span></li>
+            <li><span>模块数</span><span>9（8 实验 + 剧场，含 calc/01..24）</span></li>
+            <li><span>徽章</span><span>9 枚</span></li>
             <li><span>入口</span><span><a href="https://zyaochen.github.io/sre-platform/playground/">sre-platform/playground</a></span></li>
           </ul>
           <div class="btns">
@@ -287,7 +287,7 @@
 
         <article class="card series" data-group="ext">
           <h3><a href="https://zyaochen.github.io/sre-debugging-labs/playground/">生产故障现场取证与排障实录 · 18 案终端实战</a></h3>
-          <p class="desc">从 `tools/forensics.py --seed 42` 确定性导出全部 18 起跨六大基础设施域（Linux 内核/网络边界/运行时/存储数据面/控制面/AI GPU）的异常波形、终端快照与干扰假线索，训练逐项证伪与盲抽值班破案。</p>
+          <p class="desc">从 `tools/forensics.py --seed 42` 确定性导出全部 18 起跨六大基础设施域（Linux 内核/网络边界/运行时/存储数据面/控制面/AI GPU）的异常波形、终端快照与干扰假线索，训练逐项证伪与盲抽值班破案；仓库 `labs/` 另附 6 套可本地复现的真实故障沙箱。</p>
           <ul class="meta">
             <li><span>模块数</span><span>8（6 大故障域取证台 + 盲抽实战 + 18 案剧场）</span></li>
             <li><span>徽章</span><span>8 枚</span></li>
