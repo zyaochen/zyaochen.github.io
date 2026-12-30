@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>zyaochen · 项目主页</title>
-  <meta name="description" content="陈子瑶（zyaochen）的项目主页：12 本 SRE 正传与 5 卷编外体系（含 17 个手绘交互游乐场）、8 套 LLM 与推理引擎书稿及 CPU 实验代码、Go/Rust/Python/Erlang/Java/LuaJIT/JavaScript/C++ 八本语言源码长卷、nginx 1.31.10 教程，以及 Weft / weaverbird / llm-relay / Jarvis / skills 五个 Agent 工具。" />
+  <title>陈子瑶 · zyaochen</title>
+  <meta name="description" content="陈子瑶（zyaochen）的个人主页：专注全球高可用机房架构与数据面可靠性。这里整理了 SRE 全栈体系、LLM 与推理引擎、八门语言源码长卷、程序员通用手册与工作台、5 个开源 Agent 工具，以及写给家人的 7 座离线启蒙馆。" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <script>
     try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
@@ -14,137 +14,229 @@
 <body>
   <nav class="nav">
     <div class="wrap">
-      <a class="brand" href="index.html">zyaochen</a>
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">cz</span>zyaochen</a>
       <ul>
         <li><a href="index.html" aria-current="page">首页</a></li>
         <li><a href="sre.html">SRE 体系</a></li>
         <li><a href="llm.html">LLM 系列</a></li>
-        <li><a href="lang.html">语言与 nginx</a></li>
-        <li><a href="labs.html">SRE 实验场</a></li>
+        <li><a href="lang.html">语言源码</a></li>
+        <li><a href="labs.html">实验场</a></li>
+        <li><a href="guides.html">通用手册</a></li>
         <li><a href="#agent">Agent 工具</a></li>
-        <li><a href="https://github.com/zyaochen">GitHub</a></li>
       </ul>
-      <button class="theme" type="button" aria-label="切换深浅色" title="切换深浅色">
-        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-      </button>
+      <div class="nav-actions">
+        <a class="icon-btn" href="https://github.com/zyaochen" aria-label="GitHub 主页" title="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
+        </a>
+        <button class="theme" type="button" aria-label="切换深浅色" title="切换深浅色">
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+      </div>
     </div>
   </nav>
 
   <header class="hero">
     <div class="wrap">
+      <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Site Reliability Engineer · Beijing</p>
       <h1>陈子瑶<span class="handle">zyaochen</span></h1>
       <p class="lead">
-        一名做全球高可用机房架构、数据面可靠性与度量的 SRE。这里放业余整理的 {{ALL_SERIES_TOTAL}} 套工程电子书（覆盖 SRE 全栈、LLM 与推理引擎、Go/Rust/Python/Erlang/Java/LuaJIT/JS/C++ 源码与 nginx）、17 个纯浏览器交互实验场，以及日常配合 Claude Code / Codex 使用的 5 个开源 Agent 工具。
+        专注<strong>全球高可用机房架构、数据面可靠性与工程度量</strong>。<br />
+        业余把复杂系统拆成能复算的工程书稿、纯浏览器可拖拽的交互实验、日常顺手的 Agent 工具，以及写给家人的离线启蒙小馆。
       </p>
-      <ul class="stats">
-        <li><b>{{ALL_SERIES_TOTAL}} 套 · {{BOOK_TOTAL}} 章</b>在线电子书</li>
-        <li><b>17 个 · 171 组</b>手绘交互实验</li>
-        <li><b>{{NB_TOTAL}} 个</b>CPU Colab 练习</li>
-        <li><b>5 个</b>Agent 开源工具</li>
-      </ul>
       <div class="btns">
-        <a class="btn primary" href="sre.html">浏览 SRE 体系</a>
-        <a class="btn" href="llm.html">浏览 LLM 系列</a>
-        <a class="btn" href="labs.html">进入 SRE 实验场</a>
-        <a class="btn" href="https://zyaochen.github.io/weft/">Weft 在线演示</a>
+        <a class="btn primary" href="#read">探索知识体系 ↓</a>
+        <a class="btn" href="labs.html">打开 17 个 SRE 实验场</a>
+        <a class="btn subtle" href="https://zyaochen.github.io/weft/">Weft 在线演示 ↗</a>
       </div>
+      <ul class="ledger" aria-label="开源作品概览">
+        <li>
+          <b>{{ALL_SERIES_TOTAL}} + 4</b>
+          <span class="l-label">在线电子书与手册</span>
+          <span class="l-sub">含 {{BOOK_TOTAL}} 章自动同步书稿</span>
+        </li>
+        <li>
+          <b>21 个</b>
+          <span class="l-label">浏览器实验与工作台</span>
+          <span class="l-sub">17 个 SRE 游乐场 + 4 个实用台</span>
+        </li>
+        <li>
+          <b>{{NB_TOTAL}} 个</b>
+          <span class="l-label">CPU Colab 练习</span>
+          <span class="l-sub">免 GPU 跑通核心账本与单测</span>
+        </li>
+        <li>
+          <b>5 个</b>
+          <span class="l-label">开源 Agent 工具</span>
+          <span class="l-sub">配合 Claude Code 与 Codex</span>
+        </li>
+        <li>
+          <b>7 座</b>
+          <span class="l-label">离线亲子启蒙馆</span>
+          <span class="l-sub">零广告 PWA · 献给想想</span>
+        </li>
+      </ul>
     </div>
   </header>
 
   <section id="read">
     <div class="wrap">
-      <h2>四大书稿与实验入口</h2>
-      <p class="sub">按领域拆成独立专题页浏览完整目录、配图统计与章节直链；每套书均有带全文搜索与深浅色切换的在线阅读版。</p>
-      <div class="domain-grid">
-        <article class="card domain-card" id="sre">
-          <span id="sre-ext"></span><span id="dist"></span>
-          <div class="domain-head">
-            <h3><a href="sre.html">SRE 全栈电子书体系</a></h3>
-            <span class="pill">{{SRE_SERIES_TOTAL}} 正传 + {{SRE_EXT_SERIES_TOTAL}} 编外 · {{SRE_ALL_TOTAL}} 篇</span>
-          </div>
-          <p>12 本正传覆盖 RunBook、网络、内核、数据、安全、观测、控制、设施、AI Infra、运行时、平台与边缘；5 卷编外补齐分布式算法、22 起跨层事故解剖、50 道架构推演、10 套 TLA+/DES 形式化验证与 18 案现场取证。</p>
-          <ul class="quick-links">
-            <li><a href="https://zyaochen.github.io/sre-runbook/">SRE-RunBook</a></li>
-            <li><a href="https://zyaochen.github.io/sre-control/">SRE-Control</a></li>
-            <li><a href="https://zyaochen.github.io/sre-data/">SRE-Data</a></li>
-            <li><a href="https://zyaochen.github.io/sre-ai-infra/">SRE-AI Infra</a></li>
-            <li><a href="https://zyaochen.github.io/outage-anatomy/">事故解剖录</a></li>
-            <li><a href="https://zyaochen.github.io/reliability-verification/">形式化验证</a></li>
-          </ul>
-          <div class="btns">
-            <a class="btn primary" href="sre.html">进入 SRE 专题页（17 本书）</a>
-            <a class="btn" href="sre.html#guide">按问题找书</a>
-          </div>
-        </article>
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">01 / Engineering Library</p>
+          <h2>工程书稿与交互实验</h2>
+          <p class="sub">按领域拆为五个独立专题页；每套书稿都有可复算代码或纯浏览器交互实验，并支持深浅色阅读与全文检索。</p>
+        </div>
+        <a class="text-link" href="sre.html#sre-search">跨 17 本 SRE 书全文检索 <span class="arr" aria-hidden="true">→</span></a>
+      </div>
 
-        <article class="card domain-card" id="llm">
-          <div class="domain-head">
-            <h3><a href="llm.html">LLM 与推理引擎系列</a></h3>
-            <span class="pill">{{SERIES_TOTAL}} 套 · {{LLM_BOOK_TOTAL}} 章 · {{NB_TOTAL}} Colab</span>
+      <article class="card flagship" id="sre">
+        <span class="anchor-alias" id="sre-ext"></span><span class="anchor-alias" id="dist"></span>
+        <div class="flagship-main">
+          <div class="domain-kicker">
+            <span class="dk-tag" style="color:var(--c-sre)">SRE Full-Stack</span>
+            <span>{{SRE_SERIES_TOTAL}} 正传 + {{SRE_EXT_SERIES_TOTAL}} 编外 · {{SRE_ALL_TOTAL}} 篇</span>
           </div>
-          <p>从原理长文（llm-atlas）与大模型基础四笔账（zero-to-llm），一路拆到 vLLM、SGLang、llama.cpp、GPU 优化、后训练与 RL 系统及 Agent 运行时，每章配可在 CPU 上运行的模拟器、单测与 Colab notebook。</p>
+          <h3><a href="sre.html">SRE 全栈电子书体系</a></h3>
+          <p>
+            把可靠性拉回四步主线：定目标、量现状、算缺口、收回来。12 卷正传自下而上打通机房供电制冷、内核网络、数据存储、控制回路、平台边缘与万卡 AI Infra；5 卷编外补齐分布式算法演进、22 起世界级事故解剖、50 道架构评审推演、10 套 TLA+/DES 形式化验证与 18 案现场取证。
+          </p>
+          <div class="btns">
+            <a class="btn primary" href="sre.html">进入 SRE 专题页 →</a>
+            <a class="btn" href="sre.html#paths">按角色选路线</a>
+            <a class="btn subtle" href="sre.html#guide">按问题找书</a>
+          </div>
+        </div>
+        <ul class="flagship-index" aria-label="SRE 代表卷目">
+          <li>
+            <a href="https://zyaochen.github.io/sre-runbook/">
+              <span class="fi-title">SRE-RunBook</span>
+              <span class="fi-desc">方法论总纲 · SLO / 容灾 / 模板 / 前沿</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://zyaochen.github.io/sre-control/">
+              <span class="fi-title">SRE-Control</span>
+              <span class="fi-desc">限流弃载、亚稳态与 Agent 安全壳</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://zyaochen.github.io/sre-data/">
+              <span class="fi-title">SRE-Data</span>
+              <span class="fi-desc">单机引擎、共识复制、多活与并行 FS</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://zyaochen.github.io/sre-ai-infra/">
+              <span class="fi-title">SRE-AI Infra</span>
+              <span class="fi-desc">万卡训练、MoE 路由、RL 与在线推理</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://zyaochen.github.io/outage-anatomy/">
+              <span class="fi-title">世界级事故解剖录</span>
+              <span class="fi-desc">22 起公开大停机的全栈时间线与反事实</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://zyaochen.github.io/reliability-verification/">
+              <span class="fi-title">形式化验证与仿真</span>
+              <span class="fi-desc">10 套真 OpenJDK TLC 反例 + DES 实验室</span>
+            </a>
+          </li>
+        </ul>
+      </article>
+
+      <div class="domain-grid">
+        <article class="card domain-card" id="llm" data-domain="llm">
+          <div class="domain-kicker">
+            <span class="dk-tag">LLM &amp; Inference</span>
+            <span>{{SERIES_TOTAL}} 套 · {{LLM_BOOK_TOTAL}} 章 · {{NB_TOTAL}} Colab</span>
+          </div>
+          <h3><a href="llm.html">LLM 与推理引擎系列</a></h3>
+          <p>把大模型技术决策落回效果、显存、时延与成本四笔账：从原理长文与基础推导出发，一路拆到 vLLM、SGLang、llama.cpp、GPU 硬件优化、后训练 RL 系统与 Agent 运行时，每章配纯 CPU 模拟器与 Colab。</p>
           <ul class="quick-links">
             <li><a href="https://zyaochen.github.io/llm-atlas/">LLM 长文</a></li>
-            <li><a href="https://zyaochen.github.io/zero-to-llm/">从零掌握大模型</a></li>
+            <li><a href="https://zyaochen.github.io/zero-to-llm/">四笔账</a></li>
             <li><a href="https://zyaochen.github.io/zero-to-vllm/">vLLM</a></li>
             <li><a href="https://zyaochen.github.io/zero-to-sglang/">SGLang</a></li>
             <li><a href="https://zyaochen.github.io/zero-to-gpu/">GPU 优化</a></li>
             <li><a href="https://zyaochen.github.io/zero-to-rl/">后训练与 RL</a></li>
             <li><a href="https://zyaochen.github.io/zero-to-agent/">Agent 运行时</a></li>
           </ul>
-          <div class="btns">
-            <a class="btn primary" href="llm.html">进入 LLM 专题页（8 套书）</a>
-            <a class="btn" href="llm.html#colab">Colab 入口</a>
+          <div class="domain-foot">
+            <a class="text-link" href="llm.html">进入 LLM 专题页 <span class="arr" aria-hidden="true">→</span></a>
+            <a class="aux-link" href="llm.html#colab">Colab 入口</a>
           </div>
         </article>
 
-        <article class="card domain-card" id="lang">
-          <span id="nginx"></span>
-          <div class="domain-head">
-            <h3><a href="lang.html">语言源码长卷与 nginx</a></h3>
-            <span class="pill">{{LANG_NGINX_SERIES_TOTAL}} 套 · {{LANG_NGINX_BOOK_TOTAL}} 篇 + 2 老项目</span>
+        <article class="card domain-card" id="lang" data-domain="lang">
+          <span class="anchor-alias" id="nginx"></span>
+          <div class="domain-kicker">
+            <span class="dk-tag">Language Internals</span>
+            <span>{{LANG_NGINX_SERIES_TOTAL}} 套 · {{LANG_NGINX_BOOK_TOTAL}} 篇 + 2 工具</span>
           </div>
-          <p>按「机制 → 一手源码 → 演进」拆解 Go 1.26.1、Rust 1.91.1、CPython 3.15.3、Erlang/OTP 29.2、OpenJDK 27、LuaJIT 2.1 / OpenResty、V8 14.6 / Node.js v26.15.1 与 LLVM 23.1.8 / GCC 16.2.0（C++）内部实现与公开工程事故；另含基于 nginx 1.31.10 源码的运维/开发/云原生 31 章实验教程，以及两个四层代理与浏览器 SSH 运维老项目。</p>
+          <h3><a href="lang.html">语言源码长卷与 nginx</a></h3>
+          <p>按「机制 → 一手源码 → 演进」纵深拆解八门主流语言运行时与编译器内部实现，外加基于 nginx 1.31.10 源码的运维/开发/云原生 31 章可复现实验，以及两个四层代理与浏览器 SSH 老项目。</p>
           <ul class="quick-links">
-            <li><a href="https://zyaochen.github.io/go-source-scroll/">Go 源码长卷</a></li>
-            <li><a href="https://zyaochen.github.io/rust-source-scroll/">Rust 源码长卷</a></li>
-            <li><a href="https://zyaochen.github.io/python-source-scroll/">Python 源码长卷</a></li>
-            <li><a href="https://zyaochen.github.io/erlang-source-scroll/">Erlang 源码长卷</a></li>
-            <li><a href="https://zyaochen.github.io/java-source-scroll/">Java 源码长卷</a></li>
-            <li><a href="https://zyaochen.github.io/luajit-source-scroll/">LuaJIT 源码长卷</a></li>
-            <li><a href="https://zyaochen.github.io/js-source-scroll/">JavaScript 源码长卷</a></li>
-            <li><a href="https://zyaochen.github.io/cpp-source-scroll/">C++ 源码长卷</a></li>
-            <li><a href="https://zyaochen.github.io/nginx-devops/">nginx 1.31.10 教程</a></li>
-            <li><a href="https://github.com/zyaochen/ngx_stream_upstream_check_module">stream 健康检查</a></li>
-            <li><a href="https://github.com/zyaochen/onssh">onssh</a></li>
+            <li><a href="https://zyaochen.github.io/go-source-scroll/">Go 1.26</a></li>
+            <li><a href="https://zyaochen.github.io/rust-source-scroll/">Rust 1.91</a></li>
+            <li><a href="https://zyaochen.github.io/python-source-scroll/">CPython 3.15</a></li>
+            <li><a href="https://zyaochen.github.io/erlang-source-scroll/">OTP 29</a></li>
+            <li><a href="https://zyaochen.github.io/java-source-scroll/">OpenJDK 27</a></li>
+            <li><a href="https://zyaochen.github.io/luajit-source-scroll/">LuaJIT</a></li>
+            <li><a href="https://zyaochen.github.io/js-source-scroll/">V8 / Node</a></li>
+            <li><a href="https://zyaochen.github.io/cpp-source-scroll/">C++ / LLVM</a></li>
+            <li><a href="https://zyaochen.github.io/nginx-devops/">nginx 教程</a></li>
           </ul>
-          <div class="btns">
-            <a class="btn primary" href="lang.html">进入语言与 nginx 专题页</a>
+          <div class="domain-foot">
+            <a class="text-link" href="lang.html">进入语言与 nginx 专题页 <span class="arr" aria-hidden="true">→</span></a>
+            <a class="aux-link" href="lang.html#guide">跨语言机制对照</a>
           </div>
         </article>
 
-        <article class="card domain-card">
-          <div class="domain-head">
-            <h3><a href="labs.html">SRE 手绘交互实验场</a></h3>
-            <span class="pill">17 本书 · 171 组实验 · 155 徽章</span>
+        <article class="card domain-card" data-domain="labs">
+          <div class="domain-kicker">
+            <span class="dk-tag">Interactive Playgrounds</span>
+            <span>17 个游乐场 · 171 组实验 · 155 徽章</span>
           </div>
-          <p>零后端、纯浏览器运行的统一手绘引擎（pg_core.js）：把亚稳态、缓存击穿、NDP 溢出、800G 光模块 MTBI、10 套真 OpenJDK TLC 反例、22 起事故反事实、50 道架构推演与 18 案终端取证做成可拖参数、可分享深链的实验。</p>
+          <h3><a href="labs.html">SRE 手绘交互实验场</a></h3>
+          <p>用同一套零后端手绘引擎（<code>pg_core.js</code>），把亚稳态迟滞环、缓存雪崩、800G 光模块 MTBI、10 套真 OpenJDK TLC 反例、22 起事故反事实与 18 案终端取证做成可拖滑块、可分享现场深链的浏览器实验。</p>
           <ul class="quick-links">
-            <li><a href="https://zyaochen.github.io/distributed-algorithms/playground/">分布式算法（24）</a></li>
-            <li><a href="https://zyaochen.github.io/reliability-verification/playground/">TLA+/DES（12）</a></li>
+            <li><a href="https://zyaochen.github.io/distributed-algorithms/playground/">分布式算法 (24)</a></li>
+            <li><a href="https://zyaochen.github.io/reliability-verification/playground/">TLA+/DES (12)</a></li>
             <li><a href="https://zyaochen.github.io/outage-anatomy/playground/">22 起事故</a></li>
             <li><a href="https://zyaochen.github.io/sre-review-drills/playground/">50 题推演</a></li>
             <li><a href="https://zyaochen.github.io/sre-debugging-labs/playground/">18 案取证</a></li>
           </ul>
-          <div class="btns">
-            <a class="btn primary" href="labs.html">打开全部 17 个实验场</a>
+          <div class="domain-foot">
+            <a class="text-link" href="labs.html">打开全部 17 个实验场 <span class="arr" aria-hidden="true">→</span></a>
+            <a class="aux-link" href="https://zyaochen.github.io/sre-runbook/playground/">从 RunBook 开玩</a>
+          </div>
+        </article>
+
+        <article class="card domain-card" id="guides" data-domain="guides">
+          <div class="domain-kicker">
+            <span class="dk-tag">Engineer's Field Guides</span>
+            <span>4 套手册 · 72 篇 · 4 个在线工作台</span>
+          </div>
+          <h3><a href="guides.html">程序员通用手册与工作台</a></h3>
+          <p>把工程师工作与生活里绕不开的跨学科基础做成可复算笔记与浏览器本地工作台：从容量排队数学、英文跨国协作与五口音听口，到体检外食健康与租房窄桌工位指南，全部零上传、点开即算。</p>
+          <ul class="quick-links">
+            <li><a href="https://zyaochen.github.io/programmer-math-thinking/">数学思维</a></li>
+            <li><a href="https://zyaochen.github.io/programmer-english-handbook/">英语实战</a></li>
+            <li><a href="https://zyaochen.github.io/programmer-health-guide/">健康指南</a></li>
+            <li><a href="https://zyaochen.github.io/programmer-living-guide/">租房居家</a></li>
+          </ul>
+          <div class="domain-foot">
+            <a class="text-link" href="guides.html">进入通用手册专题页 <span class="arr" aria-hidden="true">→</span></a>
+            <a class="aux-link" href="https://zyaochen.github.io/programmer-math-thinking/playground/">数学计算台</a>
           </div>
         </article>
       </div>
 
       <details class="shelf-fold">
-        <summary>展开全部 {{ALL_SERIES_TOTAL}} 套书稿快速书架（共 {{BOOK_TOTAL}} 章）</summary>
+        <summary>展开全部 {{ALL_SERIES_TOTAL}} 套工程书稿直达书架（共 {{BOOK_TOTAL}} 章）</summary>
         <ul class="shelf">{{SHELF}}</ul>
       </details>
     </div>
@@ -152,63 +244,163 @@
 
   <section id="agent">
     <div class="wrap">
-      <h2>Agent 工具</h2>
-      <p class="sub">日常配合 Claude Code 与 Codex 干活时写的 5 个个人工具：Weft 管理可视化上下文画布，其余四个分别负责飞书入口、多网关中继、派工验收与 skill。</p>
-      <div class="card feature">
-        <a href="https://zyaochen.github.io/weft/"><img src="assets/weft-hero.png" alt="Weft 画布：对话节点之间的连线就是下一轮的上下文" loading="lazy" /></a>
+      <div class="sec-head">
         <div>
+          <p class="eyebrow">02 / Agent Tooling</p>
+          <h2>日常 Agent 工具</h2>
+          <p class="sub">配合 Claude Code 与 Codex 干活时写的 5 个开源个人工具——让上下文可见可剪、在飞书远程驱动本机、给多网关做故障切换，并把验收与 skill 固化下来。</p>
+        </div>
+      </div>
+
+      <div class="card feature">
+        <a class="frame-wrap" href="https://zyaochen.github.io/weft/">
+          <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>weft · context canvas</span></div>
+          <img src="assets/weft-hero.png" alt="Weft 画布：对话节点之间的连线就是下一轮的上下文" loading="lazy" />
+        </a>
+        <div>
+          <p class="eyebrow" style="margin-bottom:8px">Featured · TypeScript</p>
           <h3>Weft · 无限画布上的对话，连线就是上下文</h3>
-          <p class="tagline">每次问答是画布上的一个节点；节点能看到的恰好是沿箭头流进来的内容。剪断一根线，下一轮回答就读不到那段历史。</p>
+          <p class="tagline">把线性聊天拆成有向图：每次问答是画布上的一个节点，节点能读到的恰好是沿箭头流进来的内容。剪断一根线，下一轮回答就不受旧历史污染。</p>
           <ul>
             <li><b>追问、分支与修剪</b>：从任意节点开分支或重接连线，发送前直接看到完整请求与 token 数。</li>
             <li><b>终端 Agent 镜像</b>：把 Claude Code / Codex 会话打开成画布修剪和分支，不改写原会话文件。</li>
           </ul>
           <pre>npm install -g weft-canvas &amp;&amp; weft serve   <span class="c"># http://localhost:3001</span></pre>
           <div class="btns">
-            <a class="btn primary" href="https://zyaochen.github.io/weft/">在线演示</a>
+            <a class="btn primary" href="https://zyaochen.github.io/weft/">在线演示 ↗</a>
             <a class="btn" href="https://zyaochen.github.io/weft/docs/zh/">文档站</a>
-            <a class="btn" href="https://github.com/zyaochen/weft">GitHub</a>
-            <a class="btn" href="https://www.npmjs.com/package/weft-canvas">npm</a>
+            <a class="btn subtle" href="https://github.com/zyaochen/weft">GitHub</a>
+            <a class="btn subtle" href="https://www.npmjs.com/package/weft-canvas">npm</a>
           </div>
           <p class="note">fork 自 Xia Chen 的 <a href="https://github.com/chenxiachan/thoughtdag">ThoughtDAG</a>（MIT），新增 <code>weft</code> CLI、Agent Skill 与实时桥。</p>
         </div>
       </div>
+
       <div class="two" style="margin-top: 20px">
-        <div class="card">
-          <h3><a href="https://github.com/zyaochen/weaverbird">weaverbird</a></h3>
-          <p>在飞书里 @ 机器人驱动本机 Claude Code / Codex，思考与工具调用以流式卡片实时回传；往 main 推代码、删工作目录外文件等危险动作弹审批卡。</p>
+        <article class="card tool-card">
+          <div class="tool-head">
+            <h3><a href="https://github.com/zyaochen/weaverbird">weaverbird</a></h3>
+            <span class="lang-pill">TypeScript</span>
+          </div>
+          <p>在飞书里 @ 机器人驱动本机 Claude Code / Codex，思考与工具调用以流式卡片实时回传；推 main、删工作区外文件等高危动作自动弹审批卡。</p>
           <pre>npm i -g @zyaochen/weaverbird &amp;&amp; wb-bot init</pre>
-          <div class="btns"><a class="btn" href="https://github.com/zyaochen/weaverbird">GitHub</a><a class="btn" href="https://www.npmjs.com/package/@zyaochen/weaverbird">npm</a></div>
-        </div>
-        <div class="card">
-          <h3><a href="https://github.com/zyaochen/llm-relay">llm-relay</a></h3>
-          <p>一个本地地址接所有 LLM 网关：按模型选路、换凭据、同模型故障自动切网关，针对慢丢包线路做 TLS 对冲握手与连接保温。不做协议转换。</p>
+          <div class="btns">
+            <a class="btn" href="https://github.com/zyaochen/weaverbird">GitHub</a>
+            <a class="btn subtle" href="https://www.npmjs.com/package/@zyaochen/weaverbird">npm</a>
+          </div>
+        </article>
+
+        <article class="card tool-card">
+          <div class="tool-head">
+            <h3><a href="https://github.com/zyaochen/llm-relay">llm-relay</a></h3>
+            <span class="lang-pill">Go</span>
+          </div>
+          <p>一个本地地址接所有 LLM 网关：按模型选路、换凭据、同模型故障自动切网关，针对慢丢包线路做 TLS 对冲握手与连接保温，不做协议转换。</p>
           <pre>go build -trimpath -o ~/.local/bin/llm-relay .   <span class="c"># Go ≥ 1.26</span></pre>
           <div class="btns"><a class="btn" href="https://github.com/zyaochen/llm-relay">GitHub</a></div>
-        </div>
-        <div class="card">
-          <h3><a href="https://github.com/zyaochen/jarvis">Jarvis</a></h3>
-          <p>个人任务总管：写验收契约、派 Claude Code / Codex 执行、跑验收命令，按 G0–G3 分级门禁，夜间把当日会话整理成长期记忆。</p>
+        </article>
+
+        <article class="card tool-card">
+          <div class="tool-head">
+            <h3><a href="https://github.com/zyaochen/jarvis">Jarvis</a></h3>
+            <span class="lang-pill">Go</span>
+          </div>
+          <p>个人任务总管：写验收契约、派 Claude Code / Codex 执行、跑验收命令，按 G0–G3 分级门禁把关，夜间把当日会话消化成长期记忆。</p>
           <pre>go install github.com/zyaochen/jarvis/cmd/jarvis@latest</pre>
           <div class="btns"><a class="btn" href="https://github.com/zyaochen/jarvis">GitHub</a></div>
-        </div>
-        <div class="card">
-          <h3><a href="https://github.com/zyaochen/skills">skills</a></h3>
-          <p>9 个 Claude Code <code>SKILL.md</code> skill：飞书画板配图 <code>lark-figure</code>、机械裁判工程循环 <code>evidence-loop</code>、逐轮追问方案的 <code>grilling</code> 等。</p>
+        </article>
+
+        <article class="card tool-card">
+          <div class="tool-head">
+            <h3><a href="https://github.com/zyaochen/skills">skills</a></h3>
+            <span class="lang-pill">SKILL.md</span>
+          </div>
+          <p>个人 Claude Code 工作流 skill 集合：飞书画板配图 <code>lark-figure</code>、带机械裁判的工程循环 <code>evidence-loop</code>、逐轮压力测试方案的 <code>grilling</code> 等。</p>
           <pre>git clone https://github.com/zyaochen/skills.git</pre>
           <div class="btns"><a class="btn" href="https://github.com/zyaochen/skills">GitHub</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="family">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-dot" style="background:var(--c-family)" aria-hidden="true"></span>03 / For Family</p>
+          <h2>写给家人 · 想想的启蒙馆</h2>
+          <p class="sub">工程之外最用心的一组作品：献给想想妈妈和想想的 2.5–6 岁家庭离线图书馆，零广告、无账号、所有进度只存本机，可一键添加到手机与 iPad 主屏幕。</p>
         </div>
+      </div>
+
+      <div class="family-card">
+        <div class="family-top">
+          <div>
+            <h3>六座主题离线博物馆 + 家庭启蒙总书架</h3>
+            <p>把睡前双语故事、自然实拍与动物真音效、中国 34 省与世界 48 国、传世名画与古典乐、传统节日成语及社区职业生活，做成无屏 A4 纸卡与护眼 PWA 游乐场。</p>
+          </div>
+          <a class="btn primary" href="https://zyaochen.github.io/xiangxiang/">进入家庭总书架 ↗</a>
+        </div>
+        <ul class="museum-grid">
+          <li>
+            <a href="https://zyaochen.github.io/xiangxiang-3to6/">
+              <span class="m-name">3–6 岁成长手账</span>
+              <span class="m-meta">120 双语有声睡前故事 · 600 英语词卡 · 200 象形字 · CPA 数感屋</span>
+              <span class="m-go">xiangxiang-3to6 →</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://zyaochen.github.io/xiangxiang-encyclopedia/">
+              <span class="m-name">自然万物大百科</span>
+              <span class="m-meta">240 高清实拍词条 · 60 段真实自然音效 · 恐龙彩色科学复原</span>
+              <span class="m-go">xiangxiang-encyclopedia →</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://zyaochen.github.io/xiangxiang-atlas/">
+              <span class="m-name">世界地图与中国游历馆</span>
+              <span class="m-meta">中国 34 省 + 七大洲 48 国实拍 · 实时地球昼夜钟 · 世界你好发音墙</span>
+              <span class="m-go">xiangxiang-atlas →</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://zyaochen.github.io/xiangxiang-art-music/">
+              <span class="m-name">名画、古典乐与亲子手作馆</span>
+              <span class="m-meta">公版传世名画放大镜 · 古典乐精选听辨 · 30 张周末亲子手作卡</span>
+              <span class="m-go">xiangxiang-art-music →</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://zyaochen.github.io/xiangxiang-culture-time/">
+              <span class="m-name">中国文化与时间长河馆</span>
+              <span class="m-meta">12 传统节日 · 12 生肖 · 60 成语 · 20 神话 · 20 历史 · 24 节气</span>
+              <span class="m-go">xiangxiang-culture-time →</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://zyaochen.github.io/xiangxiang-city-life/">
+              <span class="m-name">城市运转与生活社会馆</span>
+              <span class="m-meta">12 座社区建筑 · 36 位暖心职业 · 24 道零明火食谱 · 30 张好奇问答</span>
+              <span class="m-go">xiangxiang-city-life →</span>
+            </a>
+          </li>
+        </ul>
       </div>
     </div>
   </section>
 
   <section id="try">
     <div class="wrap">
-      <h2>30 秒试一下</h2>
-      <p class="sub">不需要 GPU，纯 CPU 或浏览器就能跑。</p>
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">04 / Quick Start</p>
+          <h2>30 秒试一下</h2>
+          <p class="sub">不需要 GPU，也不必装复杂依赖——纯 CPU 终端或者浏览器点开就能跑。</p>
+        </div>
+      </div>
       <div class="two">
         <div class="card">
-          <h3>算一张 H100 上 vLLM 能分到多少 KV 缓存</h3>
+          <h3>纯 CPU 算一张 H100 上 vLLM 能分到多少 KV 缓存</h3>
           <pre>git clone https://github.com/zyaochen/zero-to-vllm.git
 cd zero-to-vllm/02-ledger
 python3 sim_ledger.py --model qwen3-8b --gpu h100-sxm</pre>
@@ -218,11 +410,13 @@ python3 sim_ledger.py --model qwen3-8b --gpu h100-sxm</pre>
           </div>
         </div>
         <div class="card">
-          <h3>免安装直接在浏览器里玩 SRE 实验</h3>
-          <p style="margin-top: 0">打开任意一本 SRE 专著的交互游乐场，拖动滑块复现亚稳态迟滞环、10 套 TLA+ 反例 Trace、22 起事故反事实或 18 案终端取证。</p>
+          <h3>免安装 · 直接在浏览器里体验交互实验台</h3>
+          <p style="margin: 0 0 18px; color: var(--muted); font-size: 14.5px">拖动滑块复现亚稳态迟滞环、10 套真 OpenJDK TLA+ 反例、22 起事故反事实、18 案终端取证，或顺手打开数学计算台与英语五口音练习台。</p>
           <div class="btns">
-            <a class="btn primary" href="labs.html">进入 17 个 SRE 实验场</a>
+            <a class="btn primary" href="labs.html">17 个 SRE 实验场</a>
             <a class="btn" href="https://zyaochen.github.io/reliability-verification/playground/">TLA+/DES 实验室</a>
+            <a class="btn subtle" href="https://zyaochen.github.io/programmer-math-thinking/playground/">数学计算台</a>
+            <a class="btn subtle" href="https://zyaochen.github.io/programmer-english-handbook/playground/">英语练习台</a>
           </div>
         </div>
       </div>
@@ -231,16 +425,34 @@ python3 sim_ledger.py --model qwen3-8b --gpu h100-sxm</pre>
 
   <section id="limits">
     <div class="wrap">
-      <h2>使用前要知道的</h2>
-      <div class="card">
-        <ul class="plain">
-          <li><b>只用公开资料与教学模型</b>：全部 SRE 正传/编外与 LLM 配套代码均为公开资料与学习模拟器，不替代真实硬件压测与生产变更评审；示意参数已在正文明标。</li>
-          <li><b>个人工具边界</b>：Weft 数据仅存本地浏览器 IndexedDB（桌面包未签名）；weaverbird / llm-relay / Jarvis / skills 为个人工具，不保证跨版本兼容。</li>
-          <li><b>运行环境</b>：Colab 仅含 CPU 命令；nginx-devops 运维/开发实验仅在 macOS arm64 验证，云原生实验需 Linux + kind。</li>
-        </ul>
-        <details>
-          <summary>展开完整 11 条边界与免责说明</summary>
-          <ul class="plain" style="margin-top: 12px">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">05 / Colophon &amp; Scope</p>
+          <h2>方法与边界</h2>
+          <p class="sub">所有公开内容坚持三条底线：只用公开资料、算例可复算、明确标出教学模型与生产环境的边界。</p>
+        </div>
+      </div>
+      <div class="principles">
+        <div class="principle">
+          <div class="p-no">01</div>
+          <h3>公开资料与教学建模</h3>
+          <p>全部 SRE、LLM、源码长卷与通用手册只采用公开标准、论文、开源源码与公开事故报告；模拟器用于验证机理与不变量，不替代真实硬件压测与生产变更评审。</p>
+        </div>
+        <div class="principle">
+          <div class="p-no">02</div>
+          <h3>本地优先与个人工具边界</h3>
+          <p>Weft、通用工作台与启蒙馆数据均只存本地浏览器（无账号、无上传）；weaverbird / llm-relay / Jarvis / skills 为个人工具，不保证跨版本兼容。</p>
+        </div>
+        <div class="principle">
+          <div class="p-no">03</div>
+          <h3>验证环境与更新机制</h3>
+          <p>Colab 仅含纯 CPU 命令；nginx-devops 运维/开发实验在 macOS arm64 验证，云原生实验需 Linux + kind；各书在线版由仓库主分支 MkDocs 自动发布。</p>
+        </div>
+      </div>
+      <div class="card" style="padding: 16px 22px">
+        <details style="margin-top:0; border-top:none; padding-top:0">
+          <summary>展开全部 11 条分仓库边界与免责说明</summary>
+          <ul class="plain" style="margin-top: 14px">
             <li><b>zero-to-* 是学习用的配套代码，不是库。</b>模拟器复现的是引擎主干里的关键账本，结果要和真实日志对账才算数。各仓库 README 写了版本或规格基线，换了版本数字可能对不上。</li>
             <li><b>zero-to-llm 后半部分的业务场景输入为建模设定。</b>日均调用量、SLA 门槛与单价等前提为教学场景设定，核心对比由配套确定性仿真与算法脚本实算产出。</li>
             <li><b>Colab notebook 只放 CPU 能跑的命令。</b>要 GPU、模型文件或运行中服务的命令没有放进去。</li>
@@ -259,19 +471,47 @@ python3 sim_ledger.py --model qwen3-8b --gpu h100-sxm</pre>
   </section>
 
   <footer>
-    <div class="wrap">
-      对哪个仓库有问题，直接在那个仓库开 issue。 · <a href="https://github.com/zyaochen">github.com/zyaochen</a>
+    <div class="wrap foot-row">
+      <span>陈子瑶 · zyaochen — 对哪个仓库有问题，直接在对应仓库开 issue。</span>
+      <ul class="foot-links">
+        <li><a href="sre.html">SRE</a></li>
+        <li><a href="llm.html">LLM</a></li>
+        <li><a href="lang.html">语言源码</a></li>
+        <li><a href="labs.html">实验场</a></li>
+        <li><a href="guides.html">通用手册</a></li>
+        <li><a href="https://github.com/zyaochen">GitHub</a></li>
+      </ul>
     </div>
   </footer>
   <script>
-    document.querySelector(".theme").addEventListener("click", function () {
-      var root = document.documentElement;
-      var dark = root.dataset.theme
-        ? root.dataset.theme === "dark"
-        : matchMedia("(prefers-color-scheme: dark)").matches;
-      root.dataset.theme = dark ? "light" : "dark";
-      try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
-    });
+    (function () {
+      document.querySelector(".theme").addEventListener("click", function () {
+        var root = document.documentElement;
+        var dark = root.dataset.theme
+          ? root.dataset.theme === "dark"
+          : matchMedia("(prefers-color-scheme: dark)").matches;
+        root.dataset.theme = dark ? "light" : "dark";
+        try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
+      });
+      document.querySelectorAll("pre").forEach(function (pre) {
+        var wrap = document.createElement("div");
+        wrap.className = "code-wrap";
+        pre.parentNode.insertBefore(wrap, pre);
+        wrap.appendChild(pre);
+        var btn = document.createElement("button");
+        btn.className = "copy-btn";
+        btn.type = "button";
+        btn.textContent = "复制";
+        btn.addEventListener("click", function () {
+          var text = pre.textContent.replace(/\s+#.*$/gm, "").trim();
+          navigator.clipboard && navigator.clipboard.writeText(text).then(function () {
+            btn.textContent = "已复制";
+            setTimeout(function () { btn.textContent = "复制"; }, 1400);
+          });
+        });
+        wrap.appendChild(btn);
+      });
+    })();
   </script>
 </body>
 </html>
