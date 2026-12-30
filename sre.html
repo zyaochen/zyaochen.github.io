@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>SRE 全栈体系 · zyaochen</title>
-  <meta name="description" content="十二本面向 SRE 的正传电子书（SRE-RunBook 到 SRE-Edge）与五卷手绘插画版 SRE 编外体系（分布式算法、事故解剖、架构推演、形式化验证、现场取证），全部配齐可复算脚本与 17 个零后端交互游乐场。" />
+  <meta name="description" content="十二本面向 SRE 的正传电子书（SRE-RunBook 到 SRE-Edge）与五卷手绘插画版 SRE 编外体系（分布式算法、事故解剖、架构推演、形式化验证、现场取证），全部配齐可复算脚本、跨书全文检索、角色阅读路线与 17 个零后端交互游乐场。" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <script>
     try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
@@ -39,12 +39,130 @@
       </p>
       <div class="btns">
         <a class="btn primary" href="labs.html">打开全部 17 个 SRE 实验场</a>
+        <a class="btn" href="#sre-search">跨 17 书搜索</a>
+        <a class="btn" href="#paths">分角色阅读路线</a>
         <a class="btn" href="#sre">12 本正传（298 篇）</a>
         <a class="btn" href="#sre-ext">5 卷编外（95 篇）</a>
-        <a class="btn" href="#guide">分工与按问题找书</a>
       </div>
     </div>
   </header>
+
+  <section class="sre-hub" id="sre-search">
+    <div class="wrap">
+      <div class="card search-box">
+        <div class="search-row">
+          <input id="sre-q" class="search-input" type="search" autocomplete="off"
+                 placeholder="跨全部 17 本书 / 393 篇 / 小节 / 游乐场 / 故障沙箱实时检索（空格多词 AND，按 / 聚焦）…"
+                 aria-label="跨 17 本 SRE 电子书搜索" />
+          <button id="sre-clear" class="btn" type="button" hidden>清空</button>
+        </div>
+        <div class="filter-bar" style="margin:0" role="group" aria-label="按类型筛选搜索结果">
+          <button class="filter-btn active" type="button" data-kind="all">全部</button>
+          <button class="filter-btn" type="button" data-kind="正传">12 本正传</button>
+          <button class="filter-btn" type="button" data-kind="编外">5 卷编外</button>
+          <button class="filter-btn" type="button" data-kind="实验场">交互游乐场</button>
+          <button class="filter-btn" type="button" data-kind="故障沙箱">可运行沙箱</button>
+        </div>
+        <div class="search-chips">
+          <span>常搜：</span>
+          <button class="chip" type="button" data-q="SLO 燃烧率">SLO 燃烧率</button>
+          <button class="chip" type="button" data-q="亚稳态 重试">亚稳态 重试</button>
+          <button class="chip" type="button" data-q="优雅 停机">优雅停机</button>
+          <button class="chip" type="button" data-q="conntrack">conntrack</button>
+          <button class="chip" type="button" data-q="DNS ndots">DNS ndots</button>
+          <button class="chip" type="button" data-q="OOM cgroups">OOM / cgroups</button>
+          <button class="chip" type="button" data-q="脑裂 Raft">脑裂 / Raft</button>
+          <button class="chip" type="button" data-q="MoE GPU">MoE / GPU</button>
+        </div>
+        <div id="sre-status" class="search-status">输入关键词或点上方热词，直达任意章节、小节、游乐场或故障沙箱。</div>
+        <ul id="sre-results" class="search-results" hidden></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sre-hub" id="paths">
+    <div class="wrap">
+      <div class="card">
+        <h2 style="font-size:21px;margin:0 0 6px">从哪开始读：按角色与目标选一条路线</h2>
+        <p class="sub" style="margin:0 0 14px;font-size:14.5px">不需要从第 1 本按顺序啃完 393 篇。按你当前阶段切一个标签，先拿走骨架、再带着真实问题回来查。</p>
+        <div class="filter-bar" role="tablist" aria-label="读者阅读路线">
+          <button class="filter-btn active" type="button" role="tab" aria-selected="true" data-path="newcomer">新人入门 / 开发转 SRE（30 天）</button>
+          <button class="filter-btn" type="button" role="tab" aria-selected="false" data-path="oncall">1–3 年在职 SRE（值班与排障）</button>
+          <button class="filter-btn" type="button" role="tab" aria-selected="false" data-path="staff">资深 / Staff SRE（架构与控制面）</button>
+          <button class="filter-btn" type="button" role="tab" aria-selected="false" data-path="ai">AI Infra / GPU 集群专线</button>
+          <button class="filter-btn" type="button" role="tab" aria-selected="false" data-path="interview">面试与分级能力自测</button>
+        </div>
+
+        <div class="path-panel" data-panel="newcomer">
+          <p class="path-lead"><strong>目标</strong>：30 天搭起 SRE 的核心工作闭环（定目标 → 看现场 → 控变更 → 扛过载），先挑 10 篇精读，配合 3 个浏览器游乐场与零 Docker 动手沙箱。</p>
+          <ul class="path-steps">
+            <li><span class="step-k">第 1 周 · 目标与分工</span><a href="https://zyaochen.github.io/sre-runbook/01-history/">SRE-01 分工演进</a> → <a href="https://zyaochen.github.io/sre-runbook/02-slo-math/">SRE-02 SLI/SLO 与错误预算</a><span class="step-why">搞懂 50% Toil 上限与错误预算为什么能结束“快与稳”的扯皮。</span></li>
+            <li><span class="step-k">第 2 周 · 值班与排障</span><a href="https://zyaochen.github.io/sre-runbook/04-troubleshooting/">SRE-04 排障方法</a> → <a href="https://zyaochen.github.io/sre-runbook/06-alerting-oncall/">SRE-06 燃烧率告警</a> → <a href="https://zyaochen.github.io/sre-runbook/07-incident-management/">SRE-07 事故指挥</a><span class="step-why">建立 USE/RED 排障框架、降噪告警口径和先止损原则。</span></li>
+            <li><span class="step-k">第 3 周 · 变更与过载</span><a href="https://zyaochen.github.io/sre-runbook/09-change-management/">SRE-09 变更治理</a> → <a href="https://zyaochen.github.io/sre-runbook/15-dependency-governance/">SRE-15 依赖治理</a> → <a href="https://zyaochen.github.io/sre-runtime/17-graceful-shutdown-startup-probes/">RT-17 优雅启停</a><span class="step-why">80% 的日常事故来自发布、超时重试放大和启停竞态。</span></li>
+            <li><span class="step-k">第 4 周 · 底座与动手</span><a href="https://zyaochen.github.io/sre-system/02-process-scheduler/">SYS-02 调度器</a> · <a href="https://zyaochen.github.io/sre-network/03-tcp-congestion/">NET-03 TCP</a> · <a href="https://zyaochen.github.io/sre-data/10-mysql-pg-replication-ha/">DATA-10 主从高可用</a><span class="step-why">动手配套：先玩 <a href="https://zyaochen.github.io/sre-runbook/playground/">RunBook 游乐场</a>，再在本地跑 <a href="https://github.com/zyaochen/sre-debugging-labs/tree/main/labs">sre-debugging-labs/labs</a> 零 Docker 沙箱。</span></li>
+          </ul>
+        </div>
+
+        <div class="path-panel" data-panel="oncall" hidden>
+          <p class="path-lead"><strong>目标</strong>：缩短夜间值班的定界耗时（MTTD/MTTM），避开常见假线索，把事故复盘转成不再复发的工程护栏。</p>
+          <ul class="path-steps">
+            <li><span class="step-k">终端取证肌肉记忆</span><a href="https://zyaochen.github.io/sre-debugging-labs/19-forensics-symptom-atlas/">DBG-19 18 案症状反查总表</a> · <a href="https://zyaochen.github.io/sre-debugging-labs/01-psi-cpu-throttling-ghost/">DBG-01 CPU 节流</a> · <a href="https://zyaochen.github.io/sre-debugging-labs/06-dns-ndots-port-exhaustion/">DBG-06 DNS 抖动</a><span class="step-why">训练“30 秒只读保全 → 1 分钟止血 → 逐条证伪假线索”。</span></li>
+            <li><span class="step-k">高频底座深水区</span><a href="https://zyaochen.github.io/sre-system/11-cgroups-v2-psi/">SYS-11 cgroups v2</a> · <a href="https://zyaochen.github.io/sre-system/15-kubelet-qos-eviction/">SYS-15 Kubelet 驱逐</a> · <a href="https://zyaochen.github.io/sre-network/05-linux-netstack/">NET-05 内核网络栈</a><span class="step-why">解释为什么“宿主机 CPU 35% 却 P99 飙升”“RSS 正常却 OOM”。</span></li>
+            <li><span class="step-k">数据与运行时现场</span><a href="https://zyaochen.github.io/sre-data/04-pool-slowquery-overload/">DATA-04 连接池雪崩</a> · <a href="https://zyaochen.github.io/sre-data/14-redis-cache-anomalies/">DATA-14 Redis 阻塞</a> · <a href="https://zyaochen.github.io/sre-runtime/09-http-grpc-client-pooling/">RT-09 HTTP/2 与 gRPC</a><span class="step-why">高频线上性能劣化三大温床与低开销在线取证（<a href="https://zyaochen.github.io/sre-runtime/19-online-leak-deadlock-profiling/">RT-19</a>）。</span></li>
+            <li><span class="step-k">复盘、演练与大停机</span><a href="https://zyaochen.github.io/sre-runbook/08-postmortem/">SRE-08 无责复盘</a> · <a href="https://zyaochen.github.io/sre-runbook/16-chaos-drills/">SRE-16 混沌演练</a> · <a href="https://zyaochen.github.io/outage-anatomy/23-cascade-taxonomy-index/">PM-23 跨事故级联图谱</a><span class="step-why">从 22 起世界级真实大停机里识别团队系统里的同款放大器。</span></li>
+          </ul>
+        </div>
+
+        <div class="path-panel" data-panel="staff" hidden>
+          <p class="path-lead"><strong>目标</strong>：设计多活与单元化架构、证明切主与控制回路不变量、推动 500+ 研发组织的可靠性治理与大促峰值保障。</p>
+          <ul class="path-steps">
+            <li><span class="step-k">反馈控制与防雪崩</span><a href="https://zyaochen.github.io/sre-control/03-metastable-failures/">CTL-03 亚稳态</a> · <a href="https://zyaochen.github.io/sre-control/07-retry-budget-deadline/">CTL-07 重试预算</a> · <a href="https://zyaochen.github.io/sre-control/13-config-push-poison-pill/">CTL-13 配置推送</a> · <a href="https://zyaochen.github.io/sre-control/20-global-traffic-shift-control/">CTL-20 全局切流</a><span class="step-why">用控制论视角审视自动扩缩、配置下发与切流振荡。</span></li>
+            <li><span class="step-k">平台边界与零依赖逃生</span><a href="https://zyaochen.github.io/sre-platform/01-iac-state-blast-radius/">PLT-01 IaC 爆炸半径</a> · <a href="https://zyaochen.github.io/sre-platform/09-multi-cluster-fleet-architecture/">PLT-09 Cell 舰队</a> · <a href="https://zyaochen.github.io/sre-platform/19-cloud-provider-outage-evacuation/">PLT-19 区域逃生</a> · <a href="https://zyaochen.github.io/sre-platform/20-regional-cold-start-bootstrap/">PLT-20 冷启动</a><span class="step-why">破除 CI/CD、监控与控制面的循环自依赖。</span></li>
+            <li><span class="step-k">形式化证明与仿真</span><a href="https://zyaochen.github.io/reliability-verification/01-why-formal-and-tlc-workflow/">VER-01 TLA+ 工作流</a> · <a href="https://zyaochen.github.io/reliability-verification/09-metastable-retry-storm/">VER-09 重试相变仿真</a> · <a href="https://zyaochen.github.io/reliability-verification/17-verification-atlas-index/">VER-17 验证清单</a><span class="step-why">在代码上线前用 TLC 反例和 DES 仿真证伪脑裂与振荡缺陷。</span></li>
+            <li><span class="step-k">评审、大促与组织</span><a href="https://zyaochen.github.io/sre-review-drills/11-rubric-calibration-index/">DRILL-11 50 题推演矩阵</a> · <a href="https://zyaochen.github.io/sre-runbook/30-large-scale-sre-org/">SRE-30 大规模组织</a> · <a href="https://zyaochen.github.io/sre-runbook/31-peak-event-lrr-warroom/">SRE-31 大促 LRR</a><span class="step-why">直接主持 60 分钟架构评审（ARB）与跨区战时指挥。</span></li>
+          </ul>
+        </div>
+
+        <div class="path-panel" data-panel="ai" hidden>
+          <p class="path-lead"><strong>目标</strong>：把分散在 7 本书里的 AI 集群供电、光模块、RoCEv2、GPU 节点、训练容错、推理 KV 与现场排障串成一条完整链路。</p>
+          <ul class="path-steps">
+            <li><span class="step-k">物理设施与互连</span><a href="https://zyaochen.github.io/sre-facility/17-gpu-rack-power-density/">FAC-17 百 kW 机柜</a> · <a href="https://zyaochen.github.io/sre-facility/23-optical-transceivers-link-flap/">FAC-23 800G 光模块</a> · <a href="https://zyaochen.github.io/sre-network/19-rdma-rocev2-pfc/">NET-19 RoCEv2/PFC</a> · <a href="https://zyaochen.github.io/sre-network/20-gpu-fabric-sre/">NET-20 万卡网络</a><span class="step-why">搞清同步训练为什么一颗慢卡或单条链路抖动就能拖死全集群。</span></li>
+            <li><span class="step-k">节点与池化调度</span><a href="https://zyaochen.github.io/sre-system/18-ai-node-architecture/">SYS-18 AI 节点解剖</a> · <a href="https://zyaochen.github.io/sre-system/20-gpu-cluster-sre/">SYS-20 万卡节点 SRE</a> · <a href="https://zyaochen.github.io/sre-ai-infra/01-gpu-pooling-fragmentation/">AI-01 算力池化</a><span class="step-why">NVLink/PCIe 拓扑、MIG/MPS 碎片算术与 Xid/ECC 自动隔离。</span></li>
+            <li><span class="step-k">万卡训练与在线推理</span><a href="https://zyaochen.github.io/sre-ai-infra/05-distributed-training-fault-tolerance/">AI-05 训练容错</a> · <a href="https://zyaochen.github.io/sre-ai-infra/09-inference-queueing-kv-memory/">AI-09 推理 KV 动力学</a> · <a href="https://zyaochen.github.io/sre-ai-infra/28-moe-ep-routing-all2all/">AI-28 MoE EP</a> · <a href="https://zyaochen.github.io/sre-ai-infra/29-rl-posttrain-rollout-sre/">AI-29 RL Rollout</a><span class="step-why">ETTR 检查点算术、PD 分离、TTFT/TPOT 限流（<a href="https://zyaochen.github.io/sre-ai-infra/13-llm-slo-token-rate-limiting/">AI-13</a>）。</span></li>
+            <li><span class="step-k">AI 观测与真机排障</span><a href="https://zyaochen.github.io/sre-observability/18-gpu-rdma-hardware-telemetry/">OBS-18 万卡遥测</a> · <a href="https://zyaochen.github.io/sre-observability/19-llm-inference-agent-tracing/">OBS-19 推理链路</a> · <a href="https://zyaochen.github.io/sre-debugging-labs/16-nccl-straggler-pfc-pause/">DBG-16/17/18 三案取证</a><span class="step-why">直接操练 PFC 反压、KV Preemption 与单卡 ECC 静默 NaN 现场破案。</span></li>
+          </ul>
+        </div>
+
+        <div class="path-panel" data-panel="interview" hidden>
+          <p class="path-lead"><strong>目标</strong>：用全站现成题库与三档评分标尺做系统设计、故障排查与可靠性治理能力自测（适用于转岗、求职与晋升答辩）。</p>
+          <ul class="path-steps">
+            <li><span class="step-k">初级 / 转岗 SRE 自测</span><a href="https://zyaochen.github.io/sre-review-drills/06-runtime-kernel-colocation/">DRILL-06 运行时与优雅下线</a> · <a href="https://zyaochen.github.io/sre-debugging-labs/08-go-goroutine-leak-mutex-starve/">DBG-08 锁饥饿</a> · <a href="https://zyaochen.github.io/sre-debugging-labs/09-http2-pool-hol-zombie/">DBG-09 HTTP/2 僵尸连接</a><span class="step-why">必考基本功：SLO/错误预算算术、Linux/TCP 排障、优雅启停与告警降噪。</span></li>
+            <li><span class="step-k">中级 / 高级 SRE 自测</span><a href="https://zyaochen.github.io/sre-review-drills/03-database-ha-online-migration/">DRILL-03 数据库高可用</a> · <a href="https://zyaochen.github.io/sre-review-drills/05-metastable-control-loops/">DRILL-05 重试亚稳态</a> · <a href="https://zyaochen.github.io/sre-review-drills/07-platform-iac-cold-start/">DRILL-07 IaC 与冷启动</a><span class="step-why">必考深水题：切主防脑裂、亚稳态降载、K8s 集群升级与多 AZ 容灾。</span></li>
+            <li><span class="step-k">资深 / Staff SRE 自测</span><a href="https://zyaochen.github.io/sre-review-drills/01-multi-region-cell-failover/">DRILL-01 多活与单元化</a> · <a href="https://zyaochen.github.io/sre-review-drills/10-ai-training-inference-agents/">DRILL-10 AI 集群与 Agent 熔断</a> · <a href="https://zyaochen.github.io/sre-review-drills/11-rubric-calibration-index/">DRILL-11 评分标尺</a><span class="step-why">考察跨层共因、信封背面定量估算、RTO/RPO 成本权衡与组织推进。</span></li>
+            <li><span class="step-k">通用四步答题骨架</span>先写<strong>量化目标</strong>（SLO/RTO）→ 画<strong>故障域与单点</strong> → 做<strong>信封背面复算</strong>（QPS/池容量/带宽）→ 给<strong>渐进发布与一键止损护栏</strong><span class="step-why">配套交互演练：<a href="https://zyaochen.github.io/sre-review-drills/playground/">50 题推演排练场</a> + <a href="https://zyaochen.github.io/sre-debugging-labs/playground/">18 案盲测抽案台</a>。</span></li>
+          </ul>
+        </div>
+
+        <details class="guide" id="glossary" style="margin:16px 0 0">
+          <summary>10 分钟 SRE 核心术语速查卡（12 个高频概念，新人先看这页再进正文）</summary>
+          <ul class="glossary-grid">
+            <li><b>SLI / SLO / SLA</b> · <a href="https://zyaochen.github.io/sre-runbook/02-slo-math/">SRE-02</a><span class="g-def">SLI 是实测好请求占比；SLO 是内部可靠性目标（如 99.9%）；SLA 是对外带赔付条款的商业合同（通常比 SLO 松）。</span></li>
+            <li><b>错误预算 &amp; 燃烧率（Burn Rate）</b> · <a href="https://zyaochen.github.io/sre-runbook/06-alerting-oncall/">SRE-06</a><span class="g-def">99.9% SLO 允许 0.1% 失败（30 天约 43.2 分钟）。燃烧率 14.4× 表示按当前错误速度 1 小时就烧掉 2% 预算，立刻 Page。</span></li>
+            <li><b>Toil（琐事）与 50% 上限</b> · <a href="https://zyaochen.github.io/sre-runbook/01-history/">SRE-01</a><span class="g-def">手工、重复、随流量线性增长且无持久工程价值的运维操作；超过团队 50% 时间就会挤垮自动化投入，陷入越忙越乱。</span></li>
+            <li><b>USE / RED 排障法</b> · <a href="https://zyaochen.github.io/sre-runbook/04-troubleshooting/">SRE-04</a><span class="g-def">查资源（CPU/内存/磁盘/网卡）看利用率、饱和度、错误（USE）；查服务接口看请求率、错误率、耗时分布（RED）。</span></li>
+            <li><b>RTO / RPO</b> · <a href="https://zyaochen.github.io/sre-runbook/11-dr-objectives/">SRE-11</a><span class="g-def">RTO 是允许中断多久（恢复时间目标）；RPO 是最多允许丢多久的数据（恢复点目标）。两者决定容灾架构与成本上限。</span></li>
+            <li><b>故障域与 Cell（单元化）</b> · <a href="https://zyaochen.github.io/sre-runbook/12-multi-active-cells/">SRE-12</a><span class="g-def">共享同一电源、交换机、控制面或配置推送的组件属于同一故障域；Cell 化把用户切成互不传染的独立小舱以封顶爆炸半径。</span></li>
+            <li><b>MTTD / MTTM / MTTR</b> · <a href="https://zyaochen.github.io/sre-runbook/07-incident-management/">SRE-07</a><span class="g-def">发现耗时、止损耗时与完全恢复耗时；故障分布高度右偏，适合看分位数改进流程，不适合拿均值当 KPI 考核个人。</span></li>
+            <li><b>亚稳态故障（Metastable Failure）</b> · <a href="https://zyaochen.github.io/sre-control/03-metastable-failures/">CTL-03</a><span class="g-def">短暂毛刺触发重试风暴或缓存雪崩后，即使原始故障已经消失，系统仍因自我维持的正反馈持续瘫痪，需深度降载才能脱困。</span></li>
+            <li><b>重试预算与 Deadline 透传</b> · <a href="https://zyaochen.github.io/sre-control/07-retry-budget-deadline/">CTL-07</a><span class="g-def">把重试总量封顶在总请求的 10% 以内，并把调用方剩余超时时间传给下游——已经过期的请求直接丢弃，绝不白干活。</span></li>
+            <li><b>PRR / LRR（就绪评审）</b> · <a href="https://zyaochen.github.io/sre-runbook/31-peak-event-lrr-warroom/">SRE-31</a><span class="g-def">PRR 用于新服务上线/移交 SRE 前的准入把关；LRR 用于大促/重大活动前的容量压测、限流演练与战时指挥就绪检查。</span></li>
+            <li><b>静态稳定性（Static Stability）</b> · <a href="https://zyaochen.github.io/sre-platform/19-cloud-provider-outage-evacuation/">PLT-19</a><span class="g-def">故障发生时依赖已预置的数据面继续运转，而不是指望在事故现场调用控制面去临时扩容、建机或推配置。</span></li>
+            <li><b>无责复盘（Blameless Postmortem）</b> · <a href="https://zyaochen.github.io/sre-runbook/08-postmortem/">SRE-08</a><span class="g-def">不是免责，而是为了拿到真实时间线，把“为什么系统允许一次普通失误击穿全网”转成有验收标准的工程护栏。</span></li>
+          </ul>
+        </details>
+      </div>
+    </div>
+  </section>
 
   <section id="sre">
     <div class="wrap">
@@ -297,7 +415,7 @@
           <li><span>复盘真实跨层大停机的逐分钟时间线、级联放大器与反事实护栏</span><span><a href="https://zyaochen.github.io/outage-anatomy/">世界级生产事故解剖录</a>（23 篇 · 22 起公开事故 + 12 类放大器总表）</span></li>
           <li><span>准备架构评审（ARB）、高级 SRE 面试或团队 60 分钟桌面故障演练</span><span><a href="https://zyaochen.github.io/sre-review-drills/">SRE 架构评审与故障推演</a>（11 篇 · 50 道开放推演题 + 三档评分标尺）</span></li>
           <li><span>用机器可复现证明暴露并发脑裂、重试亚稳态、HPA 振荡与仲裁边界</span><span><a href="https://zyaochen.github.io/reliability-verification/">可靠性形式化验证与故障仿真</a>（18 篇 · 10 套真跑 TLA+ / 11 个 DES 仿真）</span></li>
-          <li><span>深夜值班终端前训练 30 秒保全、假线索证伪与跨层定量取证肌肉记忆</span><span><a href="https://zyaochen.github.io/sre-debugging-labs/">生产故障现场取证与排障实录</a>（19 篇 · 18 案可复现终端取证快照 + 6 套可运行故障沙箱）</span></li>
+          <li><span>深夜值班终端前训练 30 秒保全、假线索证伪与跨层定量取证肌肉记忆</span><span><a href="https://zyaochen.github.io/sre-debugging-labs/">生产故障现场取证与排障实录</a>（19 篇 · 18 案可复现终端取证快照 + 可运行故障沙箱）</span></li>
         </ul>
       </details>
       <div class="grid">
@@ -409,6 +527,197 @@
       root.dataset.theme = dark ? "light" : "dark";
       try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
     });
+
+    (function () {
+      var tabBtns = document.querySelectorAll("[data-path]");
+      var panels = document.querySelectorAll("[data-panel]");
+      tabBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var target = btn.getAttribute("data-path");
+          tabBtns.forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle("active", active);
+            b.setAttribute("aria-selected", active ? "true" : "false");
+          });
+          panels.forEach(function (p) {
+            p.hidden = p.getAttribute("data-panel") !== target;
+          });
+        });
+      });
+
+      var qInput = document.getElementById("sre-q");
+      var clearBtn = document.getElementById("sre-clear");
+      var statusEl = document.getElementById("sre-status");
+      var listEl = document.getElementById("sre-results");
+      var kindBtns = document.querySelectorAll("[data-kind]");
+      var chips = document.querySelectorAll(".chip[data-q]");
+      var indexData = null;
+      var loading = false;
+      var currentKind = "all";
+      var showLimit = 25;
+
+      function esc(s) {
+        return String(s).replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+      }
+
+      function highlight(text, terms) {
+        var safe = esc(text);
+        terms.forEach(function (term) {
+          if (!term) return;
+          var re = new RegExp("(" + term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "ig");
+          safe = safe.replace(re, "<mark>$1</mark>");
+        });
+        return safe;
+      }
+
+      function ensureIndex(cb) {
+        if (indexData) { cb(); return; }
+        if (loading) return;
+        loading = true;
+        statusEl.textContent = "正在加载全站索引…";
+        fetch("assets/sre-search-index.json")
+          .then(function (r) { return r.json(); })
+          .then(function (data) {
+            indexData = data.map(function (it) {
+              var hText = (it.h || []).join(" ");
+              it._t = (it.t || "").toLowerCase();
+              it._id = (it.id || "").toLowerCase();
+              it._b = ((it.b || "") + " " + (it.r || "") + " " + (it.st || "")).toLowerCase();
+              it._h = hText.toLowerCase();
+              it._all = it._id + " " + it._t + " " + it._b + " " + it._h;
+              return it;
+            });
+            loading = false;
+            cb();
+          })
+          .catch(function () {
+            loading = false;
+            statusEl.textContent = "索引加载失败，请刷新重试。";
+          });
+      }
+
+      function render() {
+        var raw = qInput.value.trim();
+        clearBtn.hidden = !raw;
+        if (!raw && currentKind === "all") {
+          statusEl.textContent = "输入关键词或点上方热词，直达任意章节、小节、游乐场或故障沙箱。";
+          listEl.hidden = true;
+          listEl.innerHTML = "";
+          return;
+        }
+        ensureIndex(function () {
+          var terms = raw ? raw.toLowerCase().split(/\s+/).filter(Boolean) : [];
+          var hits = [];
+          for (var i = 0; i < indexData.length; i++) {
+            var it = indexData[i];
+            if (currentKind !== "all" && it.g !== currentKind) continue;
+            var ok = true;
+            var score = 0;
+            for (var j = 0; j < terms.length; j++) {
+              var tm = terms[j];
+              if (it._all.indexOf(tm) === -1) { ok = false; break; }
+              if (it._id === tm) score += 40;
+              else if (it._id.indexOf(tm) !== -1) score += 20;
+              if (it._t.indexOf(tm) !== -1) score += 15;
+              if (it._b.indexOf(tm) !== -1) score += 6;
+              if (it._h.indexOf(tm) !== -1) score += 4;
+            }
+            if (ok) hits.push({ item: it, score: score });
+          }
+          hits.sort(function (a, b) { return b.score - a.score; });
+          if (!hits.length) {
+            statusEl.textContent = "没有找到匹配项，试试更短的关键词或切换上方分类。";
+            listEl.hidden = true;
+            listEl.innerHTML = "";
+            return;
+          }
+          var shown = hits.slice(0, showLimit);
+          statusEl.textContent = "找到 " + hits.length + " 条结果" + (hits.length > shown.length ? "（当前展示前 " + shown.length + " 条）" : "") + "：";
+          listEl.hidden = false;
+          listEl.textContent = "";
+          shown.forEach(function (entry) {
+            var it = entry.item;
+            var li = document.createElement("li");
+            var top = document.createElement("div");
+            top.className = "sr-top";
+
+            var idSpan = document.createElement("span");
+            idSpan.className = "sr-id";
+            idSpan.innerHTML = highlight(it.id, terms);
+            top.appendChild(idSpan);
+
+            var link = document.createElement("a");
+            link.className = "sr-title";
+            link.href = it.u;
+            link.innerHTML = highlight(it.t, terms);
+            top.appendChild(link);
+
+            var bk = document.createElement("span");
+            bk.className = "sr-book";
+            bk.textContent = it.b + " · " + it.g;
+            top.appendChild(bk);
+            li.appendChild(top);
+
+            var matchedH = (it.h || []).filter(function (h) {
+              if (!terms.length) return true;
+              var lh = h.toLowerCase();
+              return terms.some(function (tm) { return lh.indexOf(tm) !== -1; });
+            }).slice(0, 3);
+            if (matchedH.length) {
+              var sub = document.createElement("div");
+              sub.className = "sr-sub";
+              sub.innerHTML = "小节：" + matchedH.map(function (h) { return highlight(h, terms); }).join(" · ");
+              li.appendChild(sub);
+            }
+            listEl.appendChild(li);
+          });
+          if (hits.length > shown.length) {
+            var moreLi = document.createElement("li");
+            moreLi.style.textAlign = "center";
+            var moreBtn = document.createElement("button");
+            moreBtn.className = "btn";
+            moreBtn.type = "button";
+            moreBtn.textContent = "展开剩余 " + (hits.length - shown.length) + " 条";
+            moreBtn.addEventListener("click", function () {
+              showLimit = hits.length;
+              render();
+            });
+            moreLi.appendChild(moreBtn);
+            listEl.appendChild(moreLi);
+          }
+        });
+      }
+
+      qInput.addEventListener("input", function () { showLimit = 25; render(); });
+      clearBtn.addEventListener("click", function () { qInput.value = ""; showLimit = 25; render(); qInput.focus(); });
+      kindBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          currentKind = btn.getAttribute("data-kind");
+          kindBtns.forEach(function (b) { b.classList.toggle("active", b === btn); });
+          showLimit = 25;
+          render();
+        });
+      });
+      chips.forEach(function (c) {
+        c.addEventListener("click", function () {
+          qInput.value = c.getAttribute("data-q");
+          showLimit = 25;
+          render();
+        });
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "/" && document.activeElement !== qInput && !/INPUT|TEXTAREA/.test((document.activeElement || {}).tagName || "")) {
+          e.preventDefault();
+          qInput.focus();
+        } else if (e.key === "Escape" && document.activeElement === qInput) {
+          qInput.value = "";
+          showLimit = 25;
+          render();
+        }
+      });
+    })();
   </script>
 </body>
 </html>

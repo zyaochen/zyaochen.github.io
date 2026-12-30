@@ -11,6 +11,8 @@ https://zyaochen.github.io/<repo>/<chapter>/), not to the Markdown on GitHub.
 """
 
 import difflib
+import json
+import re
 import sys
 from html import escape
 from pathlib import Path
@@ -933,6 +935,122 @@ def totals():
     return len(SERIES), book, nb
 
 
+SKIP_H2 = frozenset(
+    {
+        "核心结论",
+        "延伸阅读",
+        "已知局限与修订记录",
+        "参考文献",
+        "反模式与边界",
+        "反模式、边界与 Runbook",
+    }
+)
+CH_PREFIX_RE = re.compile(r"^第\s*\d+\s*章\s*[·・：:]\s*")
+
+
+def extract_h2(md_text, limit=10):
+    """Extract concise H2 headings from a Markdown chapter for client-side search."""
+    out = []
+    for line in md_text.splitlines():
+        if not line.startswith("## "):
+            continue
+        raw = line[3:].strip()
+        if raw in SKIP_H2 or raw.startswith("已知局限"):
+            continue
+        cleaned = CH_PREFIX_RE.sub("", raw)
+        if cleaned and cleaned not in out:
+            out.append(cleaned)
+        if len(out) >= limit:
+            break
+    return out
+
+
+def build_sre_search_index():
+    """Build deterministic cross-book search JSON covering all 17 SRE repos, playgrounds, labs."""
+    entries = []
+    for group_label, books in (("正传", SRE_BOOKS), ("编外", SRE_EXT_BOOKS)):
+        for s in books:
+            repo = s["repo"]
+            book_name = s["name"]
+            site = f"{SITE}/{repo}/"
+            book_dir = ROOT / repo / "book"
+            for md in sorted(book_dir.glob("[0-9]*.md")):
+                text = md.read_text(encoding="utf-8")
+                head = text.splitlines()[0].lstrip("# ").strip()
+                parts = head.split("｜")
+                if len(parts) != 3:
+                    continue
+                entries.append(
+                    {
+                        "k": "c",
+                        "g": group_label,
+                        "r": repo,
+                        "b": book_name,
+                        "id": parts[0].strip(),
+                        "st": parts[1].strip(),
+                        "t": parts[2].strip(),
+                        "u": f"{site}{md.stem}/",
+                        "h": extract_h2(text),
+                    }
+                )
+            btn4 = s.get("btn4")
+            if btn4 and "/playground/" in btn4[1]:
+                entries.append(
+                    {
+                        "k": "p",
+                        "g": "实验场",
+                        "r": repo,
+                        "b": book_name,
+                        "id": "PLAY",
+                        "st": "交互游乐场",
+                        "t": f"{book_name} · {btn4[0]}",
+                        "u": btn4[1],
+                        "h": [repo, "浏览器交互实验", "零后端游乐场"],
+                    }
+                )
+
+    labs_dir = ROOT / "sre-debugging-labs" / "labs"
+    if labs_dir.is_dir():
+        for lab in sorted(labs_dir.iterdir()):
+            readme = lab / "README.md"
+            if not (lab.is_dir() and readme.is_file() and (lab / "run.sh").is_file()):
+                continue
+            first = readme.read_text(encoding="utf-8").splitlines()[0].lstrip("# ").strip()
+            entries.append(
+                {
+                    "k": "s",
+                    "g": "故障沙箱",
+                    "r": "sre-debugging-labs",
+                    "b": "可运行故障沙箱",
+                    "id": f"LAB-{lab.name[:2]}",
+                    "st": "终端沙箱",
+                    "t": first,
+                    "u": f"{GH}/sre-debugging-labs/tree/main/labs/{lab.name}",
+                    "h": [lab.name, "可运行故障复现", "verify.sh"],
+                }
+            )
+
+    tpl_docs = ROOT / "sre-runbook" / "templates" / "docs"
+    if tpl_docs.is_dir():
+        for md in sorted(tpl_docs.glob("*.md")):
+            first = md.read_text(encoding="utf-8").splitlines()[0].lstrip("# ").strip()
+            entries.append(
+                {
+                    "k": "t",
+                    "g": "工程模板",
+                    "r": "sre-runbook",
+                    "b": "SRE 工程模板包",
+                    "id": "TPL",
+                    "st": "文档模板",
+                    "t": first,
+                    "u": f"{GH}/sre-runbook/blob/main/templates/docs/{md.name}",
+                    "h": [md.stem, "模板", "PRR", "SLO", "复盘", "演练"],
+                }
+            )
+
+    return json.dumps(entries, ensure_ascii=False, separators=(",", ":")) + "\n"
+
+
 def _render(tpl_name, ctx):
     html = (TOOLS / tpl_name).read_text(encoding="utf-8")
     for k, v in ctx.items():
@@ -987,26 +1105,28 @@ def main():
         ("llm.html", "llm.tpl.html"),
         ("lang.html", "lang.tpl.html"),
     ]
+    generated = [(name, _render(tpl_name, ctx)) for name, tpl_name in pages]
+    generated.append(("assets/sre-search-index.json", build_sre_search_index()))
     stale = []
-    for name, tpl_name in pages:
-        html = _render(tpl_name, ctx)
+    for name, content in generated:
         out = OUT / name
+        out.parent.mkdir(parents=True, exist_ok=True)
         if check:
             old = out.read_text(encoding="utf-8") if out.is_file() else ""
-            if old != html:
+            if old != content:
                 diff = difflib.unified_diff(
-                    old.splitlines(), html.splitlines(), name, "generated", lineterm="", n=0
+                    old.splitlines(), content.splitlines(), name, "generated", lineterm="", n=0
                 )
                 print("\n".join(line[:300] for line in diff))
                 stale.append(name)
         else:
-            out.write_text(html, encoding="utf-8")
+            out.write_text(content, encoding="utf-8")
     if check:
         if stale:
             sys.exit(f"{', '.join(stale)} stale: run python3 tools/build.py <dir> and commit")
-        print(f"{len(pages)} pages up to date: {book} chapters, {nb} notebooks")
+        print(f"{len(generated)} outputs up to date: {book} chapters, {nb} notebooks")
         return
-    print(f"{len(pages)} pages written: {book} chapters, {nb} notebooks")
+    print(f"{len(generated)} outputs written: {book} chapters, {nb} notebooks")
 
 
 if __name__ == "__main__":
