@@ -41,8 +41,8 @@
         <a class="btn primary" href="labs.html">打开全部 17 个 SRE 实验场</a>
         <a class="btn" href="#sre-search">跨 17 书搜索</a>
         <a class="btn" href="#paths">分角色阅读路线</a>
-        <a class="btn" href="#sre">12 本正传（298 篇）</a>
-        <a class="btn" href="#sre-ext">5 卷编外（95 篇）</a>
+        <a class="btn" href="https://github.com/zyaochen/sre-runbook/tree/main/templates">SRE 工程模板包</a>
+        <a class="btn" href="https://github.com/zyaochen/sre-debugging-labs/tree/main/labs">10 套故障沙箱</a>
       </div>
     </div>
   </header>
@@ -62,6 +62,7 @@
           <button class="filter-btn" type="button" data-kind="编外">5 卷编外</button>
           <button class="filter-btn" type="button" data-kind="实验场">交互游乐场</button>
           <button class="filter-btn" type="button" data-kind="故障沙箱">可运行沙箱</button>
+          <button class="filter-btn" type="button" data-kind="工程模板">工程模板</button>
         </div>
         <div class="search-chips">
           <span>常搜：</span>
@@ -187,7 +188,7 @@
         <h3><a href="https://github.com/zyaochen/sre-runbook">sre-runbook</a> <small>SRE-RunBook</small></h3>
         <p class="desc">以四步主线组织可靠性工作：先写下目标（SLO、RTO/RPO），再按统一口径和粒度量出现状，算出差距，并持续收回。全书覆盖地基（SLO 算术、故障域、排障、告警、事故与变更）、韧性（容灾、多活、切流、数据面与演练）、云原生（控制器、网格、IaC 与云故障）以及 AI 时代的运维工程与大规模组织演进，每篇附可直接照做的排障清单。</p>
         <ul class="tags"><li>地基</li><li>韧性</li><li>云原生</li><li>AI 时代</li><li>索引</li></ul>
-        <ul class="meta"><li><span>书稿</span><span>32 篇：30 篇正文 + 2 篇索引卷（清单总表与公开事故案例库、可靠性算术速查），另有总览</span></li><li><span>配图</span><span>339 张，从 spec 生成，SVG 提交在仓库里</span></li><li><span>来源</span><span>只用公开资料：书、论文、标准文档和各家公开的事故报告；算例可复算，示意数字已标明</span></li><li><span>复算脚本</span><span><code>tools/arith.py</code> 与 <code>calc/01–26, 29–32.py</code> 只用标准库，书里的算例由单测逐个断言</span></li></ul>
+        <ul class="meta"><li><span>书稿</span><span>32 篇：30 篇正文 + 2 篇索引卷（清单总表与公开事故案例库、可靠性算术速查），另有总览</span></li><li><span>配图</span><span>339 张，从 spec 生成，SVG 提交在仓库里</span></li><li><span>来源</span><span>只用公开资料：书、论文、标准文档和各家公开的事故报告；算例可复算，示意数字已标明</span></li><li><span>复算脚本</span><span><code>tools/arith.py</code> 与 <code>calc/01–26, 29–32.py</code> 只用标准库，书里的算例由单测逐个断言</span></li><li><span>工程模板</span><span><a href="https://github.com/zyaochen/sre-runbook/tree/main/templates">templates/</a>：5 份即用文档模板（PRR、SLO 政策、无责复盘、战情室/交接单、Game Day）+ 4 份最小配置样板（Prometheus 燃烧率、OTel 背压、K8s 优雅启停、Go 重试预算）</span></li></ul>
         <div class="btns">
           <a class="btn primary" href="https://zyaochen.github.io/sre-runbook/">在线阅读</a>
           <a class="btn" href="https://github.com/zyaochen/sre-runbook">GitHub</a>
@@ -495,7 +496,7 @@
         <h3><a href="https://github.com/zyaochen/sre-debugging-labs">sre-debugging-labs</a> <small>生产故障现场取证与排障实录</small></h3>
         <p class="desc">站在深夜值班终端前，以 18 起跨六大基础设施域（Linux 内核、网络边界、语言运行时、存储数据面、云原生控制面、AI/GPU 集群）的典型生产故障现场，训练「30 秒只读保全 → 1 分钟业务止血 → 5–15 分钟假设树证伪 2–3 条干扰假线索 → 跨层定量取证闭环」的一线排障肌肉记忆。</p>
         <ul class="tags"><li>Linux系统与内核</li><li>网络与边界</li><li>语言运行时</li><li>存储与数据面</li><li>云原生与平台控制面</li><li>AI基础设施与GPU</li><li>索引</li></ul>
-        <ul class="meta"><li><span>书稿</span><span>19 篇：18 篇六大故障域现场取证实战 + 1 篇症状反查总表与命令矩阵，另有总览（DBG-00）</span></li><li><span>配图</span><span>114 张，基于 <code>sketch-figure v0.2.0</code>（XML 文本碰撞检查 + <code>series_plot</code> 实跑波形）确定性生成</span></li><li><span>取证引擎</span><span><code>tools/forensics.py --verify-all</code>（纯标准库，18 个场景字节级可复现终端快照）+ <code>labs/</code> 6 套本地可运行故障沙箱（cgroups / conntrack / Go 锁饥饿 / HTTP/2 僵尸连接 / MySQL History List / K8s Webhook 自锁，<code>labs/verify_all.sh</code> 一键验证）</span></li><li><span>边界</span><span>全书 18 案为按真实生产机理脱敏合成的【示意】现场，不涉及具体企业线上数据，每篇自成独立排查闭环</span></li></ul>
+        <ul class="meta"><li><span>书稿</span><span>19 篇：18 篇六大故障域现场取证实战 + 1 篇症状反查总表与命令矩阵，另有总览（DBG-00）</span></li><li><span>配图</span><span>114 张，基于 <code>sketch-figure v0.2.0</code>（XML 文本碰撞检查 + <code>series_plot</code> 实跑波形）确定性生成</span></li><li><span>取证引擎</span><span><code>tools/forensics.py --verify-all</code>（纯标准库，18 个场景字节级可复现终端快照）+ <code>labs/</code> 10 套本地可运行故障沙箱（6 套零 Docker 本机直跑 + 4 套 Docker/kind，附 Codespaces Devcontainer，<code>labs/verify_all.sh</code> 一键验证）</span></li><li><span>边界</span><span>全书 18 案为按真实生产机理脱敏合成的【示意】现场，不涉及具体企业线上数据，每篇自成独立排查闭环</span></li></ul>
         <div class="btns">
           <a class="btn primary" href="https://zyaochen.github.io/sre-debugging-labs/">在线阅读</a>
           <a class="btn" href="https://github.com/zyaochen/sre-debugging-labs">GitHub</a>

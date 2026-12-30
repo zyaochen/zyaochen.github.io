@@ -187,6 +187,10 @@ SRE = {
             "复算脚本",
             "<code>tools/arith.py</code> 与 <code>calc/01–26, 29–32.py</code> 只用标准库，书里的算例由单测逐个断言",
         ),
+        (
+            "工程模板",
+            f'<a href="{GH}/sre-runbook/tree/main/templates">templates/</a>：5 份即用文档模板（PRR、SLO 政策、无责复盘、战情室/交接单、Game Day）+ 4 份最小配置样板（Prometheus 燃烧率、OTel 背压、K8s 优雅启停、Go 重试预算）',
+        ),
     ],
     "btn3": ("清单总表与案例库", f"{SITE}/sre-runbook/27-runbook-index/"),
     "btn4": ("交互游乐场（9 大实验）", f"{SITE}/sre-runbook/playground/"),
@@ -796,7 +800,7 @@ DEBUG_LABS = {
         ),
         (
             "取证引擎",
-            "<code>tools/forensics.py --verify-all</code>（纯标准库，18 个场景字节级可复现终端快照）+ <code>labs/</code> 6 套本地可运行故障沙箱（cgroups / conntrack / Go 锁饥饿 / HTTP/2 僵尸连接 / MySQL History List / K8s Webhook 自锁，<code>labs/verify_all.sh</code> 一键验证）",
+            "<code>tools/forensics.py --verify-all</code>（纯标准库，18 个场景字节级可复现终端快照）+ <code>labs/</code> 10 套本地可运行故障沙箱（6 套零 Docker 本机直跑 + 4 套 Docker/kind，附 Codespaces Devcontainer，<code>labs/verify_all.sh</code> 一键验证）",
         ),
         (
             "边界",
