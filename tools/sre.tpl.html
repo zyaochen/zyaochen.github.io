@@ -42,6 +42,7 @@
         <a class="btn" href="#sre-search">跨 17 书搜索</a>
         <a class="btn" href="#paths">分角色阅读路线</a>
         <a class="btn" href="https://github.com/zyaochen/sre-runbook/tree/main/templates">SRE 工程模板包</a>
+        <a class="btn" href="https://github.com/zyaochen/sre-runbook/tree/main/radar">SRE 前沿观测</a>
         <a class="btn" href="https://github.com/zyaochen/sre-debugging-labs/tree/main/labs">10 套故障沙箱</a>
       </div>
     </div>
@@ -63,6 +64,7 @@
           <button class="filter-btn" type="button" data-kind="实验场">交互游乐场</button>
           <button class="filter-btn" type="button" data-kind="故障沙箱">可运行沙箱</button>
           <button class="filter-btn" type="button" data-kind="工程模板">工程模板</button>
+          <button class="filter-btn" type="button" data-kind="前沿观测">前沿观测</button>
         </div>
         <div class="search-chips">
           <span>常搜：</span>
@@ -130,7 +132,7 @@
             <li><span class="step-k">物理设施与互连</span><a href="https://zyaochen.github.io/sre-facility/17-gpu-rack-power-density/">FAC-17 百 kW 机柜</a> · <a href="https://zyaochen.github.io/sre-facility/23-optical-transceivers-link-flap/">FAC-23 800G 光模块</a> · <a href="https://zyaochen.github.io/sre-network/19-rdma-rocev2-pfc/">NET-19 RoCEv2/PFC</a> · <a href="https://zyaochen.github.io/sre-network/20-gpu-fabric-sre/">NET-20 万卡网络</a><span class="step-why">搞清同步训练为什么一颗慢卡或单条链路抖动就能拖死全集群。</span></li>
             <li><span class="step-k">节点与池化调度</span><a href="https://zyaochen.github.io/sre-system/18-ai-node-architecture/">SYS-18 AI 节点解剖</a> · <a href="https://zyaochen.github.io/sre-system/20-gpu-cluster-sre/">SYS-20 万卡节点 SRE</a> · <a href="https://zyaochen.github.io/sre-ai-infra/01-gpu-pooling-fragmentation/">AI-01 算力池化</a><span class="step-why">NVLink/PCIe 拓扑、MIG/MPS 碎片算术与 Xid/ECC 自动隔离。</span></li>
             <li><span class="step-k">万卡训练与在线推理</span><a href="https://zyaochen.github.io/sre-ai-infra/05-distributed-training-fault-tolerance/">AI-05 训练容错</a> · <a href="https://zyaochen.github.io/sre-ai-infra/09-inference-queueing-kv-memory/">AI-09 推理 KV 动力学</a> · <a href="https://zyaochen.github.io/sre-ai-infra/28-moe-ep-routing-all2all/">AI-28 MoE EP</a> · <a href="https://zyaochen.github.io/sre-ai-infra/29-rl-posttrain-rollout-sre/">AI-29 RL Rollout</a><span class="step-why">ETTR 检查点算术、PD 分离、TTFT/TPOT 限流（<a href="https://zyaochen.github.io/sre-ai-infra/13-llm-slo-token-rate-limiting/">AI-13</a>）。</span></li>
-            <li><span class="step-k">AI 观测与真机排障</span><a href="https://zyaochen.github.io/sre-observability/18-gpu-rdma-hardware-telemetry/">OBS-18 万卡遥测</a> · <a href="https://zyaochen.github.io/sre-observability/19-llm-inference-agent-tracing/">OBS-19 推理链路</a> · <a href="https://zyaochen.github.io/sre-debugging-labs/16-nccl-straggler-pfc-pause/">DBG-16/17/18 三案取证</a><span class="step-why">直接操练 PFC 反压、KV Preemption 与单卡 ECC 静默 NaN 现场破案。</span></li>
+            <li><span class="step-k">AI 观测与真机排障</span><a href="https://zyaochen.github.io/sre-observability/18-gpu-rdma-hardware-telemetry/">OBS-18 万卡遥测</a> · <a href="https://zyaochen.github.io/sre-observability/19-llm-inference-agent-tracing/">OBS-19 推理链路</a> · <a href="https://zyaochen.github.io/sre-runbook/33-ai-change-governance-nondeterministic-rollout/">SRE-33 非确定性发布</a> · <a href="https://zyaochen.github.io/sre-debugging-labs/16-nccl-straggler-pfc-pause/">DBG-16/17/18 三案取证</a><span class="step-why">直接操练 PFC 反压、KV Preemption、单卡 ECC 静默 NaN 与 AI 灰度评测回滚。</span></li>
           </ul>
         </div>
 

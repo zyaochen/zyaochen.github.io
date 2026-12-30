@@ -175,7 +175,7 @@ SRE = {
     "unit": "篇",
     "wide": True,
     "desc": "以四步主线组织可靠性工作：先写下目标（SLO、RTO/RPO），再按统一口径和粒度量出现状，算出差距，并持续收回。全书覆盖地基（SLO 算术、故障域、排障、告警、事故与变更）、韧性（容灾、多活、切流、数据面与演练）、云原生（控制器、网格、IaC 与云故障）以及 AI 时代的运维工程与大规模组织演进，每篇附可直接照做的排障清单。",
-    "book": "{n} 篇：30 篇正文 + 2 篇索引卷（清单总表与公开事故案例库、可靠性算术速查），另有总览",
+    "book": "{n} 篇：31 篇正文 + 2 篇索引卷（清单总表与公开事故案例库、可靠性算术速查），另有总览",
     "code": None,
     "meta": [
         ("配图", "{figs} 张，从 spec 生成，SVG 提交在仓库里"),
@@ -185,11 +185,15 @@ SRE = {
         ),
         (
             "复算脚本",
-            "<code>tools/arith.py</code> 与 <code>calc/01–26, 29–32.py</code> 只用标准库，书里的算例由单测逐个断言",
+            "<code>tools/arith.py</code> 与 <code>calc/01–26, 29–33.py</code> 只用标准库，书里的算例由单测逐个断言",
         ),
         (
             "工程模板",
             f'<a href="{GH}/sre-runbook/tree/main/templates">templates/</a>：5 份即用文档模板（PRR、SLO 政策、无责复盘、战情室/交接单、Game Day）+ 4 份最小配置样板（Prometheus 燃烧率、OTel 背压、K8s 优雅启停、Go 重试预算）',
+        ),
+        (
+            "前沿观测",
+            f'<a href="{GH}/sre-runbook/tree/main/radar">radar/</a>：轻量追踪 AI 时代 SRE 基准水位、Google SRE 第二版、DORA 实证与 USENIX SREcon 一线实践，成熟后按三条毕业门槛并入正传',
         ),
     ],
     "btn3": ("清单总表与案例库", f"{SITE}/sre-runbook/27-runbook-index/"),
@@ -1049,6 +1053,28 @@ def build_sre_search_index():
                     "t": first,
                     "u": f"{GH}/sre-runbook/blob/main/templates/docs/{md.name}",
                     "h": [md.stem, "模板", "PRR", "SLO", "复盘", "演练"],
+                }
+            )
+
+    radar_dir = ROOT / "sre-runbook" / "radar"
+    if radar_dir.is_dir():
+        for md in sorted(radar_dir.glob("20[0-9][0-9]-*.md")):
+            text = md.read_text(encoding="utf-8")
+            first = text.splitlines()[0].lstrip("# ").strip()
+            parts = first.split("｜", 1)
+            rid = parts[0].strip() if len(parts) == 2 else "RADAR"
+            rtitle = parts[1].strip() if len(parts) == 2 else first
+            entries.append(
+                {
+                    "k": "r",
+                    "g": "前沿观测",
+                    "r": "sre-runbook",
+                    "b": "SRE 前沿观测站",
+                    "id": rid,
+                    "st": "前沿追踪",
+                    "t": rtitle,
+                    "u": f"{GH}/sre-runbook/blob/main/radar/{md.name}",
+                    "h": extract_h2(text, limit=6),
                 }
             )
 
