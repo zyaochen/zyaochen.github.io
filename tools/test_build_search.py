@@ -9,15 +9,13 @@ ROOT = Path(__file__).resolve().parent.parent
 
 class SreSearchIndexTest(unittest.TestCase):
     def test_extract_h2_strips_chapter_prefix_and_skips_boilerplate(self):
-        sample = "\n".join(
-            [
-                "# SRE-02｜地基｜可靠性从写下目标开始",
-                "## 核心结论",
-                "## 第 1 章 · SLI 口径怎么选",
-                "## 第 2 章 · 多窗口燃烧率算术",
-                "## 反模式与边界",
-                "## 参考文献",
-            ]
+        sample = (
+            "# SRE-02｜地基｜可靠性从写下目标开始\n"
+            "## 核心结论\n"
+            "## 第 1 章 · SLI 口径怎么选\n"
+            "## 第 2 章 · 多窗口燃烧率算术\n"
+            "## 反模式与边界\n"
+            "## 参考文献\n"
         )
         self.assertEqual(
             build.extract_h2(sample),
