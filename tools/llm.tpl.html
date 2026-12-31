@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>LLM 与推理引擎系列 · zyaochen</title>
-  <meta name="description" content="八套 LLM 与推理引擎书稿：LLM 长文、从零掌握大模型，以及从 0 开始 vLLM / SGLang / llama.cpp / GPU 优化 / 后训练与 RL 系统 / Agent 运行时，配可在 CPU 上运行的模拟器、单元测试与 Colab notebook。" />
+  <meta name="description" content="八套 LLM 与推理引擎书稿：LLM 长文、从零掌握大模型，以及从 0 开始 vLLM / SGLang / llama.cpp / GPU 优化 / 后训练与 RL 系统 / Agent 运行时，配跨八书实时全文检索、单一权威源分工与可在 CPU 上运行的模拟器、单元测试与 Colab notebook。" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <script>
     try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
@@ -44,12 +44,75 @@
         从原理长文讲到能跑的代码：<code>llm-atlas</code> 梳理原理、取舍与数字出处；<code>zero-to-llm</code> 用四笔账串起数学到交付；六套「从 0 开始」覆盖 vLLM / SGLang / llama.cpp / GPU 优化 / 后训练与 RL / Agent 运行时，每章配 CPU 模拟器与 Colab。
       </p>
       <div class="btns">
-        <a class="btn primary" href="#books">全部 {{SERIES_TOTAL}} 套书稿</a>
+        <a class="btn primary" href="#llm-search">跨 {{SERIES_TOTAL}} 书实时搜索</a>
+        <a class="btn" href="#authority">八仓分工与选书路线</a>
+        <a class="btn" href="#books">全部 {{SERIES_TOTAL}} 套书稿</a>
         <a class="btn" href="#colab">CPU Colab 快速入口</a>
-        <a class="btn" href="index.html">返回主页</a>
       </div>
     </div>
   </header>
+
+  <section class="sre-hub" id="llm-search">
+    <div class="wrap">
+      <div class="card search-box">
+        <div class="search-row">
+          <input id="llm-q" class="search-input" type="search" autocomplete="off"
+                 placeholder="跨全部 {{SERIES_TOTAL}} 套书 / {{LLM_BOOK_TOTAL}} 章 / 小节实时检索（空格多词 AND，按 / 聚焦）…"
+                 aria-label="跨 8 套 LLM 电子书搜索" />
+          <button id="llm-clear" class="btn" type="button" hidden>清空</button>
+        </div>
+        <div class="filter-bar" style="margin:0" role="group" aria-label="按书系分组筛选搜索结果">
+          <button class="filter-btn active" type="button" data-kind="all">全部（{{LLM_BOOK_TOTAL}}）</button>
+          <button class="filter-btn" type="button" data-kind="总纲长文">总纲长文</button>
+          <button class="filter-btn" type="button" data-kind="四笔账入门">四笔账入门</button>
+          <button class="filter-btn" type="button" data-kind="推理引擎">推理引擎（vLLM/SGLang/llama.cpp）</button>
+          <button class="filter-btn" type="button" data-kind="GPU与训练">GPU 与训练</button>
+          <button class="filter-btn" type="button" data-kind="后训练与Agent">后训练与 Agent</button>
+        </div>
+        <div class="search-chips">
+          <span>常搜：</span>
+          <button class="chip" type="button" data-q="KV Cache">KV Cache</button>
+          <button class="chip" type="button" data-q="PagedAttention">PagedAttention</button>
+          <button class="chip" type="button" data-q="RadixAttention">RadixAttention</button>
+          <button class="chip" type="button" data-q="PD 分离">PD 分离</button>
+          <button class="chip" type="button" data-q="MoE">MoE</button>
+          <button class="chip" type="button" data-q="FP8 量化">FP8 / 量化</button>
+          <button class="chip" type="button" data-q="GRPO">GRPO / RL</button>
+          <button class="chip" type="button" data-q="Agent 上下文">Agent 上下文</button>
+          <button class="chip" type="button" data-q="GEMM">GEMM / TPU</button>
+        </div>
+        <div id="llm-status" class="search-status">输入关键词或点上方热词，直达任意章节、小节或对应 CPU Colab。</div>
+        <ul id="llm-results" class="search-results" hidden></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sre-hub" id="authority">
+    <div class="wrap">
+      <div class="two">
+        <div class="card">
+          <h3>八仓单一权威源分工（不重复堆叠）</h3>
+          <p>同一主题在八个仓库里只有一个<strong>主讲权威源</strong>，其余仓库只做接口衔接与一句话指向：</p>
+          <ul class="meta">
+            <li><span>原理方法论总纲</span><span><a href="https://zyaochen.github.io/llm-atlas/">llm-atlas</a>（概念、演进、架构取舍、确定性/对齐基础与必读论文）</span></li>
+            <li><span>四笔账全局串联</span><span><a href="https://zyaochen.github.io/zero-to-llm/">zero-to-llm</a>（从矩阵乘到交付，用效果/显存/时延/成本一竿子算通）</span></li>
+            <li><span>线上服务引擎深水</span><span><a href="https://zyaochen.github.io/zero-to-vllm/">zero-to-vllm</a> · <a href="https://zyaochen.github.io/zero-to-sglang/">zero-to-sglang</a> · <a href="https://zyaochen.github.io/zero-to-llama/">zero-to-llama</a>（引擎源码机制、调度、前缀缓存、PD 分离与端侧量化）</span></li>
+            <li><span>硬件内核与训练并行</span><span><a href="https://zyaochen.github.io/zero-to-gpu/">zero-to-gpu</a>（SM/GEMM/Tensor Core/NVLink/RDMA/TPU 互连与分布式训练时间账）</span></li>
+            <li><span>后训练与长运行 Agent</span><span><a href="https://zyaochen.github.io/zero-to-rl/">zero-to-rl</a>（SFT/DPO/GRPO 异构集群） · <a href="https://zyaochen.github.io/zero-to-agent/">zero-to-agent</a>（上下文预算、MCP、沙箱与 Eval）</span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>按目标选起点（四条常用路线）</h3>
+          <ul class="meta">
+            <li><span>系统建立大模型全局直觉</span><span>先读 <a href="https://zyaochen.github.io/zero-to-llm/">zero-to-llm</a>，遇到深专题查 <a href="https://zyaochen.github.io/llm-atlas/">llm-atlas</a> 对应长文</span></li>
+            <li><span>线上推理降本增效 / 压测排障</span><span>主看 <a href="https://zyaochen.github.io/zero-to-vllm/">zero-to-vllm</a> 与 <a href="https://zyaochen.github.io/zero-to-sglang/">zero-to-sglang</a>，端侧部署看 <a href="https://zyaochen.github.io/zero-to-llama/">zero-to-llama</a></span></li>
+            <li><span>算子优化 / 多机训练 MFU 压榨</span><span>主看 <a href="https://zyaochen.github.io/zero-to-gpu/">zero-to-gpu</a>，多卡容灾与机房底座配合 <a href="sre.html#paths">SRE AI Infra 专线</a></span></li>
+            <li><span>做 RL 对齐与生产级 Agent</span><span>训练侧进 <a href="https://zyaochen.github.io/zero-to-rl/">zero-to-rl</a>，运行时与工具治理进 <a href="https://zyaochen.github.io/zero-to-agent/">zero-to-agent</a></span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <section id="books">
     <div class="wrap">
@@ -131,6 +194,187 @@ python3 01-matmul/ex07.py      <span class="c"># 只用标准库</span></pre>
           });
         });
         wrap.appendChild(btn);
+      });
+
+      var qInput = document.getElementById("llm-q");
+      var clearBtn = document.getElementById("llm-clear");
+      var statusEl = document.getElementById("llm-status");
+      var listEl = document.getElementById("llm-results");
+      var kindBtns = document.querySelectorAll("#llm-search [data-kind]");
+      var chips = document.querySelectorAll("#llm-search .chip[data-q]");
+      var indexData = null;
+      var loading = false;
+      var currentKind = "all";
+      var showLimit = 25;
+
+      function esc(s) {
+        return String(s).replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+      }
+
+      function highlight(text, terms) {
+        var safe = esc(text);
+        terms.forEach(function (term) {
+          if (!term) return;
+          var re = new RegExp("(" + term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "ig");
+          safe = safe.replace(re, "<mark>$1</mark>");
+        });
+        return safe;
+      }
+
+      function ensureIndex(cb) {
+        if (indexData) { cb(); return; }
+        if (loading) return;
+        loading = true;
+        statusEl.textContent = "正在加载 LLM 全站索引…";
+        fetch("assets/llm-search-index.json")
+          .then(function (r) { return r.json(); })
+          .then(function (data) {
+            indexData = data.map(function (it) {
+              var hText = (it.h || []).join(" ");
+              it._t = (it.t || "").toLowerCase();
+              it._id = (it.id || "").toLowerCase();
+              it._b = ((it.b || "") + " " + (it.r || "") + " " + (it.st || "")).toLowerCase();
+              it._h = hText.toLowerCase();
+              it._all = it._id + " " + it._t + " " + it._b + " " + it._h;
+              return it;
+            });
+            loading = false;
+            cb();
+          })
+          .catch(function () {
+            loading = false;
+            statusEl.textContent = "索引加载失败，请刷新重试。";
+          });
+      }
+
+      function render() {
+        var raw = qInput.value.trim();
+        clearBtn.hidden = !raw;
+        if (!raw && currentKind === "all") {
+          statusEl.textContent = "输入关键词或点上方热词，直达任意章节、小节或对应 CPU Colab。";
+          listEl.hidden = true;
+          listEl.innerHTML = "";
+          return;
+        }
+        ensureIndex(function () {
+          var terms = raw ? raw.toLowerCase().split(/\s+/).filter(Boolean) : [];
+          var hits = [];
+          for (var i = 0; i < indexData.length; i++) {
+            var it = indexData[i];
+            if (currentKind !== "all" && it.g !== currentKind) continue;
+            var ok = true;
+            var score = 0;
+            for (var j = 0; j < terms.length; j++) {
+              var tm = terms[j];
+              if (it._all.indexOf(tm) === -1) { ok = false; break; }
+              if (it._id === tm) score += 40;
+              else if (it._id.indexOf(tm) !== -1) score += 20;
+              if (it._t.indexOf(tm) !== -1) score += 15;
+              if (it._b.indexOf(tm) !== -1) score += 6;
+              if (it._h.indexOf(tm) !== -1) score += 4;
+            }
+            if (ok) hits.push({ item: it, score: score });
+          }
+          hits.sort(function (a, b) { return b.score - a.score; });
+          if (!hits.length) {
+            statusEl.textContent = "没有找到匹配项，试试更短的关键词或切换上方分类。";
+            listEl.hidden = true;
+            listEl.innerHTML = "";
+            return;
+          }
+          var shown = hits.slice(0, showLimit);
+          statusEl.textContent = "找到 " + hits.length + " 条结果" + (hits.length > shown.length ? "（当前展示前 " + shown.length + " 条）" : "") + "：";
+          listEl.hidden = false;
+          listEl.textContent = "";
+          shown.forEach(function (entry) {
+            var it = entry.item;
+            var li = document.createElement("li");
+            var top = document.createElement("div");
+            top.className = "sr-top";
+
+            var idSpan = document.createElement("span");
+            idSpan.className = "sr-id";
+            idSpan.innerHTML = highlight(it.id, terms);
+            top.appendChild(idSpan);
+
+            var link = document.createElement("a");
+            link.className = "sr-title";
+            link.href = it.u;
+            link.innerHTML = highlight(it.t, terms);
+            top.appendChild(link);
+
+            if (it.c) {
+              var colab = document.createElement("a");
+              colab.className = "colab";
+              colab.href = it.c;
+              colab.textContent = "Colab";
+              top.appendChild(colab);
+            }
+
+            var bk = document.createElement("span");
+            bk.className = "sr-book";
+            bk.textContent = it.b + " · " + it.g;
+            top.appendChild(bk);
+            li.appendChild(top);
+
+            var matchedH = (it.h || []).filter(function (h) {
+              if (!terms.length) return true;
+              var lh = h.toLowerCase();
+              return terms.some(function (tm) { return lh.indexOf(tm) !== -1; });
+            }).slice(0, 3);
+            if (matchedH.length) {
+              var sub = document.createElement("div");
+              sub.className = "sr-sub";
+              sub.innerHTML = "小节：" + matchedH.map(function (h) { return highlight(h, terms); }).join(" · ");
+              li.appendChild(sub);
+            }
+            listEl.appendChild(li);
+          });
+          if (hits.length > shown.length) {
+            var moreLi = document.createElement("li");
+            moreLi.style.textAlign = "center";
+            var moreBtn = document.createElement("button");
+            moreBtn.className = "btn";
+            moreBtn.type = "button";
+            moreBtn.textContent = "展开剩余 " + (hits.length - shown.length) + " 条";
+            moreBtn.addEventListener("click", function () {
+              showLimit = hits.length;
+              render();
+            });
+            moreLi.appendChild(moreBtn);
+            listEl.appendChild(moreLi);
+          }
+        });
+      }
+
+      qInput.addEventListener("input", function () { showLimit = 25; render(); });
+      clearBtn.addEventListener("click", function () { qInput.value = ""; showLimit = 25; render(); qInput.focus(); });
+      kindBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          currentKind = btn.getAttribute("data-kind");
+          kindBtns.forEach(function (b) { b.classList.toggle("active", b === btn); });
+          showLimit = 25;
+          render();
+        });
+      });
+      chips.forEach(function (c) {
+        c.addEventListener("click", function () {
+          qInput.value = c.getAttribute("data-q");
+          showLimit = 25;
+          render();
+        });
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "/" && document.activeElement !== qInput && !/INPUT|TEXTAREA/.test((document.activeElement || {}).tagName || "")) {
+          e.preventDefault();
+          qInput.focus();
+        } else if (e.key === "Escape" && document.activeElement === qInput) {
+          qInput.value = "";
+          showLimit = 25;
+          render();
+        }
       });
     })();
   </script>

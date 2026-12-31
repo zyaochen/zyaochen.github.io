@@ -112,7 +112,7 @@ SERIES = [
             ("版本基线", "CUDA 13.4 Update 2，PyTorch 2.15.0，NCCL 2.32.3"),
             (
                 "运行环境",
-                "<code>sim_*.py</code> 只需 Python ≥ 3.10 标准库（CPU 可跑完 34 章）；<code>*.cu</code> 和 <code>gpu_*.py</code> 要 GPU",
+                "<code>sim_*.py</code> 只需 Python ≥ 3.10 标准库（CPU 可跑完全部章节）；<code>*.cu</code> 和 <code>gpu_*.py</code> 要 GPU",
             ),
         ],
     },
@@ -1081,6 +1081,51 @@ def build_sre_search_index():
     return json.dumps(entries, ensure_ascii=False, separators=(",", ":")) + "\n"
 
 
+LLM_GROUP_BY_REPO = {
+    "llm-atlas": "总纲长文",
+    "zero-to-llm": "四笔账入门",
+    "zero-to-vllm": "推理引擎",
+    "zero-to-sglang": "推理引擎",
+    "zero-to-llama": "推理引擎",
+    "zero-to-gpu": "GPU与训练",
+    "zero-to-rl": "后训练与Agent",
+    "zero-to-agent": "后训练与Agent",
+}
+
+
+def build_llm_search_index():
+    """Build deterministic cross-book search JSON covering all 8 LLM repos and Colabs."""
+    entries = []
+    for s in SERIES:
+        repo = s["repo"]
+        book_name = s["name"]
+        group_label = LLM_GROUP_BY_REPO[repo]
+        site = f"{SITE}/{repo}/"
+        book_dir = ROOT / repo / "book"
+        notebooks = {p.stem for p in (ROOT / repo / "colab").glob("*.ipynb")}
+        for md in sorted(book_dir.glob("[0-9]*.md")):
+            text = md.read_text(encoding="utf-8")
+            head = text.splitlines()[0].lstrip("# ").strip()
+            parts = head.split("｜")
+            if len(parts) != 3:
+                continue
+            item = {
+                "k": "c",
+                "g": group_label,
+                "r": repo,
+                "b": book_name,
+                "id": parts[0].strip(),
+                "st": parts[1].strip(),
+                "t": parts[2].strip(),
+                "u": f"{site}{md.stem}/",
+                "h": extract_h2(text),
+            }
+            if md.stem in notebooks:
+                item["c"] = f"{COLAB}/{repo}/blob/main/colab/{md.stem}.ipynb"
+            entries.append(item)
+    return json.dumps(entries, ensure_ascii=False, separators=(",", ":")) + "\n"
+
+
 def _render(tpl_name, ctx):
     html = (TOOLS / tpl_name).read_text(encoding="utf-8")
     for k, v in ctx.items():
@@ -1137,6 +1182,7 @@ def main():
     ]
     generated = [(name, _render(tpl_name, ctx)) for name, tpl_name in pages]
     generated.append(("assets/sre-search-index.json", build_sre_search_index()))
+    generated.append(("assets/llm-search-index.json", build_llm_search_index()))
     stale = []
     for name, content in generated:
         out = OUT / name
