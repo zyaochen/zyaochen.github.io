@@ -35,5 +35,22 @@ class SreSearchIndexTest(unittest.TestCase):
             self.assertTrue(item["u"].startswith("https://"))
 
 
+class LlmSearchIndexTest(unittest.TestCase):
+    def test_committed_llm_search_index_covers_all_8_repos(self):
+        idx_path = ROOT / "assets" / "llm-search-index.json"
+        self.assertTrue(idx_path.is_file(), "assets/llm-search-index.json missing")
+        data = json.loads(idx_path.read_text(encoding="utf-8"))
+        self.assertGreater(len(data), 250)
+        repos = {item["r"] for item in data}
+        expected_repos = {s["repo"] for s in build.SERIES}
+        self.assertEqual(repos, expected_repos)
+        for item in data:
+            for key in ("k", "g", "r", "b", "id", "t", "u", "h"):
+                self.assertIn(key, item)
+            self.assertTrue(item["u"].startswith("https://"))
+            if "c" in item:
+                self.assertTrue(item["c"].startswith("https://colab.research.google.com/"))
+
+
 if __name__ == "__main__":
     unittest.main()
