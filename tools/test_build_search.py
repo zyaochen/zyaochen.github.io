@@ -52,5 +52,22 @@ class LlmSearchIndexTest(unittest.TestCase):
                 self.assertTrue(item["c"].startswith("https://colab.research.google.com/"))
 
 
+class LangSearchIndexTest(unittest.TestCase):
+    def test_committed_lang_search_index_covers_all_9_repos(self):
+        idx_path = ROOT / "assets" / "lang-search-index.json"
+        self.assertTrue(idx_path.is_file(), "assets/lang-search-index.json missing")
+        data = json.loads(idx_path.read_text(encoding="utf-8"))
+        self.assertGreater(len(data), 200)
+        repos = {item["r"] for item in data}
+        expected_repos = {s["repo"] for s in build.LANG_BOOKS} | {build.NGINX["repo"]}
+        self.assertEqual(repos, expected_repos)
+        nginx_urls = [item["u"] for item in data if item["r"] == build.NGINX["repo"]]
+        self.assertGreater(len(nginx_urls), 25)
+        for item in data:
+            for key in ("k", "g", "r", "b", "id", "t", "u", "h"):
+                self.assertIn(key, item)
+            self.assertTrue(item["u"].startswith("https://"))
+
+
 if __name__ == "__main__":
     unittest.main()
