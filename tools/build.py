@@ -570,7 +570,7 @@ GO_SCROLL = {
     "name": "Go 源码长卷",
     "unit": "篇",
     "wide": True,
-    "desc": "从 .go 文件一路讲到工具链：编译前端 SSA、调用约定、逃逸、slice/String/Map、interface/defer/for-range/闭包、GMP 调度、抢占、channel、Mutex、timer、分配器、写屏障、Green Tea 与栈、runtime metrics/pprof/trace、go modules 与 race/fuzz/synctest。每篇以『机制 → 源码 → 演进』三步对齐 Go 1.26.1 一手源码与 release note，配齐 78 起工程界公开事故、22 个可复算脚本与 198 张手绘 SVG。",
+    "desc": "从 .go 文件一路讲到工具链：编译前端 SSA、调用约定、逃逸、slice/String/Map、interface/defer/for-range/闭包、GMP 调度、抢占、channel、Mutex、timer、分配器、写屏障、Green Tea 与栈、runtime metrics/pprof/trace、go modules 与 race/fuzz/synctest。每篇以『机制 → 源码 → 演进』三步对齐 Go 1.26.1 一手源码与 release note，配齐 78 起工程界公开事故、6 条单命令探针与 199 张手绘 SVG。",
     "book": "{n} 篇：22 大机制域（每篇 9 张手绘图、3+ 起公开事故、16+ 一手引用）+ 1 篇 GS-00 索引与阅读路径",
     "code": None,
     "meta": [
@@ -598,8 +598,8 @@ RUST_SCROLL = {
     "name": "Rust 源码长卷",
     "unit": "篇",
     "wide": True,
-    "desc": "从 .rs 源文件一路讲到 MIR、借用检查与编译后机器码：所有权与 NLL、生命周期与 variance、Drop 与展开、Edition 2015–2024、Vec/String/slice、HashMap/hashbrown、trait 一致性与单态化、闭包与迭代器、async/await/Pin/Executor、Send/Sync/Mutex/channel、原子内存序、Cell/RefCell/UnsafeCell、TLS、GlobalAlloc、Box/Rc/Arc/Cow、裸指针与布局、MIR/Polonius、Cargo/MVS 与宏。每篇以『机制 → 源码 → 演进』三步对齐 Rust 1.91.1 一手源码与 RFC，配齐 68 起公开事故、22 份复算脚本与 199 张手绘 SVG。",
-    "book": "{n} 篇：22 大机制域（每篇 9 张手绘图、3+ 起公开事故、26+ 一手引用）+ 1 篇 RS-00 总览与问题速查",
+    "desc": "从 .rs 源文件一路讲到 MIR、借用检查、编译后机器码与线上排障：所有权与 NLL、生命周期与 variance、Drop 与展开、Edition 2015–2024、Vec/String/slice、HashMap/hashbrown、trait 一致性与单态化、闭包与迭代器、async/await/Pin/Executor、Send/Sync/Mutex/channel、原子内存序、Cell/RefCell/UnsafeCell、TLS、GlobalAlloc、Box/Rc/Arc/Cow、裸指针与布局、MIR/Polonius、Cargo/MVS、宏，以及 Miri（Stacked/Tree Borrows）、LLVM Sanitizer 与火焰图/崩溃诊断。每篇以『机制 → 源码 → 演进』三步对齐 Rust 1.91.1 一手源码与 RFC，配齐 71 起公开事故、6 条单命令探针与 208 张手绘 SVG。",
+    "book": "{n} 篇：23 大机制域（每篇 9 张手绘图、3+ 起公开事故、26+ 一手引用）+ 1 篇 RS-00 总览与问题速查",
     "code": None,
     "meta": [
         (
@@ -626,7 +626,7 @@ PYTHON_SCROLL = {
     "name": "Python 源码长卷",
     "unit": "篇",
     "wide": True,
-    "desc": "从 .py 源文件一路讲到 PEG 解析、字节码虚拟机与无 GIL 运行时：PyObject 与描述符、int/str/bytes、list/Timsort、紧凑 dict 与 frozendict、PEG/AST/marshal、零开销栈帧与 Tail-Call、PEP 659 特化与 Copy-and-Patch JIT、Vectorcall、生成器与 itertools、asyncio 事件循环、ContextVar/HAMT、元类/ABC/PEP 649、GIL/PEP 703 无 GIL/子解释器、BRC/QSBR/临界区、fork 死锁、永生对象、循环 GC、pymalloc/mimalloc、PEP 810 lazy import、C API/abi3t/PyO3、Wheel/uv 与 PEP 669/Tachyon。每篇以『机制 → 源码 → 演进』三步对齐 CPython 3.15.3 一手源码，配齐 66 起公开事故、22 份复算脚本与 199 张手绘 SVG。",
+    "desc": "从 .py 源文件一路讲到 PEG 解析、字节码虚拟机与无 GIL 运行时：PyObject 与描述符、int/str/bytes、list/Timsort、紧凑 dict 与 frozendict、PEG/AST/marshal、零开销栈帧与 Tail-Call、PEP 659 特化与 Copy-and-Patch JIT、Vectorcall、生成器与 itertools、asyncio 事件循环、ContextVar/HAMT、元类/ABC/PEP 649、GIL/PEP 703 无 GIL/子解释器、BRC/QSBR/临界区、fork 死锁、永生对象、循环 GC、pymalloc/mimalloc、PEP 810 lazy import、C API/abi3t/PyO3、Wheel/uv 与 PEP 669/Tachyon。每篇以『机制 → 源码 → 演进』三步对齐 CPython 3.15.3 一手源码，配齐 66 起公开事故、6 条单命令探针与 199 张手绘 SVG。",
     "book": "{n} 篇：22 大机制域（每篇 9 张手绘图、3 起公开事故、28+ 一手引用）+ 1 篇 PY-00 总览与问题速查",
     "code": None,
     "meta": [
@@ -654,7 +654,7 @@ ERLANG_SCROLL = {
     "name": "Erlang 源码长卷",
     "unit": "篇",
     "wide": True,
-    "desc": "从 .erl 源文件一路讲到 BEAM 虚拟机、ERTS 调度器与 OTP 容错体系：Eterm 标记指针与字面量池、二进制与 refc 二进制泄漏、进程/PCB/邮箱、选择性接收与匹配优化、抢占式 Reduction 调度器与 Dirty Schedulers、工作窃取与亲和性、每进程分代私有 GC、ETS 并发哈希/有序表、原子表与代码热加载、NIF/Port 与调度器阻塞、BeamAsm 原生 JIT、BEAM 寄存器与外部项编码、分布式 Erlang 与全连接网状瓶颈、全局注册/pg、Supervisor 重启风暴、gen_server/gen_statem、Mnesia 脑裂、logger 与系统剖析。每篇以『机制 → 源码 → 演进』三步对齐 Erlang/OTP 29.2 一手源码，配齐 66 起公开事故、22 份复算脚本与 199 张手绘 SVG。",
+    "desc": "从 .erl 源文件一路讲到 BEAM 虚拟机、ERTS 调度器与 OTP 容错体系：Eterm 标记指针与字面量池、二进制与 refc 二进制泄漏、进程/PCB/邮箱、选择性接收与匹配优化、抢占式 Reduction 调度器与 Dirty Schedulers、工作窃取与亲和性、每进程分代私有 GC、ETS 并发哈希/有序表、原子表与代码热加载、NIF/Port 与调度器阻塞、BeamAsm 原生 JIT、BEAM 寄存器与外部项编码、分布式 Erlang 与全连接网状瓶颈、全局注册/pg、Supervisor 重启风暴、gen_server/gen_statem、Mnesia 脑裂、logger 与系统剖析。每篇以『机制 → 源码 → 演进』三步对齐 Erlang/OTP 29.2 一手源码，配齐 66 起公开事故、6 条单命令探针与 199 张手绘 SVG。",
     "book": "{n} 篇：22 大机制域（每篇 9 张手绘图、3 起公开事故、28+ 一手引用）+ 1 篇 ERL-00 总览与问题速查",
     "code": None,
     "meta": [
@@ -682,7 +682,7 @@ JAVA_SCROLL = {
     "name": "Java 源码长卷",
     "unit": "篇",
     "wide": True,
-    "desc": "从 .class 文件一路讲到 HotSpot JVM 底层运行时：oop-klass 与 8 字节紧凑对象头（Lilliput）、类加载与 Elastic Metaspace、Compact String 与 HashMap/ConcurrentHashMap、Project Leyden AOT Cache、模板解释器与 invokedynamic、C1/C2 分层编译与 MethodData、Sea-of-Nodes 与逃逸分析、逆优化与 OSR、JMM/volatile/VarHandle、LockStack 与 ObjectMonitorTable、AQS 与 ForkJoinPool、无 Pinning 虚拟线程与 Continuation、TLAB 与 Thread-Local Handshakes、三色标记/卡表/Reference、G1 双卡表与 Mixed GC、分代 ZGC 低 16 位染色指针、分代 Shenandoah 与 GC 选型、DirectByteBuffer/epoll、JNI 与 FFM API、JFR 协作/CPU 采样、NMT 红黑树/cgroup 与 jcmd/async-profiler。每篇以『机制 → 源码 → 演进』三步对齐 OpenJDK 27 一手源码，配齐 66 起公开事故、22 份复算脚本与 199 张手绘 SVG。",
+    "desc": "从 .class 文件一路讲到 HotSpot JVM 底层运行时：oop-klass 与 8 字节紧凑对象头（Lilliput）、类加载与 Elastic Metaspace、Compact String 与 HashMap/ConcurrentHashMap、Project Leyden AOT Cache、模板解释器与 invokedynamic、C1/C2 分层编译与 MethodData、Sea-of-Nodes 与逃逸分析、逆优化与 OSR、JMM/volatile/VarHandle、LockStack 与 ObjectMonitorTable、AQS 与 ForkJoinPool、无 Pinning 虚拟线程与 Continuation、TLAB 与 Thread-Local Handshakes、三色标记/卡表/Reference、G1 双卡表与 Mixed GC、分代 ZGC 低 16 位染色指针、分代 Shenandoah 与 GC 选型、DirectByteBuffer/epoll、JNI 与 FFM API、JFR 协作/CPU 采样、NMT 红黑树/cgroup 与 jcmd/async-profiler。每篇以『机制 → 源码 → 演进』三步对齐 OpenJDK 27 一手源码，配齐 66 起公开事故、6 条单命令探针与 199 张手绘 SVG。",
     "book": "{n} 篇：22 大机制域（每篇 9 张手绘图、3 起公开事故、28+ 一手引用）+ 1 篇 JVM-00 总览与问题速查",
     "code": None,
     "meta": [
@@ -710,7 +710,7 @@ LUAJIT_SCROLL = {
     "name": "LuaJIT 源码长卷",
     "unit": "篇",
     "wide": True,
-    "desc": "从 8 字节 NaN 装箱 TValue 一路讲到 DynASM 汇编解释器、Trace JIT 与 OpenResty 生产运行时：GC64 突破 2 GiB、GCstr 驻留与抗碰撞双层 ARX 哈希、GCtab Brent 混合表、Upvalue 逃逸与协程栈帧、单趟字节码、DynASM 寄存器约定与 Fast Function、Lua/C API 虚拟栈与零开销异常展开、Hotcount 与 Trace Stitching、双向线性 SSA IR/FOLD/LICM、Allocation Sinking 与 Snapshot Side Exit、逆向线性扫描寄存器分配与 MCode 跳距治理、NYI/Blacklist 惩罚、增量三色 GC 与前后向写屏障、lj_alloc 与 GC64 内存治理、FFI CParser/CType/CData、FFI CCall 内联与 Callback 陷阱、OpenResty Worker 单 VM 与阶段钩子、轻线程 Cosocket 连接池、shdict slab 锁与 resty.lrucache、lua-resty-core FFI 与 PCRE2 JIT、openresty/luajit2 与 Kong/APISIX 热路径、jit.v/lj_profile/eBPF 火焰图与排障。每篇以『机制 → 源码 → 演进』三步对齐 LuaJIT 2.1 + OpenResty 一手源码，配齐 66 起公开事故、22 份复算脚本与 199 张手绘 SVG。",
+    "desc": "从 8 字节 NaN 装箱 TValue 一路讲到 DynASM 汇编解释器、Trace JIT 与 OpenResty 生产运行时：GC64 突破 2 GiB、GCstr 驻留与抗碰撞双层 ARX 哈希、GCtab Brent 混合表、Upvalue 逃逸与协程栈帧、单趟字节码、DynASM 寄存器约定与 Fast Function、Lua/C API 虚拟栈与零开销异常展开、Hotcount 与 Trace Stitching、双向线性 SSA IR/FOLD/LICM、Allocation Sinking 与 Snapshot Side Exit、逆向线性扫描寄存器分配与 MCode 跳距治理、NYI/Blacklist 惩罚、增量三色 GC 与前后向写屏障、lj_alloc 与 GC64 内存治理、FFI CParser/CType/CData、FFI CCall 内联与 Callback 陷阱、OpenResty Worker 单 VM 与阶段钩子、轻线程 Cosocket 连接池、shdict slab 锁与 resty.lrucache、lua-resty-core FFI 与 PCRE2 JIT、openresty/luajit2 与 Kong/APISIX 热路径、jit.v/lj_profile/eBPF 火焰图与排障。每篇以『机制 → 源码 → 演进』三步对齐 LuaJIT 2.1 + OpenResty 一手源码，配齐 66 起公开事故、6 条单命令探针与 199 张手绘 SVG。",
     "book": "{n} 篇：22 大机制域（每篇 9 张手绘图、3 起公开事故、28+ 一手引用）+ 1 篇 LJT-00 总览与问题速查",
     "code": None,
     "meta": [
@@ -738,7 +738,7 @@ JS_SCROLL = {
     "name": "JavaScript 源码长卷",
     "unit": "篇",
     "wide": True,
-    "desc": "从 64 位指针压缩笼、Map 隐藏类、ElementsKind 与 SlicedString/OrderedHashMap 一路讲到 PreParser 与闭包 Context、Ignition 寄存器字节码、IC 单态/多态/超态悬崖、Sparkplug/Maglev/Turboshaft 四级 JIT、去优化与 OSR、1 TiB V8 沙箱、Orinoco 分代并发 GC、Oilpan CppHeap、Promise 微任务、libuv epoll/io_uring 与 uv_work 线程池、Buffer 64 KiB 池与 Undici 8.14、require(esm) 与 Startup Snapshot、Worker Threads/SAB、Node-API/Fast API、WasmGC/8 GiB 陷阱笼与全栈排障。每篇以『机制 → 源码 → 演进』三步对齐 V8 14.6 + Node.js v26.15.1 一手源码，配齐 66 起公开事故、22 份复算脚本与 199 张手绘 SVG。",
+    "desc": "从 64 位指针压缩笼、Map 隐藏类、ElementsKind 与 SlicedString/OrderedHashMap 一路讲到 PreParser 与闭包 Context、Ignition 寄存器字节码、IC 单态/多态/超态悬崖、Sparkplug/Maglev/Turboshaft 四级 JIT、去优化与 OSR、1 TiB V8 沙箱、Orinoco 分代并发 GC、Oilpan CppHeap、Promise 微任务、libuv epoll/io_uring 与 uv_work 线程池、Buffer 64 KiB 池与 Undici 8.14、require(esm) 与 Startup Snapshot、Worker Threads/SAB、Node-API/Fast API、WasmGC/8 GiB 陷阱笼与全栈排障。每篇以『机制 → 源码 → 演进』三步对齐 V8 14.6 + Node.js v26.15.1 一手源码，配齐 66 起公开事故、6 条单命令探针与 199 张手绘 SVG。",
     "book": "{n} 篇：22 大机制域（每篇 9 张手绘图、3 起公开事故、25+ 一手引用）+ 1 篇 JS-00 总览与问题速查",
     "code": None,
     "meta": [
@@ -766,7 +766,7 @@ CPP_SCROLL = {
     "name": "C++ 源码长卷",
     "unit": "篇",
     "wide": True,
-    "desc": "从 Itanium ABI 对象虚表、值类别与强制拷贝省略、智能指针控制块与 SSO 字符串布局一路讲到两阶段模板查找与 ADL、Concepts 约束包含、constexpr 字节码求值器与 C++20 Modules，再穿透 Clang 前端 AST/Sema、LLVM IR SSA 向量化、UB/TBAA 严格别名与 ld.lld/ThinLTO/PGO/BOLT，深入 PMR/tcmalloc/jemalloc 分配器、零成本 DWARF 异常展开、RTTI 与 ABI 冻结、Happens-Before 原子内存模型、futex 与 C++20 atomic::wait、无栈协程 CoroSplit/HALO 与 C++26 std::execution、Ranges/mdspan/simd，最终落脚到 ASan/HWASan/TSan/MSan/libFuzzer、libc++ Hardening/CFI/PAC/Contracts 与 perf/LBR/eBPF/DWARF5/Minidump 生产排障闭环。每篇以『机制 → 源码 → 演进』三步对齐 LLVM 23.1.8 + GCC 16.2.0 一手源码，配齐 66 起公开记录、22 份复算脚本与 199 张手绘 SVG。",
+    "desc": "从 Itanium ABI 对象虚表、值类别与强制拷贝省略、智能指针控制块与 SSO 字符串布局一路讲到两阶段模板查找与 ADL、Concepts 约束包含、constexpr 字节码求值器与 C++20 Modules，再穿透 Clang 前端 AST/Sema、LLVM IR SSA 向量化、UB/TBAA 严格别名与 ld.lld/ThinLTO/PGO/BOLT，深入 PMR/tcmalloc/jemalloc 分配器、零成本 DWARF 异常展开、RTTI 与 ABI 冻结、Happens-Before 原子内存模型、futex 与 C++20 atomic::wait、无栈协程 CoroSplit/HALO 与 C++26 std::execution、Ranges/mdspan/simd，最终落脚到 ASan/HWASan/TSan/MSan/libFuzzer、libc++ Hardening/CFI/PAC/Contracts 与 perf/LBR/eBPF/DWARF5/Minidump 生产排障闭环。每篇以『机制 → 源码 → 演进』三步对齐 LLVM 23.1.8 + GCC 16.2.0 一手源码，配齐 66 起公开记录、6 条单命令探针与 199 张手绘 SVG。",
     "book": "{n} 篇：22 大机制域（每篇 9 张手绘图、3 起公开记录、20+ 一手引用）+ 1 篇 CPP-00 总览与问题速查",
     "code": None,
     "meta": [
@@ -1126,6 +1126,76 @@ def build_llm_search_index():
     return json.dumps(entries, ensure_ascii=False, separators=(",", ":")) + "\n"
 
 
+LANG_GROUP_BY_REPO = {
+    "go-source-scroll": "Go",
+    "rust-source-scroll": "Rust",
+    "python-source-scroll": "Python",
+    "erlang-source-scroll": "Erlang",
+    "java-source-scroll": "Java",
+    "luajit-source-scroll": "LuaJIT",
+    "js-source-scroll": "JavaScript",
+    "cpp-source-scroll": "C++",
+    "nginx-devops": "nginx",
+}
+
+
+def build_lang_search_index():
+    """Build deterministic cross-book search JSON covering 8 language scrolls and nginx-devops."""
+    entries = []
+    for s in LANG_BOOKS:
+        repo = s["repo"]
+        book_name = s["name"]
+        group_label = LANG_GROUP_BY_REPO[repo]
+        site = f"{SITE}/{repo}/"
+        book_dir = ROOT / repo / "book"
+        for md in sorted(book_dir.glob("[0-9]*.md")):
+            text = md.read_text(encoding="utf-8")
+            head = text.splitlines()[0].lstrip("# ").strip()
+            parts = head.split("｜")
+            if len(parts) != 3:
+                continue
+            entries.append(
+                {
+                    "k": "c",
+                    "g": group_label,
+                    "r": repo,
+                    "b": book_name,
+                    "id": parts[0].strip(),
+                    "st": parts[1].strip(),
+                    "t": parts[2].strip(),
+                    "u": f"{site}{md.stem}/",
+                    "h": extract_h2(text),
+                }
+            )
+    nginx_repo = NGINX["repo"]
+    nginx_site = f"{SITE}/{nginx_repo}/"
+    for folder, stage in NGINX["folders"]:
+        for md in sorted((ROOT / nginx_repo / folder).glob("[0-9]*.md")):
+            text = md.read_text(encoding="utf-8")
+            head = text.splitlines()[0].lstrip("# ").strip()
+            if "｜" in head:
+                prefix, rest = head.split("｜", 1)
+                ch_id = prefix.strip()
+                title = rest.split("：")[0].strip()
+            else:
+                ch_id = f"{stage} {md.stem.split('-')[0]}"
+                title = head
+            entries.append(
+                {
+                    "k": "c",
+                    "g": LANG_GROUP_BY_REPO[nginx_repo],
+                    "r": nginx_repo,
+                    "b": NGINX["name"],
+                    "id": ch_id,
+                    "st": stage,
+                    "t": title,
+                    "u": f"{nginx_site}{folder}/{md.stem}/",
+                    "h": extract_h2(text),
+                }
+            )
+    return json.dumps(entries, ensure_ascii=False, separators=(",", ":")) + "\n"
+
+
 def _render(tpl_name, ctx):
     html = (TOOLS / tpl_name).read_text(encoding="utf-8")
     for k, v in ctx.items():
@@ -1183,6 +1253,7 @@ def main():
     generated = [(name, _render(tpl_name, ctx)) for name, tpl_name in pages]
     generated.append(("assets/sre-search-index.json", build_sre_search_index()))
     generated.append(("assets/llm-search-index.json", build_llm_search_index()))
+    generated.append(("assets/lang-search-index.json", build_lang_search_index()))
     stale = []
     for name, content in generated:
         out = OUT / name

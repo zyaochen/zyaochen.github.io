@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>语言源码长卷与 nginx · zyaochen</title>
-  <meta name="description" content="Go 1.26.1、Rust 1.91.1、CPython 3.15.3、Erlang/OTP 29.2、OpenJDK 27、LuaJIT 2.1 / OpenResty、V8 14.6 / Node.js v26.15.1 与 LLVM 23.1.8 / GCC 16.2.0（C++）一手源码手绘长卷、基于 nginx 1.31.10 源码的运维/开发/云原生 31 章实验教程，以及两个运维老项目。" />
+  <meta name="description" content="Go 1.26.1、Rust 1.91.1、CPython 3.15.3、Erlang/OTP 29.2、OpenJDK 27、LuaJIT 2.1 / OpenResty、V8 14.6 / Node.js v26.15.1 与 LLVM 23.1.8 / GCC 16.2.0（C++）一手源码手绘长卷、nginx 1.31.10 实验教程，配跨 9 书实时全文检索、硬参数对照矩阵与八语言运行时对比实验台。" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <script>
     try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
@@ -41,33 +41,180 @@
       <p class="crumb"><a href="index.html">首页</a> <span>/</span> 语言源码长卷与 nginx</p>
       <h1>语言源码长卷与 nginx<span class="handle">{{LANG_NGINX_SERIES_TOTAL}} 套 · {{LANG_NGINX_BOOK_TOTAL}} 篇</span></h1>
       <p class="lead">
-        往语言与基础组件内部再走一层：按「机制 → 一手源码 → 演进」对齐 Go 1.26.1、Rust 1.91.1、CPython 3.15.3、Erlang/OTP 29.2、OpenJDK 27、LuaJIT 2.1 / OpenResty、V8 14.6 / Node.js v26.15.1 与 LLVM 23.1.8 / GCC 16.2.0（C++）源码，以及按 nginx 1.31.10 源码组织的运维、开发与云原生实验教程。
+        往语言与基础组件内部再走一层：按「机制 → 一手源码 → 演进」对齐 Go 1.26.1、Rust 1.91.1、CPython 3.15.3、Erlang/OTP 29.2、OpenJDK 27、LuaJIT 2.1 / OpenResty、V8 14.6 / Node.js v26.15.1 与 LLVM 23.1.8 / GCC 16.2.0（C++）源码，每卷配 <code>probes/</code> 单命令探针；外加按 nginx 1.31.10 源码组织的 31 章实验教程。
       </p>
       <div class="btns">
-        <a class="btn primary" href="#lang">语言运行时（{{LANG_SERIES_TOTAL}} 本）</a>
-        <a class="btn" href="#guide">分工与跨语言对照</a>
+        <a class="btn primary" href="#lang-search">跨 {{LANG_NGINX_SERIES_TOTAL}} 书实时搜索</a>
+        <a class="btn" href="lang-lab.html">八语言运行时对比实验台</a>
+        <a class="btn" href="#matrix">硬参数对照与选书</a>
+        <a class="btn" href="#lang">全部 {{LANG_SERIES_TOTAL}} 卷长卷</a>
         <a class="btn" href="#nginx">nginx 与运维工具</a>
-        <a class="btn" href="index.html">返回主页</a>
       </div>
     </div>
   </header>
+
+  <section class="sre-hub" id="lang-search">
+    <div class="wrap">
+      <div class="card search-box">
+        <div class="search-row">
+          <input id="lang-q" class="search-input" type="search" autocomplete="off"
+                 placeholder="跨全部 {{LANG_NGINX_SERIES_TOTAL}} 套书 / {{LANG_NGINX_BOOK_TOTAL}} 篇 / 小节实时检索（空格多词 AND，按 / 聚焦）…"
+                 aria-label="跨 9 套语言源码与 nginx 电子书搜索" />
+          <button id="lang-clear" class="btn" type="button" hidden>清空</button>
+        </div>
+        <div class="filter-bar" style="margin:0" role="group" aria-label="按语言卷筛选搜索结果">
+          <button class="filter-btn active" type="button" data-kind="all">全部（{{LANG_NGINX_BOOK_TOTAL}}）</button>
+          <button class="filter-btn" type="button" data-kind="Go">Go</button>
+          <button class="filter-btn" type="button" data-kind="Rust">Rust</button>
+          <button class="filter-btn" type="button" data-kind="Python">Python</button>
+          <button class="filter-btn" type="button" data-kind="Erlang">Erlang</button>
+          <button class="filter-btn" type="button" data-kind="Java">Java</button>
+          <button class="filter-btn" type="button" data-kind="LuaJIT">LuaJIT</button>
+          <button class="filter-btn" type="button" data-kind="JavaScript">JavaScript</button>
+          <button class="filter-btn" type="button" data-kind="C++">C++</button>
+          <button class="filter-btn" type="button" data-kind="nginx">nginx</button>
+        </div>
+        <div class="search-chips">
+          <span>常搜：</span>
+          <button class="chip" type="button" data-q="Swiss Table">Swiss Table</button>
+          <button class="chip" type="button" data-q="写屏障">写屏障</button>
+          <button class="chip" type="button" data-q="epoll">epoll</button>
+          <button class="chip" type="button" data-q="逃逸">逃逸分析</button>
+          <button class="chip" type="button" data-q="NaN">NaN 装箱</button>
+          <button class="chip" type="button" data-q="futex">futex</button>
+          <button class="chip" type="button" data-q="Miri">Miri</button>
+          <button class="chip" type="button" data-q="JIT">JIT</button>
+          <button class="chip" type="button" data-q="eBPF">eBPF</button>
+        </div>
+        <div id="lang-status" class="search-status">输入关键词或点上方热词，横向对比八门语言运行时与 nginx 的对应章节与小节。</div>
+        <ul id="lang-results" class="search-results" hidden></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sre-hub" id="matrix">
+    <div class="wrap">
+      <div class="two" style="margin-bottom: 18px">
+        <div class="card">
+          <h3>按目标选起点（四条常用路线）</h3>
+          <ul class="meta">
+            <li><span>高并发调度、协程与锁</span><span><a href="https://zyaochen.github.io/go-source-scroll/11-gmp-scheduler/">Go GMP</a> · <a href="https://zyaochen.github.io/rust-source-scroll/11-executor-waker-reactor/">Rust Tokio</a> · <a href="https://zyaochen.github.io/erlang-source-scroll/09-scheduler-reductions-preemption/">Erlang 抢占</a> · <a href="https://zyaochen.github.io/java-source-scroll/12-virtual-threads-continuations-pinning/">Java 虚拟线程</a></span></li>
+            <li><span>GC 停顿、分配器与 RSS 治理</span><span><a href="https://zyaochen.github.io/go-source-scroll/18-gc-greentea/">Go Green Tea</a> · <a href="https://zyaochen.github.io/java-source-scroll/16-generational-zgc-colored-pointers/">分代 ZGC</a> · <a href="https://zyaochen.github.io/python-source-scroll/18-pymalloc-mimalloc-arenas/">CPython mimalloc</a> · <a href="https://zyaochen.github.io/js-source-scroll/13-major-gc-orinoco-concurrent-marking-compaction/">V8 Orinoco</a></span></li>
+            <li><span>编译器、字节码与 JIT 悬崖</span><span><a href="https://zyaochen.github.io/js-source-scroll/09-turbofan-turboshaft-sea-of-nodes-cfg/">V8 四级 JIT</a> · <a href="https://zyaochen.github.io/java-source-scroll/07-c2-sea-of-nodes-escape-analysis/">HotSpot C2</a> · <a href="https://zyaochen.github.io/luajit-source-scroll/08-trace-jit-hotcount-recording/">LuaJIT Trace</a> · <a href="https://zyaochen.github.io/cpp-source-scroll/10-llvm-ir-ssa-passes-vectorization/">LLVM IR</a></span></li>
+            <li><span>FFI、内存安全与线上排障</span><span><a href="https://zyaochen.github.io/rust-source-scroll/23-miri-sanitizers-profiling-diagnostics/">Rust Miri/Sanitizer</a> · <a href="https://zyaochen.github.io/cpp-source-scroll/21-hardening-profiles-bounds-cfi-memory-safety/">C++ Hardening</a> · <a href="https://zyaochen.github.io/java-source-scroll/20-jfr-cooperative-cpu-sampling/">JFR</a> · <a href="https://zyaochen.github.io/luajit-source-scroll/18-openresty-light-threads-cosocket/">OpenResty 网关</a></span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>与站内其它书系的边界</h3>
+          <p>语言源码长卷只讲「单门语言内部怎么实现」，每卷独立成书并在仓内附 <code>probes/</code> 6 条单命令探针。跨语言进程线上治理归 <a href="https://zyaochen.github.io/sre-runtime/">SRE-Runtime</a>，内核/CPU 缓存/虚拟内存/cgroups/eBPF 归 <a href="https://zyaochen.github.io/sre-system/">SRE-System</a>，集群持续剖析归 <a href="https://zyaochen.github.io/sre-observability/">SRE-Observability</a>，故障取证演练归 <a href="https://zyaochen.github.io/sre-debugging-labs/">SRE-Debugging-Labs</a>，过载控制与共识算法分别归 <a href="https://zyaochen.github.io/sre-control/">SRE-Control</a> 与 <a href="https://zyaochen.github.io/distributed-algorithms/">分布式算法演进录</a>，Nginx 事件循环与 C 模块底层归下方 <a href="#nginx">nginx-devops</a>。</p>
+          <div class="btns" style="margin-top: 12px">
+            <a class="btn primary" href="lang-lab.html">打开八语言运行时对比实验台 ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>八语言运行时硬参数速查矩阵</h3>
+        <p class="sub" style="margin-bottom:0">按各卷锚定的一手源码基线提炼核心机制参数；交互式布局拆解、写屏障与抢占模拟见 <a href="lang-lab.html">运行时对比实验台</a>。</p>
+        <div class="table-wrap">
+          <table class="matrix">
+            <thead>
+              <tr>
+                <th>语言 / 基线</th>
+                <th>值表示 / 对象头</th>
+                <th>内存分配与 GC</th>
+                <th>调度与并发模型</th>
+                <th>编译 / JIT 管线</th>
+                <th>FFI / 安全边界</th>
+                <th>核心排障入口</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><a href="https://zyaochen.github.io/go-source-scroll/">Go 1.26.1</a></td>
+                <td>值类型零对象头；<code>slice</code> 24 B / <code>string</code> 16 B / <code>iface</code> 16 B</td>
+                <td>mcache/mspan 分级；并发三色 + 混合写屏障 / Green Tea GC</td>
+                <td>GMP M:N + 10 ms <code>sysmon</code> 异步信号抢占 + netpoller</td>
+                <td>AOT SSA + 逃逸分析 + PGO</td>
+                <td><code>cgo</code> 切系统栈（开销较高）</td>
+                <td><code>pprof</code> / <code>go tool trace</code> / <code>-race</code></td>
+              </tr>
+              <tr>
+                <td><a href="https://zyaochen.github.io/rust-source-scroll/">Rust 1.91.1</a></td>
+                <td>零对象头；生态位（niche）压缩 <code>Option&lt;&amp;T&gt;</code>=8 B</td>
+                <td>所有权静态析构 RAII；可插拔 <code>GlobalAlloc</code>（无 GC）</td>
+                <td>OS 线程 + Tokio 无栈 <code>Future</code>/<code>Pin</code> 协作预算</td>
+                <td>HIR → MIR (borrowck/Polonius) → LLVM AOT</td>
+                <td>零成本 <code>extern "C"</code>；<code>unsafe</code> 边界</td>
+                <td>Miri / ASan·TSan / <code>perf</code> / <code>dhat</code> / <code>tokio-console</code></td>
+              </tr>
+              <tr>
+                <td><a href="https://zyaochen.github.io/python-source-scroll/">CPython 3.15.3</a></td>
+                <td><code>PyObject</code> 16 B 头（无 GIL 扩头）；紧凑 <code>dict</code></td>
+                <td>引用计数 + 增量循环 GC；pymalloc / mimalloc</td>
+                <td><code>asyncio</code> 单线程事件循环；PEP 703 无 GIL + BRC/QSBR</td>
+                <td>PEG → 字节码 → PEP 659 特化 → Copy-and-Patch JIT</td>
+                <td>C API / <code>abi3</code> / PyO3</td>
+                <td>PEP 669 / Tachyon / <code>tracemalloc</code></td>
+              </tr>
+              <tr>
+                <td><a href="https://zyaochen.github.io/erlang-source-scroll/">Erlang/OTP 29.2</a></td>
+                <td>1 机器字（8 B）<code>Eterm</code> 低位标记指针</td>
+                <td>每进程私有分代堆 GC + 共享大 Refc Binary；<code>erts_alloc</code></td>
+                <td>每核调度器 + 4,000 Reduction 硬抢占 + Dirty Schedulers</td>
+                <td>Core → SSA → BEAM ISA → BeamAsm 原生 JIT</td>
+                <td>Port 隔离 / Dirty NIF（防堵调度器）</td>
+                <td><code>recon</code> / 限流 trace / Crash Dump</td>
+              </tr>
+              <tr>
+                <td><a href="https://zyaochen.github.io/java-source-scroll/">OpenJDK 27</a></td>
+                <td>12–16 B 对象头，Lilliput 紧凑头降至 8 B（JEP 534）</td>
+                <td>TLAB + 分代 G1 / 低 16 位染色指针分代 ZGC / Shenandoah</td>
+                <td>1:1 平台线程 + 无 Pinning 虚拟线程（JEP 491）+ FJP</td>
+                <td>模板解释器 → C1 → C2 Sea-of-Nodes + Leyden AOT</td>
+                <td>JNI / 现代 FFM API（<code>MemorySegment</code>）</td>
+                <td>JFR / NMT / <code>jcmd</code> / <code>async-profiler</code></td>
+              </tr>
+              <tr>
+                <td><a href="https://zyaochen.github.io/luajit-source-scroll/">LuaJIT 2.1</a></td>
+                <td>8 B NaN 装箱 <code>TValue</code>（GC64 47 位指针）</td>
+                <td><code>lj_alloc</code> + 非移动增量三色 GC（前后向写屏障）</td>
+                <td>单 Worker 单 VM + OpenResty 轻线程 <code>cosocket</code></td>
+                <td>DynASM 汇编解释器 → Trace JIT（SSA IR + Sinking）</td>
+                <td>零开销 FFI（JIT 直接内联 CCall）</td>
+                <td><code>jit.v</code> / <code>jit.dump</code> / 混合态 eBPF</td>
+              </tr>
+              <tr>
+                <td><a href="https://zyaochen.github.io/js-source-scroll/">V8 14.6 / Node 26</a></td>
+                <td>4 B 指针压缩笼（4 GiB）；Hidden Class <code>Map</code></td>
+                <td>Scavenger (32 MiB) + Orinoco 并发标记整理 + Oilpan</td>
+                <td>单线程微任务 + libuv epoll/kqueue/<code>io_uring</code> + 线程池</td>
+                <td>四级 JIT：Ignition → Sparkplug → Maglev → Turboshaft</td>
+                <td>1 TiB V8 沙箱 / Node-API / Fast API</td>
+                <td>Heap Snapshot / <code>--cpu-prof</code> / eBPF</td>
+              </tr>
+              <tr>
+                <td><a href="https://zyaochen.github.io/cpp-source-scroll/">C++ (LLVM 23 / GCC 16)</a></td>
+                <td>零对象头；多态类仅首 8 B <code>vptr</code>；<code>std::string</code> SSO</td>
+                <td>确定性 RAII；PMR / <code>tcmalloc</code> / <code>jemalloc</code>（无 GC）</td>
+                <td>OS 线程 + <code>futex</code>/<code>atomic::wait</code> + 无栈协程 / P2300</td>
+                <td>Clang AST → LLVM IR → ThinLTO + PGO + BOLT</td>
+                <td>原生 C/Itanium ABI；Hardening / CFI / PAC</td>
+                <td>ASan·TSan·MSan / <code>perf</code>+LBR / DWARF5</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <section id="lang">
     <div class="wrap">
       <h2>语言运行时源码长卷（{{LANG_SERIES_TOTAL}} 本 · {{LANG_BOOK_TOTAL}} 篇）</h2>
       <p class="sub">每卷独立成书，按「机制 → 一手源码 → 演进」纵深剖析单门语言编译器、虚拟机、运行时与标准库内部实现，不再在正文里重复铺陈外围系统与其他语言链接；系列分工与跨语言对照统一收口在本页。</p>
-      <div class="two" style="margin-bottom: 18px">
-        <div class="card">
-          <h3>系列定位与八卷分工</h3>
-          <p>八本源码长卷分别锚定各自最新一手源码基线，覆盖从值表示、内存布局、编译/JIT、调度并发到剖析排障的完整闭环：<strong>Go</strong>（GMP / Green Tea GC）、<strong>Rust</strong>（所有权 / MIR / Pin）、<strong>Python</strong>（PEP 659 / 无 GIL / mimalloc）、<strong>Erlang</strong>（BEAM / BeamAsm / OTP）、<strong>Java</strong>（紧凑对象头 / 分层 JIT / 分代 ZGC）、<strong>LuaJIT</strong>（NaN 装箱 / Trace JIT / OpenResty）、<strong>JavaScript</strong>（V8 14.6 四级 JIT / 沙箱 / Node 26）、<strong>C++</strong>（Itanium ABI / LLVM 23 / GCC 16 / Hardening）。</p>
-        </div>
-        <div class="card">
-          <h3>与站内其它书系的边界</h3>
-          <p>语言源码长卷只讲「单门语言内部怎么实现」。跨语言进程线上治理归 <a href="https://zyaochen.github.io/sre-runtime/">SRE-Runtime</a>，内核/CPU 缓存/虚拟内存/cgroups/eBPF 归 <a href="https://zyaochen.github.io/sre-system/">SRE-System</a>，集群持续剖析归 <a href="https://zyaochen.github.io/sre-observability/">SRE-Observability</a>，故障取证演练归 <a href="https://zyaochen.github.io/sre-debugging-labs/">SRE-Debugging-Labs</a>，过载控制与共识算法分别归 <a href="https://zyaochen.github.io/sre-control/">SRE-Control</a> 与 <a href="https://zyaochen.github.io/distributed-algorithms/">分布式算法演进录</a>，Nginx 事件循环与 C 模块底层归下方 <a href="#nginx">nginx-devops</a>。</p>
-        </div>
-      </div>
       <details class="guide" id="guide">
-        <summary>跨语言横向对照：按同一底层机制对比八门语言实现</summary>
+        <summary>跨语言横向对照：按同一底层机制直达八门语言对应章节</summary>
         <ul class="meta">
           <li><span>值表示、对象头与内存布局</span><span><a href="https://zyaochen.github.io/go-source-scroll/05-array-slice-string/">Go 05 切片与串</a>、<a href="https://zyaochen.github.io/rust-source-scroll/05-vec-string-slice-memory/">Rust 05 内存布局</a>、<a href="https://zyaochen.github.io/python-source-scroll/01-pyobject-type-descriptor/">Python 01 PyObject</a>、<a href="https://zyaochen.github.io/erlang-source-scroll/01-eterm-tagging-box-atoms/">Erlang 01 Eterm 标记</a>、<a href="https://zyaochen.github.io/java-source-scroll/01-oop-klass-compact-headers/">Java 01 紧凑对象头</a>、<a href="https://zyaochen.github.io/luajit-source-scroll/01-tvalue-nan-tagging-gc64/">LuaJIT 01 NaN 装箱</a>、<a href="https://zyaochen.github.io/js-source-scroll/01-tagged-pointers-smi-pointer-compression/">JS 01 指针压缩笼</a>、<a href="https://zyaochen.github.io/cpp-source-scroll/01-object-model-vtable-itanium-abi/">C++ 01 对象与虚表</a></span></li>
           <li><span>哈希表与核心容器</span><span><a href="https://zyaochen.github.io/go-source-scroll/06-map-swisstable/">Go 06 Swiss Table</a>、<a href="https://zyaochen.github.io/rust-source-scroll/06-hash-sip-hashbrown/">Rust 06 hashbrown</a>、<a href="https://zyaochen.github.io/python-source-scroll/04-dict-set-frozendict/">Python 04 紧凑 dict</a>、<a href="https://zyaochen.github.io/erlang-source-scroll/03-tuples-lists-maps-records/">Erlang 03 Flatmap/HAMT</a>、<a href="https://zyaochen.github.io/java-source-scroll/03-string-compact-arrays-collections/">Java 03 集合与串</a>、<a href="https://zyaochen.github.io/luajit-source-scroll/03-gctab-array-hash-brent/">LuaJIT 03 Brent 混合表</a>、<a href="https://zyaochen.github.io/js-source-scroll/04-strings-cons-sliced-map-set-ordered-hash/">JS 04 有序哈希与串</a>、<a href="https://zyaochen.github.io/cpp-source-scroll/04-string-sso-vector-deque-containers/">C++ 04 SSO 与 flat_map</a></span></li>
@@ -75,7 +222,7 @@
           <li><span>并发、调度器、协程与同步</span><span><a href="https://zyaochen.github.io/go-source-scroll/11-gmp-scheduler/">Go 11 GMP</a> / <a href="https://zyaochen.github.io/go-source-scroll/14-sync-primitives/">14 Mutex</a>、<a href="https://zyaochen.github.io/rust-source-scroll/10-async-pin-await/">Rust 10 async/Pin</a> / <a href="https://zyaochen.github.io/rust-source-scroll/11-executor-waker-reactor/">11 Tokio</a>、<a href="https://zyaochen.github.io/python-source-scroll/10-coroutines-asyncio-loop/">Python 10 asyncio</a> / <a href="https://zyaochen.github.io/python-source-scroll/13-gil-free-threading-subinterp/">13 无 GIL</a>、<a href="https://zyaochen.github.io/erlang-source-scroll/09-scheduler-reductions-preemption/">Erlang 09 抢占调度</a>、<a href="https://zyaochen.github.io/java-source-scroll/12-virtual-threads-continuations-pinning/">Java 12 虚拟线程</a>、<a href="https://zyaochen.github.io/luajit-source-scroll/18-openresty-light-threads-cosocket/">LuaJIT 18 Cosocket</a>、<a href="https://zyaochen.github.io/js-source-scroll/16-libuv-event-loop-epoll-kqueue-threadpool/">JS 16 libuv</a>、<a href="https://zyaochen.github.io/cpp-source-scroll/18-coroutines-frame-halos-sender-receiver/">C++ 18 无栈协程与 P2300</a></span></li>
           <li><span>前端解析、解释器、JIT 与优化</span><span><a href="https://zyaochen.github.io/go-source-scroll/01-compile-frontend/">Go 01 SSA 前端</a>、<a href="https://zyaochen.github.io/rust-source-scroll/20-mir-borrow-checker/">Rust 20 MIR/Polonius</a>、<a href="https://zyaochen.github.io/python-source-scroll/07-adaptive-specializer-jit/">Python 07 特化与 JIT</a>、<a href="https://zyaochen.github.io/erlang-source-scroll/08-beamasm-jit-x86-arm64/">Erlang 08 BeamAsm</a>、<a href="https://zyaochen.github.io/java-source-scroll/07-c2-sea-of-nodes-escape-analysis/">Java 07 C2 JIT</a>、<a href="https://zyaochen.github.io/luajit-source-scroll/08-trace-jit-hotcount-recording/">LuaJIT 08 Trace JIT</a>、<a href="https://zyaochen.github.io/js-source-scroll/09-turbofan-turboshaft-sea-of-nodes-cfg/">JS 09 Turboshaft</a>、<a href="https://zyaochen.github.io/cpp-source-scroll/10-llvm-ir-ssa-passes-vectorization/">C++ 10 LLVM IR</a> / <a href="https://zyaochen.github.io/cpp-source-scroll/12-elf-linking-lto-thinlto-pgo-bolt/">12 ThinLTO/BOLT</a></span></li>
           <li><span>FFI、ABI、模块与安全边界</span><span><a href="https://zyaochen.github.io/go-source-scroll/04-directives-codegen/">Go 04 cgo</a> / <a href="https://zyaochen.github.io/go-source-scroll/21-go-modules-mvs/">21 Modules</a>、<a href="https://zyaochen.github.io/rust-source-scroll/19-unsafe-pointer-layout/">Rust 19 Unsafe/ABI</a>、<a href="https://zyaochen.github.io/python-source-scroll/20-c-api-abi3-pyo3-extensions/">Python 20 C API/PyO3</a>、<a href="https://zyaochen.github.io/erlang-source-scroll/10-dirty-schedulers-nifs-ports/">Erlang 10 NIF/Port</a>、<a href="https://zyaochen.github.io/java-source-scroll/19-jni-ffm-memory-segment-linker/">Java 19 JNI/FFM</a>、<a href="https://zyaochen.github.io/luajit-source-scroll/16-ffi-ccall-callbacks-jit-inlining/">LuaJIT 16 FFI</a>、<a href="https://zyaochen.github.io/js-source-scroll/11-v8-sandbox-pointer-tables-memory-safety/">JS 11 V8 沙箱</a> / <a href="https://zyaochen.github.io/js-source-scroll/20-napi-v8-fast-api-native-addons/">20 Node-API</a>、<a href="https://zyaochen.github.io/cpp-source-scroll/21-hardening-profiles-bounds-cfi-memory-safety/">C++ 21 Hardening/CFI</a></span></li>
-          <li><span>剖析、追踪与线上排障工具链</span><span><a href="https://zyaochen.github.io/go-source-scroll/20-runtime-metrics-trace/">Go 20 pprof/trace</a>、<a href="https://zyaochen.github.io/python-source-scroll/22-monitoring-tachyon-debugging/">Python 22 Tachyon</a>、<a href="https://zyaochen.github.io/erlang-source-scroll/22-tracing-recon-crash-dumps-observer/">Erlang 22 recon</a>、<a href="https://zyaochen.github.io/java-source-scroll/20-jfr-cooperative-cpu-sampling/">Java 20 JFR</a> / <a href="https://zyaochen.github.io/java-source-scroll/22-async-profiler-jcmd-serviceability/">22 async-profiler</a>、<a href="https://zyaochen.github.io/luajit-source-scroll/22-jit-v-dump-profile-systemtap-ebpf/">LuaJIT 22 jit.v/eBPF</a>、<a href="https://zyaochen.github.io/js-source-scroll/22-heap-snapshots-cpu-profiler-ebpf-diagnostics/">JS 22 堆快照/eBPF</a>、<a href="https://zyaochen.github.io/cpp-source-scroll/22-perf-ebpf-dwarf-coredump-diagnostics/">C++ 22 perf/LBR/Minidump</a></span></li>
+          <li><span>剖析、追踪与线上排障工具链</span><span><a href="https://zyaochen.github.io/go-source-scroll/20-runtime-metrics-trace/">Go 20 pprof/trace</a>、<a href="https://zyaochen.github.io/rust-source-scroll/23-miri-sanitizers-profiling-diagnostics/">Rust 23 Miri/Sanitizer/剖析</a>、<a href="https://zyaochen.github.io/python-source-scroll/22-monitoring-tachyon-debugging/">Python 22 Tachyon</a>、<a href="https://zyaochen.github.io/erlang-source-scroll/22-tracing-recon-crash-dumps-observer/">Erlang 22 recon</a>、<a href="https://zyaochen.github.io/java-source-scroll/20-jfr-cooperative-cpu-sampling/">Java 20 JFR</a> / <a href="https://zyaochen.github.io/java-source-scroll/22-async-profiler-jcmd-serviceability/">22 async-profiler</a>、<a href="https://zyaochen.github.io/luajit-source-scroll/22-jit-v-dump-profile-systemtap-ebpf/">LuaJIT 22 jit.v/eBPF</a>、<a href="https://zyaochen.github.io/js-source-scroll/22-heap-snapshots-cpu-profiler-ebpf-diagnostics/">JS 22 堆快照/eBPF</a>、<a href="https://zyaochen.github.io/cpp-source-scroll/22-perf-ebpf-dwarf-coredump-diagnostics/">C++ 22 perf/LBR/Minidump</a></span></li>
         </ul>
       </details>
       <div class="grid">{{LANG_CARDS}}
@@ -109,6 +256,7 @@
     <div class="wrap foot-row">
       <span><a href="index.html">← 返回主页</a> · 八门语言源码长卷与 nginx</span>
       <ul class="foot-links">
+        <li><a href="lang-lab.html">运行时实验台</a></li>
         <li><a href="sre.html">SRE 体系</a></li>
         <li><a href="llm.html">LLM 系列</a></li>
         <li><a href="labs.html">实验场</a></li>
@@ -144,6 +292,176 @@
           });
         });
         wrap.appendChild(btn);
+      });
+
+      var qInput = document.getElementById("lang-q");
+      var clearBtn = document.getElementById("lang-clear");
+      var statusEl = document.getElementById("lang-status");
+      var listEl = document.getElementById("lang-results");
+      var kindBtns = document.querySelectorAll("#lang-search [data-kind]");
+      var chips = document.querySelectorAll("#lang-search .chip[data-q]");
+      var indexData = null;
+      var loading = false;
+      var currentKind = "all";
+      var showLimit = 25;
+
+      function esc(s) {
+        return String(s).replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+      }
+
+      function highlight(text, terms) {
+        var safe = esc(text);
+        terms.forEach(function (term) {
+          if (!term) return;
+          var re = new RegExp("(" + term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "ig");
+          safe = safe.replace(re, "<mark>$1</mark>");
+        });
+        return safe;
+      }
+
+      function ensureIndex(cb) {
+        if (indexData) { cb(); return; }
+        if (loading) return;
+        loading = true;
+        statusEl.textContent = "正在加载语言源码与 nginx 全站索引…";
+        fetch("assets/lang-search-index.json")
+          .then(function (r) { return r.json(); })
+          .then(function (data) {
+            indexData = data.map(function (it) {
+              var hText = (it.h || []).join(" ");
+              it._t = (it.t || "").toLowerCase();
+              it._id = (it.id || "").toLowerCase();
+              it._b = ((it.b || "") + " " + (it.r || "") + " " + (it.st || "") + " " + (it.g || "")).toLowerCase();
+              it._h = hText.toLowerCase();
+              it._all = it._id + " " + it._t + " " + it._b + " " + it._h;
+              return it;
+            });
+            loading = false;
+            cb();
+          })
+          .catch(function () {
+            loading = false;
+            statusEl.textContent = "索引加载失败，请刷新重试。";
+          });
+      }
+
+      function render() {
+        var raw = qInput.value.trim();
+        clearBtn.hidden = !raw;
+        if (!raw && currentKind === "all") {
+          statusEl.textContent = "输入关键词或点上方热词，横向对比八门语言运行时与 nginx 的对应章节与小节。";
+          listEl.hidden = true;
+          listEl.innerHTML = "";
+          return;
+        }
+        ensureIndex(function () {
+          var terms = raw ? raw.toLowerCase().split(/\s+/).filter(Boolean) : [];
+          var hits = [];
+          for (var i = 0; i < indexData.length; i++) {
+            var it = indexData[i];
+            if (currentKind !== "all" && it.g !== currentKind) continue;
+            var ok = true;
+            var score = 0;
+            for (var j = 0; j < terms.length; j++) {
+              var tm = terms[j];
+              if (it._all.indexOf(tm) === -1) { ok = false; break; }
+              if (it._id === tm) score += 40;
+              else if (it._id.indexOf(tm) !== -1) score += 20;
+              if (it._t.indexOf(tm) !== -1) score += 15;
+              if (it._b.indexOf(tm) !== -1) score += 6;
+              if (it._h.indexOf(tm) !== -1) score += 4;
+            }
+            if (ok) hits.push({ item: it, score: score });
+          }
+          hits.sort(function (a, b) { return b.score - a.score; });
+          if (!hits.length) {
+            statusEl.textContent = "没有找到匹配项，试试更短的关键词或切换上方语言筛选。";
+            listEl.hidden = true;
+            listEl.innerHTML = "";
+            return;
+          }
+          var shown = hits.slice(0, showLimit);
+          statusEl.textContent = "找到 " + hits.length + " 条结果" + (hits.length > shown.length ? "（当前展示前 " + shown.length + " 条）" : "") + "：";
+          listEl.hidden = false;
+          listEl.textContent = "";
+          shown.forEach(function (entry) {
+            var it = entry.item;
+            var li = document.createElement("li");
+            var top = document.createElement("div");
+            top.className = "sr-top";
+
+            var idSpan = document.createElement("span");
+            idSpan.className = "sr-id";
+            idSpan.innerHTML = highlight(it.id, terms);
+            top.appendChild(idSpan);
+
+            var link = document.createElement("a");
+            link.className = "sr-title";
+            link.href = it.u;
+            link.innerHTML = highlight(it.t, terms);
+            top.appendChild(link);
+
+            var bk = document.createElement("span");
+            bk.className = "sr-book";
+            bk.textContent = it.b + " · " + it.g;
+            top.appendChild(bk);
+            li.appendChild(top);
+
+            var matchedH = (it.h || []).filter(function (h) {
+              if (!terms.length) return true;
+              var lh = h.toLowerCase();
+              return terms.some(function (tm) { return lh.indexOf(tm) !== -1; });
+            }).slice(0, 3);
+            if (matchedH.length) {
+              var sub = document.createElement("div");
+              sub.className = "sr-sub";
+              sub.innerHTML = "小节：" + matchedH.map(function (h) { return highlight(h, terms); }).join(" · ");
+              li.appendChild(sub);
+            }
+            listEl.appendChild(li);
+          });
+          if (hits.length > shown.length) {
+            var moreLi = document.createElement("li");
+            moreLi.style.textAlign = "center";
+            var moreBtn = document.createElement("button");
+            moreBtn.className = "btn";
+            moreBtn.type = "button";
+            moreBtn.textContent = "展开剩余 " + (hits.length - shown.length) + " 条";
+            moreBtn.addEventListener("click", function () {
+              showLimit = hits.length;
+              render();
+            });
+            moreLi.appendChild(moreBtn);
+            listEl.appendChild(moreLi);
+          }
+        });
+      }
+
+      qInput.addEventListener("input", function () { showLimit = 25; render(); });
+      clearBtn.addEventListener("click", function () { qInput.value = ""; showLimit = 25; render(); qInput.focus(); });
+      kindBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          currentKind = btn.getAttribute("data-kind");
+          kindBtns.forEach(function (b) { b.classList.toggle("active", b === btn); });
+          showLimit = 25;
+          render();
+        });
+      });
+      chips.forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          qInput.value = chip.getAttribute("data-q");
+          showLimit = 25;
+          render();
+          qInput.focus();
+        });
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "/" && document.activeElement !== qInput && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || "")) {
+          e.preventDefault();
+          qInput.focus();
+        }
       });
     })();
   </script>
